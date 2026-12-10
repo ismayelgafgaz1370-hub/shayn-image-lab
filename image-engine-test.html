@@ -30,7 +30,7 @@ img{display:block;width:100%;height:auto;border-radius:12px;margin-top:12px;back
 <main>
 <section class="panel">
 <h1>آزمایش مستقل هسته تصویرساز شاین</h1>
-<div id="buildMarker" aria-label="شماره نسخه آزمایشی" style="display:inline-block;margin:8px 0 12px;padding:7px 13px;border:1px solid #12a6a0;border-radius:10px;background:#0d3435;color:#8ff5e9;font-weight:700">شماره نسخه آزمایشی: ۵</div>
+<div id="buildMarker" aria-label="شماره نسخه آزمایشی" style="display:inline-block;margin:8px 0 12px;padding:7px 13px;border:1px solid #12a6a0;border-radius:10px;background:#0d3435;color:#8ff5e9;font-weight:700">شماره نسخه آزمایشی: ۶</div>
 <div class="muted">این صفحه فقط هسته محلی تولید تصویر و ماژول وضوح تصویر را آزمایش می‌کند. به چت شاین متصل نیست و هیچ مسیر دیگری از برنامه را تغییر نمی‌دهد.</div>
 <div id="capStatus" class="status">در حال بررسی توانایی دستگاه…</div>
 <pre id="caps">در انتظار بررسی…</pre>
@@ -56,7 +56,7 @@ img{display:block;width:100%;height:auto;border-radius:12px;margin-top:12px;back
 const $=id=>document.getElementById(id);
 let generateImage=null;
 try{
-  const core=await import('./js/shaynLocalImageCore.js?v=7');
+  const core=await import('./js/shaynLocalImageCore.js?v=8');
   generateImage=core.shaynLocalImageGeneration;
   const caps=await core.shaynLocalImageCapabilities();
   $('capStatus').textContent=caps.ready?'هسته شناسایی شد؛ آمادهٔ آزمایش اولیه.':'هسته در این دستگاه آماده نیست یا بررسی آن با خطا روبه‌رو شد.';
@@ -84,7 +84,7 @@ function updateProgress(p={}){
   $('progressFill').style.width=safePct+'%';
   $('progressPct').textContent=known?Math.round(safePct).toLocaleString('fa-IR')+'٪':'—';
   const phase=String(p.phase||'download');
-  const phaseLabel=phase==='download'?'دانلود مدل':phase==='loaded'?'مدل آماده شد':phase==='generation'?'تولید تصویر':phase==='complete'?'کامل شد':phase;
+  const phaseLabel=phase==='download'?'دانلود مدل':phase==='cache'?'استفاده از Cache محلی':phase==='loaded'?'مدل آماده شد':phase==='generation'?'تولید تصویر':phase==='complete'?'کامل شد':phase;
   $('progressPhase').textContent=phaseLabel;
   const downloaded=formatBytes(p.bytesDownloaded);
   const total=formatBytes(p.totalBytesExpected);
@@ -122,7 +122,9 @@ $('generate').addEventListener('click',async()=>{
     },null,2);
     const download=document.createElement('a');download.className='download';download.textContent='ذخیره تصویر';download.href=result.output[0];download.download='shayn-independent-image.png';
     $('result').append(image,download,details);
-    $('status').textContent='تولید تمام شد. اطلاعات فنی و وضعیت افزایش وضوح پایین تصویر آمده است.';
+    $('status').textContent=result.cacheStatus?.entries>0
+      ? 'تولید تمام شد. مدل در Cache مرورگر ذخیره است و دفعات بعد از همان Cache استفاده می‌شود.'
+      : 'تولید تمام شد. اطلاعات فنی و وضعیت افزایش وضوح پایین تصویر آمده است.';
   }catch(error){
     $('status').textContent='تولید ناموفق بود: '+(error?.message||String(error));
     const details=document.createElement('pre');details.textContent=error?.stack||String(error);$('result').append(details);
