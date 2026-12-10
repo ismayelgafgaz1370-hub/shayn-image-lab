@@ -8,7 +8,11 @@ let activeBackend = null;
 let activeModel = null;
 let activeQualityTier = null;
 
-const WASM_PATHS = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/';
+const WASM_PATHS = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+const MODEL_BASE_URLS = [
+  'https://huggingface.co/schmuell/sd-turbo-ort-web/resolve/main',
+  'https://hf-mirror.com/schmuell/sd-turbo-ort-web/resolve/main'
+];
 
 async function getClient(){
   if(!clientPromise){
@@ -135,12 +139,25 @@ async function loadModel(client, caps, profile){
       ? ['webgpu']
       : (caps.webgpu ? ['webgpu','wasm'] : ['wasm']);
 
-    const load=await client.load(model,{
-      backendPreference:preferences,
-      wasmPaths:WASM_PATHS,
-      wasmNumThreads:Math.max(1,Math.min(4,Number(navigator.hardwareConcurrency||2))),
-      wasmSimd:true
-    },()=>{});
+    let load=null;
+    let lastNetworkError='unknown';
+    for(const modelBaseUrl of MODEL_BASE_URLS){
+      try{
+        load=await client.load(model,{
+          backendPreference:preferences,
+          modelBaseUrl,
+          wasmPaths:WASM_PATHS,
+          wasmNumThreads:Math.max(1,Math.min(4,Number(navigator.hardwareConcurrency||2))),
+          wasmSimd:true
+        },()=>{});
+      }catch(error){
+        lastNetworkError=error?.message||String(error);
+        load={ok:false,message:lastNetworkError};
+      }
+      if(load?.ok) break;
+      lastNetworkError=load?.message||load?.reason||lastNetworkError;
+      try{ await client.unload(); }catch{}
+    }
 
     if(load?.ok){
       activeModel=model;
@@ -152,12 +169,12 @@ async function loadModel(client, caps, profile){
     if(model!==attempts[attempts.length-1]){
       try{ await client.unload(); }catch{}
     }
-    lastReason=load?.message||load?.reason||lastReason;
+    lastReason=load?.message||load?.reason||lastNetworkError||lastReason;
   }
 
   throw makeError(
     caps.webgpu || caps.wasm
-      ? 'مدل تصویر داخلی شاین بارگذاری نشد: '+lastReason
+      ? 'مدل تصویر داخلی شاین بارگذاری نشد. منابع مدل و شبکه بررسی شدند: '+lastReason
       : 'این دستگاه نه WebGPU قابل استفاده دارد و نه WASM مناسب برای اجرای مدل تصویر شاین.',
     'local-backend'
   );
