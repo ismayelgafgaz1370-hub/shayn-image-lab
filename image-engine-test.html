@@ -42,7 +42,10 @@ img{display:block;width:100%;height:auto;border-radius:12px;margin-top:12px;back
 <div><label for="quality">کیفیت پردازش</label><select id="quality"><option value="auto">خودکار بر اساس دستگاه</option><option value="low">سبک و سازگار</option><option value="high">کیفیت بالاتر</option></select></div>
 <div><label for="resolution">وضوح خروجی</label><select id="resolution"><option value="auto">خودکار</option><option value="standard">استاندارد ۵۱۲</option><option value="high">بالا</option><option value="ultra">فوق‌العاده (در دستگاه‌های قوی)</option></select></div>
 </div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
 <button id="generate">تولید تصویر با هسته مستقل</button>
+<button id="retryDownload" type="button" disabled style="background:#d88b21;color:#1b1204">تلاش مجدد دانلود</button>
+</div>
 <div id="progressBox" class="progressBox" aria-live="polite">
   <div class="progressMeta"><strong id="progressPhase">آماده‌سازی</strong><strong id="progressPct">۰٪</strong></div>
   <div class="progressBar"><div id="progressFill" class="progressFill"></div></div>
@@ -94,11 +97,36 @@ function updateProgress(p={}){
   $('progressText').textContent=(p.message||'در حال پردازش…')+(sizeText?' — '+sizeText:'');
 }
 
+
+$('retryDownload').addEventListener('click',async()=>{
+  if(!$('prompt').value.trim()||!generateImage)return;
+  $('retryDownload').disabled=true;
+  $('generate').disabled=true;
+  $('result').replaceChildren();
+  updateProgress({phase:'download',pct:0,bytesDownloaded:0,totalBytesExpected:null,message:'تلاش مجدد برای دریافت مدل…'});
+  $('status').textContent='در حال تلاش مجدد برای دانلود/بارگذاری مدل…';
+  try{
+    await generateImage($('prompt').value.trim(),{
+      quality:$('quality').value,
+      resolution:$('resolution').value,
+      onProgress:updateProgress
+    });
+    $('status').textContent='تلاش مجدد با موفقیت انجام شد؛ مدل در Cache مرورگر نگه داشته می‌شود.';
+  }catch(error){
+    $('status').textContent='تلاش مجدد ناموفق بود: '+(error?.message||String(error));
+    const details=document.createElement('pre');details.textContent=error?.stack||String(error);$('result').append(details);
+  }finally{
+    $('generate').disabled=false;
+    $('retryDownload').disabled=false;
+  }
+});
+
 $('generate').addEventListener('click',async()=>{
   const prompt=$('prompt').value.trim();
   if(!prompt){$('status').textContent='اول توضیح تصویر را وارد کن.';return;}
   if(!generateImage){$('status').textContent='هسته تصویرساز بارگذاری نشده است.';return;}
   const button=$('generate');button.disabled=true;
+  $('retryDownload').disabled=true;
   $('result').replaceChildren();
   $('progressBox').classList.add('visible');
   updateProgress({phase:'download',pct:0,message:'در حال آماده‌سازی دریافت مدل…'});
@@ -128,7 +156,9 @@ $('generate').addEventListener('click',async()=>{
   }catch(error){
     $('status').textContent='تولید ناموفق بود: '+(error?.message||String(error));
     const details=document.createElement('pre');details.textContent=error?.stack||String(error);$('result').append(details);
-  }finally{button.disabled=false;}
+  }finally{button.disabled=false;
+    $('retryDownload').disabled=false;
+  }
 });
 </script>
 </body>
