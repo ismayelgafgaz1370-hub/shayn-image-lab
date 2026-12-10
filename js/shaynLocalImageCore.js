@@ -85,7 +85,7 @@ function chunkRequest(url, index){
 async function probeRange(url){
   const res=await fetch(url,{headers:{Range:'bytes=0-0'},cache:'no-store'});
   if(res.status!==206) return {supported:false,response:res};
-  const range=res.headers.get('content-range')||'';
+  const range=res.headers.get('content-range')||'';\n  try{await res.body?.cancel();}catch{}
   const match=range.match(/^bytes\\s+0-0\\/(\\d+)$/i);
   const total=match?Number(match[1]):Number(res.headers.get('content-length')||0);
   return {supported:Number.isFinite(total)&&total>0,response:res,total};
@@ -218,7 +218,7 @@ async function getModelCacheStatus(model='sd-turbo'){
     const requests=await cache.keys();
     let entries=0,bytes=0;
     for(const request of requests){
-      if(!request.url.includes('/sd-turbo-ort-web/')) continue;
+      if(!request.url.includes('/sd-turbo-ort-web/') || request.url.includes('__shayn_chunk=')) continue;
       entries++;
       const response=await cache.match(request);
       const size=Number(response?.headers?.get('content-length')||0);
