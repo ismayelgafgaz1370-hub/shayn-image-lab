@@ -85,7 +85,8 @@ function chunkRequest(url, index){
 async function probeRange(url){
   const res=await fetch(url,{headers:{Range:'bytes=0-0'},cache:'no-store'});
   if(res.status!==206) return {supported:false,response:res};
-  const range=res.headers.get('content-range')||'';\n  try{await res.body?.cancel();}catch{}
+  const range=res.headers.get('content-range')||'';
+  try{await res.body?.cancel();}catch{}
   const match=range.match(/^bytes\\s+0-0\\/(\\d+)$/i);
   const total=match?Number(match[1]):Number(res.headers.get('content-length')||0);
   return {supported:Number.isFinite(total)&&total>0,response:res,total};
@@ -133,25 +134,37 @@ async function ensureResumableModelAsset(url,modelId,assetName,onProgress,grandO
 
   const total=probe.total;
   const chunkCount=Math.ceil(total/RESUMABLE_CHUNK_SIZE);
-  let completed=0;
+  let completedBytes=0;
   for(let i=0;i<chunkCount;i++){
     const req=chunkRequest(url,i);
-    if(await cache.match(req)){completed++;continue;}
     const start=i*RESUMABLE_CHUNK_SIZE;
     const end=Math.min(total-1,start+RESUMABLE_CHUNK_SIZE-1);
-    let receivedForAsset=completed*RESUMABLE_CHUNK_SIZE;
-    const chunk=await downloadChunkWithRetry(url,start,end,loaded=>{
-      receivedForAsset+=loaded;
+    const chunkSize=end-start+1;
+    if(await cache.match(req)){
+      completedBytes+=chunkSize;
       onProgress?.({
         phase:'download',asset:assetName,
-        bytesDownloaded:grandOffset+Math.min(total,receivedForAsset),
+        bytesDownloaded:grandOffset+completedBytes,
         totalBytesExpected:grandTotal,
-        pct:Math.min(100,Math.round(((grandOffset+Math.min(total,receivedForAsset))/grandTotal)*100)),
+        pct:Math.min(100,Math.round(((grandOffset+completedBytes)/grandTotal)*100)),
+        message:'بخش ذخیره‌شدهٔ '+assetName+' آماده است — بخش '+(i+1)+' از '+chunkCount
+      });
+      continue;
+    }
+    let receivedForChunk=0;
+    const chunk=await downloadChunkWithRetry(url,start,end,loaded=>{
+      receivedForChunk+=loaded;
+      const currentBytes=Math.min(total,completedBytes+receivedForChunk);
+      onProgress?.({
+        phase:'download',asset:assetName,
+        bytesDownloaded:grandOffset+currentBytes,
+        totalBytesExpected:grandTotal,
+        pct:Math.min(100,Math.round(((grandOffset+currentBytes)/grandTotal)*100)),
         message:'دانلود تکه‌ای '+assetName+' — بخش '+(i+1)+' از '+chunkCount
       });
     });
     await cache.put(req,chunk);
-    completed++;
+    completedBytes+=chunkSize;
   }
 
   const stream=new ReadableStream({
@@ -343,7 +356,15 @@ export async function shaynLocalImageGeneration(prompt, options={}){
   const client=await getClient();
 
   if(!loaded){
-    const cacheStatusBefore=await getModelCacheStatus('sd-turbo');\n    if(cacheStatusBefore.entries===0){\n      try{\n        options.onProgress?.({phase:'download',pct:0,bytesDownloaded:0,totalBytesExpected:null,message:'دانلود تکه‌ای مدل شروع می‌شود؛ بخش‌های کامل برای ادامهٔ بعدی نگه داشته می‌شوند.'});\n        await prepareResumableModelCache(MODEL_BASE_URLS[0],options.onProgress);\n      }catch(error){\n        options.onProgress?.({phase:'download',pct:0,message:'دانلود تکه‌ای کامل نشد؛ مسیر دانلود معمولی کتابخانه ادامه پیدا می‌کند: '+(error?.message||String(error))});\n      }\n    }
+    const cacheStatusBefore=await getModelCacheStatus('sd-turbo');
+    if(cacheStatusBefore.entries===0){
+      try{
+        options.onProgress?.({phase:'download',pct:0,bytesDownloaded:0,totalBytesExpected:null,message:'دانلود تکه‌ای مدل شروع می‌شود؛ بخش‌های کامل برای ادامهٔ بعدی نگه داشته می‌شوند.'});
+        await prepareResumableModelCache(MODEL_BASE_URLS[0],options.onProgress);
+      }catch(error){
+        options.onProgress?.({phase:'download',pct:0,message:'دانلود تکه‌ای کامل نشد؛ مسیر دانلود معمولی کتابخانه ادامه پیدا می‌کند: '+(error?.message||String(error))});
+      }
+    }
     options.onProgress?.({
       phase:cacheStatusBefore.entries>0?'cache':'download',
       pct:cacheStatusBefore.entries>0?100:0,
