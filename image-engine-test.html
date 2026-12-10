@@ -45,7 +45,7 @@ img{display:block;width:100%;height:auto;border-radius:12px;margin-top:12px;back
 const $=id=>document.getElementById(id);
 let generateImage=null;
 try{
-  const core=await import('./js/shaynLocalImageCore.js?v=5');
+  const core=await import('./js/shaynLocalImageCore.js?v=6');
   generateImage=core.shaynLocalImageGeneration;
   const caps=await core.shaynLocalImageCapabilities();
   $('capStatus').textContent=caps.ready?'هسته شناسایی شد؛ آمادهٔ آزمایش اولیه.':'هسته در این دستگاه آماده نیست یا بررسی آن با خطا روبه‌رو شد.';
