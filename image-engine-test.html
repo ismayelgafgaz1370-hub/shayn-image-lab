@@ -30,7 +30,7 @@ img{display:block;width:100%;height:auto;border-radius:12px;margin-top:12px;back
 <main>
 <section class="panel">
 <h1>آزمایش مستقل هسته تصویرساز شاین</h1>
-<div id="buildMarker" aria-label="شماره نسخه آزمایشی" style="display:inline-block;margin:8px 0 12px;padding:7px 13px;border:1px solid #12a6a0;border-radius:10px;background:#0d3435;color:#8ff5e9;font-weight:700">شماره نسخه آزمایشی: ۷</div>
+<div id="buildMarker" aria-label="شماره نسخه آزمایشی" style="display:inline-block;margin:8px 0 12px;padding:7px 13px;border:1px solid #12a6a0;border-radius:10px;background:#0d3435;color:#8ff5e9;font-weight:700">شماره نسخه آزمایشی: ۸</div>
 <div class="muted">این صفحه فقط هسته محلی تولید تصویر و ماژول وضوح تصویر را آزمایش می‌کند. به چت شاین متصل نیست و هیچ مسیر دیگری از برنامه را تغییر نمی‌دهد.</div>
 <div id="capStatus" class="status">در حال بررسی توانایی دستگاه…</div>
 <pre id="caps">در انتظار بررسی…</pre>
@@ -59,7 +59,7 @@ img{display:block;width:100%;height:auto;border-radius:12px;margin-top:12px;back
 const $=id=>document.getElementById(id);
 let generateImage=null;
 try{
-  const core=await import('./js/shaynLocalImageCore.js?v=8');
+  const core=await import('./js/shaynLocalImageCore.js?v=9');
   generateImage=core.shaynLocalImageGeneration;
   const caps=await core.shaynLocalImageCapabilities();
   $('capStatus').textContent=caps.ready?'هسته شناسایی شد؛ آمادهٔ آزمایش اولیه.':'هسته در این دستگاه آماده نیست یا بررسی آن با خطا روبه‌رو شد.';
