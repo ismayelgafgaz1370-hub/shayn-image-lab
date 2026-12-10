@@ -12,8 +12,22 @@ const WASM_PATHS = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/';
 
 async function getClient(){
   if(!clientPromise){
+    // Use the library's documented direct API instead of its CDN-hosted Worker.
+    // Browsers block constructing a Worker from a different origin (esm.sh).
+    // Direct inference still runs locally on this device through WebGPU/WASM.
     clientPromise = import('https://esm.sh/web-txt2img@0.3.1')
-      .then(mod => mod.Txt2ImgWorkerClient.createDefault());
+      .then(mod => ({
+        detect: () => mod.detectCapabilities(),
+        load: (model, options={}, onProgress) => mod.loadModel(model,{
+          ...options,
+          onProgress
+        }),
+        unload: () => mod.unloadModel(),
+        generate: (params, onProgress) => ({
+          promise: mod.generateImage({...params,onProgress}),
+          abort: () => {}
+        })
+      }));
   }
   return clientPromise;
 }
