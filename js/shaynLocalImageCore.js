@@ -73,6 +73,25 @@ async function resizeBlobToTarget(blob, target){
   });
 }
 
+async function getModelCacheStatus(model='sd-turbo'){
+  if(typeof caches==='undefined') return {supported:false,entries:0,bytes:0};
+  try{
+    const cache=await caches.open('web-txt2img-v1');
+    const requests=await cache.keys();
+    let entries=0,bytes=0;
+    for(const request of requests){
+      if(!request.url.includes('/sd-turbo-ort-web/')) continue;
+      entries++;
+      const response=await cache.match(request);
+      const size=Number(response?.headers?.get('content-length')||0);
+      if(Number.isFinite(size)&&size>0) bytes+=size;
+    }
+    return {supported:true,model,entries,bytes};
+  }catch(error){
+    return {supported:false,entries:0,bytes:0,error:error?.message||String(error)};
+  }
+}
+
 function makeError(message, endpoint='local-model'){
   const e=new Error(message);
   e.provider='Shayn Core Local Image Engine';
@@ -186,6 +205,17 @@ export async function shaynLocalImageGeneration(prompt, options={}){
   const client=await getClient();
 
   if(!loaded){
+    const cacheStatusBefore=await getModelCacheStatus('sd-turbo');
+    options.onProgress?.({
+      phase:cacheStatusBefore.entries>0?'cache':'download',
+      pct:cacheStatusBefore.entries>0?100:0,
+      bytesDownloaded:cacheStatusBefore.bytes||0,
+      totalBytesExpected:cacheStatusBefore.bytes||null,
+      cacheHit:cacheStatusBefore.entries>0,
+      message:cacheStatusBefore.entries>0
+        ? 'فایل‌های مدل در Cache مرورگر پیدا شد؛ دانلود مجدد انجام نمی‌شود مگر Cache ناقص باشد.'
+        : 'مدل در Cache پیدا نشد؛ دریافت اولیه شروع می‌شود.'
+    });
     const caps=await detectBackends(client);
     const profile=getDeviceProfile(caps);
     if(!caps.webgpu && !caps.wasm){
@@ -193,6 +223,18 @@ export async function shaynLocalImageGeneration(prompt, options={}){
     }
     await loadModel(client,caps,profile,options.onProgress);
   }
+
+  const cacheStatusAfter=await getModelCacheStatus(activeModel==='sd-turbo'?'sd-turbo':activeModel);
+  options.onProgress?.({
+    phase:cacheStatusAfter.entries>0?'cache':'download',
+    pct:cacheStatusAfter.entries>0?100:0,
+    bytesDownloaded:cacheStatusAfter.bytes||0,
+    totalBytesExpected:cacheStatusAfter.bytes||null,
+    cacheHit:cacheStatusAfter.entries>0,
+    message:cacheStatusAfter.entries>0
+      ? 'مدل در Cache مرورگر موجود است و برای دفعات بعد از همان Cache استفاده می‌شود.'
+      : 'Cache مدل هنوز کامل شناسایی نشد.'
+  });
 
   const caps=await detectBackends(client);
   const profile=getDeviceProfile(caps);
@@ -264,7 +306,8 @@ export async function shaynLocalImageGeneration(prompt, options={}){
     output:[dataUrl],
     urls:[dataUrl],
     local:true,
-    timeMs:result.timeMs||0
+    timeMs:result.timeMs||0,
+    cacheStatus:cacheStatusAfter
   };
 }
 
