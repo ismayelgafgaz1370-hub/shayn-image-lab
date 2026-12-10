@@ -73,6 +73,144 @@ async function resizeBlobToTarget(blob, target){
   });
 }
 
+
+const MODEL_CACHE_NAME = 'web-txt2img-v1';
+const RESUMABLE_CHUNK_SIZE = 32 * 1024 * 1024;
+const RESUMABLE_MAX_RETRIES = 3;
+
+function chunkRequest(url, index){
+  return new Request(url + (url.includes('?')?'&':'?') + '__shayn_chunk=' + index);
+}
+
+async function probeRange(url){
+  const res=await fetch(url,{headers:{Range:'bytes=0-0'},cache:'no-store'});
+  if(res.status!==206) return {supported:false,response:res};
+  const range=res.headers.get('content-range')||'';
+  const match=range.match(/^bytes\\s+0-0\\/(\\d+)$/i);
+  const total=match?Number(match[1]):Number(res.headers.get('content-length')||0);
+  return {supported:Number.isFinite(total)&&total>0,response:res,total};
+}
+
+async function downloadChunkWithRetry(url,start,end,onBytes){
+  let lastError=null;
+  for(let attempt=1;attempt<=RESUMABLE_MAX_RETRIES;attempt++){
+    try{
+      const res=await fetch(url,{headers:{Range:'bytes='+start+'-'+end},cache:'no-store'});
+      if(res.status!==206) throw new Error('سرور دانلود تکه‌ای را نپذیرفت (HTTP '+res.status+').');
+      const buf=await res.arrayBuffer();
+      const expected=end-start+1;
+      if(buf.byteLength!==expected) throw new Error('تکهٔ دریافتی ناقص بود: '+buf.byteLength+' از '+expected+' بایت.');
+      onBytes?.(buf.byteLength);
+      return new Response(buf,{status:200,headers:{'Content-Type':'application/octet-stream','Content-Length':String(buf.byteLength)}});
+    }catch(error){
+      lastError=error;
+      if(attempt<RESUMABLE_MAX_RETRIES) await new Promise(resolve=>setTimeout(resolve,700*attempt));
+    }
+  }
+  throw lastError||new Error('دانلود تکه ناموفق بود.');
+}
+
+async function ensureResumableModelAsset(url,modelId,assetName,onProgress,grandOffset,grandTotal){
+  const cache=await caches.open(MODEL_CACHE_NAME);
+  const finalReq=new Request(url);
+  const existing=await cache.match(finalReq);
+  if(existing){
+    const size=Number(existing.headers.get('content-length')||0);
+    onProgress?.({phase:'download',asset:assetName,bytesDownloaded:grandOffset+size,totalBytesExpected:grandTotal,pct:Math.min(100,Math.round(((grandOffset+size)/grandTotal)*100)),message:'فایل '+assetName+' از Cache آماده است.'});
+    return size;
+  }
+
+  const probe=await probeRange(url);
+  if(!probe.supported){
+    const res=probe.response;
+    const fallback=res.status===200?res:await fetch(url,{cache:'no-store'});
+    if(!fallback.ok) throw new Error('دانلود '+assetName+' ناموفق بود: HTTP '+fallback.status);
+    const total=Number(fallback.headers.get('content-length')||0)||await fallback.clone().arrayBuffer().then(b=>b.byteLength);
+    await cache.put(finalReq,fallback.clone());
+    onProgress?.({phase:'download',asset:assetName,bytesDownloaded:grandOffset+total,totalBytesExpected:grandTotal,pct:Math.min(100,Math.round(((grandOffset+total)/grandTotal)*100)),message:'فایل '+assetName+' کامل دریافت و Cache شد.'});
+    return total;
+  }
+
+  const total=probe.total;
+  const chunkCount=Math.ceil(total/RESUMABLE_CHUNK_SIZE);
+  let completed=0;
+  for(let i=0;i<chunkCount;i++){
+    const req=chunkRequest(url,i);
+    if(await cache.match(req)){completed++;continue;}
+    const start=i*RESUMABLE_CHUNK_SIZE;
+    const end=Math.min(total-1,start+RESUMABLE_CHUNK_SIZE-1);
+    let receivedForAsset=completed*RESUMABLE_CHUNK_SIZE;
+    const chunk=await downloadChunkWithRetry(url,start,end,loaded=>{
+      receivedForAsset+=loaded;
+      onProgress?.({
+        phase:'download',asset:assetName,
+        bytesDownloaded:grandOffset+Math.min(total,receivedForAsset),
+        totalBytesExpected:grandTotal,
+        pct:Math.min(100,Math.round(((grandOffset+Math.min(total,receivedForAsset))/grandTotal)*100)),
+        message:'دانلود تکه‌ای '+assetName+' — بخش '+(i+1)+' از '+chunkCount
+      });
+    });
+    await cache.put(req,chunk);
+    completed++;
+  }
+
+  const stream=new ReadableStream({
+    async start(controller){
+      try{
+        for(let i=0;i<chunkCount;i++){
+          const response=await cache.match(chunkRequest(url,i));
+          if(!response) throw new Error('بخش '+(i+1)+' از '+chunkCount+' پیدا نشد.');
+          const reader=response.body?.getReader();
+          if(!reader) throw new Error('خواندن بخش '+(i+1)+' ممکن نیست.');
+          while(true){
+            const part=await reader.read();
+            if(part.done) break;
+            if(part.value) controller.enqueue(part.value);
+          }
+        }
+        controller.close();
+      }catch(error){controller.error(error);}
+    }
+  });
+  await cache.put(finalReq,new Response(stream,{status:200,headers:{
+    'Content-Type':'application/octet-stream',
+    'Content-Length':String(total),
+    'Cache-Control':'public, max-age=31536000'
+  }}));
+  for(let i=0;i<chunkCount;i++) await cache.delete(chunkRequest(url,i));
+  onProgress?.({phase:'download',asset:assetName,bytesDownloaded:grandOffset+total,totalBytesExpected:grandTotal,pct:Math.min(100,Math.round(((grandOffset+total)/grandTotal)*100)),message:'فایل '+assetName+' کامل شد و در Cache اصلی قرار گرفت.'});
+  return total;
+}
+
+async function prepareResumableModelCache(base,onProgress){
+  if(typeof caches==='undefined') return {supported:false,bytes:0,total:0};
+  const assets=[
+    {url:base+'/unet/model.onnx',name:'UNet'},
+    {url:base+'/text_encoder/model.onnx',name:'Text Encoder'},
+    {url:base+'/vae_decoder/model.onnx',name:'VAE Decoder'}
+  ];
+  let sizes=[];
+  for(const asset of assets){
+    const cached=await caches.open(MODEL_CACHE_NAME).then(cache=>cache.match(new Request(asset.url)));
+    if(cached){
+      sizes.push(Number(cached.headers.get('content-length')||0));
+      continue;
+    }
+    try{
+      const probe=await probeRange(asset.url);
+      sizes.push(probe.supported?probe.total:0);
+    }catch{sizes.push(0);}
+  }
+  const knownTotal=sizes.reduce((a,b)=>a+b,0);
+  let offset=0;
+  for(const asset of assets){
+    const estimatedTotal=knownTotal||2398*1024*1024;
+    const size=await ensureResumableModelAsset(asset.url,'sd-turbo',asset.name,onProgress,offset,estimatedTotal);
+    offset+=size;
+  }
+  return {supported:true,bytes:offset,total:knownTotal||offset};
+}
+
 async function getModelCacheStatus(model='sd-turbo'){
   if(typeof caches==='undefined') return {supported:false,entries:0,bytes:0};
   try{
@@ -205,7 +343,7 @@ export async function shaynLocalImageGeneration(prompt, options={}){
   const client=await getClient();
 
   if(!loaded){
-    const cacheStatusBefore=await getModelCacheStatus('sd-turbo');
+    const cacheStatusBefore=await getModelCacheStatus('sd-turbo');\n    if(cacheStatusBefore.entries===0){\n      try{\n        options.onProgress?.({phase:'download',pct:0,bytesDownloaded:0,totalBytesExpected:null,message:'دانلود تکه‌ای مدل شروع می‌شود؛ بخش‌های کامل برای ادامهٔ بعدی نگه داشته می‌شوند.'});\n        await prepareResumableModelCache(MODEL_BASE_URLS[0],options.onProgress);\n      }catch(error){\n        options.onProgress?.({phase:'download',pct:0,message:'دانلود تکه‌ای کامل نشد؛ مسیر دانلود معمولی کتابخانه ادامه پیدا می‌کند: '+(error?.message||String(error))});\n      }\n    }
     options.onProgress?.({
       phase:cacheStatusBefore.entries>0?'cache':'download',
       pct:cacheStatusBefore.entries>0?100:0,
