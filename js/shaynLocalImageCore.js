@@ -16,9 +16,6 @@ const MODEL_BASE_URLS = [
 
 async function getClient(){
   if(!clientPromise){
-    // Use the library's documented direct API instead of its CDN-hosted Worker.
-    // Browsers block constructing a Worker from a different origin (esm.sh).
-    // Direct inference still runs locally on this device through WebGPU/WASM.
     clientPromise = import('https://esm.sh/web-txt2img@0.3.1')
       .then(mod => ({
         detect: () => mod.detectCapabilities(),
@@ -128,7 +125,7 @@ function getGenerationProfile(profile, options={}){
   return {tier:profile.tier,suffix:profile.promptSuffix};
 }
 
-async function loadModel(client, caps, profile){
+async function loadModel(client, caps, profile, onProgress){
   const preferred=profile.model;
   const attempts=preferred==='janus-pro-1b' ? ['janus-pro-1b','sd-turbo'] : ['sd-turbo'];
   let lastReason='unknown';
@@ -143,13 +140,14 @@ async function loadModel(client, caps, profile){
     let lastNetworkError='unknown';
     for(const modelBaseUrl of MODEL_BASE_URLS){
       try{
+        onProgress?.({phase:'download',model,modelBaseUrl,pct:0,bytesDownloaded:0,totalBytesExpected:null,message:'در حال دریافت مدل تصویر…'});
         load=await client.load(model,{
           backendPreference:preferences,
           modelBaseUrl,
           wasmPaths:WASM_PATHS,
           wasmNumThreads:Math.max(1,Math.min(4,Number(navigator.hardwareConcurrency||2))),
           wasmSimd:true
-        },()=>{});
+        },progress=>onProgress?.({...progress,phase:progress?.phase||'download',model,modelBaseUrl}));
       }catch(error){
         lastNetworkError=error?.message||String(error);
         load={ok:false,message:lastNetworkError};
@@ -164,6 +162,7 @@ async function loadModel(client, caps, profile){
       activeQualityTier=model==='janus-pro-1b' ? 'ultra' : profile.tier;
       activeBackend=load?.backendUsed || (model==='janus-pro-1b' ? 'webgpu' : (caps.webgpu ? 'webgpu' : 'wasm'));
       loaded=true;
+      onProgress?.({phase:'loaded',model,pct:100,bytesDownloaded:load?.bytesDownloaded,totalBytesExpected:load?.totalBytesExpected,message:'مدل با موفقیت بارگذاری شد.'});
       return;
     }
     if(model!==attempts[attempts.length-1]){
@@ -192,7 +191,7 @@ export async function shaynLocalImageGeneration(prompt, options={}){
     if(!caps.webgpu && !caps.wasm){
       throw makeError('این دستگاه هیچ backend قابل استفاده‌ای برای اجرای محلی مدل تصویر شاین ندارد.','local-backend');
     }
-    await loadModel(client,caps,profile);
+    await loadModel(client,caps,profile,options.onProgress);
   }
 
   const caps=await detectBackends(client);
@@ -207,9 +206,10 @@ export async function shaynLocalImageGeneration(prompt, options={}){
     ? Number(options.seed)
     : Math.floor(Math.random()*2147483647);
 
+  options.onProgress?.({phase:'generation',pct:0,message:'مدل آماده شد؛ تولید تصویر شروع می‌شود.'});
   const {promise}=client.generate(
     {model:activeModel,prompt:qualityPrompt,seed},
-    ()=>{},
+    progress=>options.onProgress?.({...progress,phase:progress?.phase||'generation'}),
     {busyPolicy:'queue',debounceMs:0}
   );
 
@@ -246,6 +246,7 @@ export async function shaynLocalImageGeneration(prompt, options={}){
   }
   const dataUrl=await blobToDataUrl(finalBlob);
 
+  options.onProgress?.({phase:'complete',pct:100,message:'تولید تصویر کامل شد.'});
   return {
     id:'shayn_core_image_'+Date.now(),
     status:'succeeded',
