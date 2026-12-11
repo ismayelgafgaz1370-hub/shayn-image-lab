@@ -90,6 +90,14 @@ jobs:
           test -s "$GITHUB_WORKSPACE/voice-assets/tts/kokoro-fa/sherpa-onnx-tts.worker.js"
           rm -f "$GITHUB_WORKSPACE"/voice-assets-model.onnx "$GITHUB_WORKSPACE"/voice-assets-voices.bin "$GITHUB_WORKSPACE"/voice-assets-tokens.txt "$GITHUB_WORKSPACE"/voice-assets-lexicon.txt
 
+      - name: Publish Persian voice table
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p voice-assets/tts/kokoro-fa
+          wget -q --show-progress -O voice-assets/tts/kokoro-fa/voices.bin https://huggingface.co/Maximilian228/Geode-TTS-fa/resolve/main/voices.bin
+          test -s voice-assets/tts/kokoro-fa/voices.bin
+
       - name: Add TTS asset index
         shell: bash
         run: |
@@ -109,6 +117,7 @@ jobs:
           test -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.js
           test -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.wasm
           test -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.data
+          test -s voice-assets/tts/kokoro-fa/voices.bin
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
