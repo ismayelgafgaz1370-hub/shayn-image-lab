@@ -1,19 +1,18 @@
-name: Deploy Shayn Image Lab to GitHub Pages
+name: Build and Deploy Shayn Persian TTS Assets
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
-  actions: read
   pages: write
   id-token: write
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: true
+  group: shayn-image-lab-pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -24,16 +23,88 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Upload site
+
+      - name: Cache built Persian TTS
+        id: tts-cache
+        uses: actions/cache@v4
+        with:
+          path: voice-assets/tts/kokoro-fa
+          key: shayn-image-lab-kokoro-geode-ava-82m-sherpa-2.0.4-v1
+
+      - name: Setup Emscripten
+        if: steps.tts-cache.outputs.cache-hit != 'true'
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.23
+          actions-cache-folder: emsdk-cache
+
+      - name: Build Persian Geode Ava-82M Kokoro WASM voice
+        if: steps.tts-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v2.0.4 https://github.com/k2-fsa/sherpa-onnx.git /tmp/sherpa-onnx
+          mkdir -p /tmp/sherpa-onnx/wasm/tts/assets voice-assets/tts/kokoro-fa
+          wget -q --show-progress -O voice-assets-model.onnx https://huggingface.co/Maximilian228/Geode-TTS-fa/resolve/main/model.int8.onnx
+          wget -q --show-progress -O voice-assets-voices.bin https://huggingface.co/Maximilian228/Geode-TTS-fa/resolve/main/voices.bin
+          wget -q --show-progress -O voice-assets-tokens.txt https://huggingface.co/Maximilian228/Geode-TTS-fa/resolve/main/tokens.txt
+          wget -q --show-progress -O voice-assets-lexicon.txt https://huggingface.co/Maximilian228/Geode-TTS-fa/resolve/main/lexicon.txt
+          cp voice-assets-model.onnx /tmp/sherpa-onnx/wasm/tts/assets/model.onnx
+          cp voice-assets-voices.bin /tmp/sherpa-onnx/wasm/tts/assets/voices.bin
+          cp voice-assets-tokens.txt /tmp/sherpa-onnx/wasm/tts/assets/tokens.txt
+          cp voice-assets-lexicon.txt /tmp/sherpa-onnx/wasm/tts/assets/lexicon.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/sherpa-onnx/wasm/tts/sherpa-onnx-tts.js')
+          s=p.read_text()
+          s=s.replace('let modelType = 0;', 'let modelType = 8;')
+          s=s.replace('let usePhonemize = true;', 'let usePhonemize = false;')
+          s=s.replace("offlineTtsKokoroModelConfig.lexicon = './lexicon-us-en.txt,./lexicon-zh.txt';", "offlineTtsKokoroModelConfig.lexicon = './lexicon.txt';")
+          s=s.replace("ruleFsts = './phone-zh.fst,./date-zh.fst,./number-zh.fst';", "ruleFsts = '';")
+          p.write_text(s)
+          PY
+          cd /tmp/sherpa-onnx
+          export CXXFLAGS="${CXXFLAGS:-} -include stdlib.h -include stdint.h"
+          ./build-wasm-simd-tts.sh
+          rm -rf "$GITHUB_WORKSPACE/voice-assets/tts/kokoro-fa"
+          mkdir -p "$GITHUB_WORKSPACE/voice-assets/tts/kokoro-fa"
+          cp -a build-wasm-simd-tts/install/bin/wasm/tts/. "$GITHUB_WORKSPACE/voice-assets/tts/kokoro-fa/"
+          test -s "$GITHUB_WORKSPACE/voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.js"
+          test -s "$GITHUB_WORKSPACE/voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.wasm"
+          test -s "$GITHUB_WORKSPACE/voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.data"
+          test -s "$GITHUB_WORKSPACE/voice-assets/tts/kokoro-fa/sherpa-onnx-tts.worker.js"
+          rm -f "$GITHUB_WORKSPACE"/voice-assets-model.onnx "$GITHUB_WORKSPACE"/voice-assets-voices.bin "$GITHUB_WORKSPACE"/voice-assets-tokens.txt "$GITHUB_WORKSPACE"/voice-assets-lexicon.txt
+
+      - name: Add TTS asset index
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p voice-assets
+          cat > voice-assets/manifest.json <<'JSON'
+          {
+            "name": "Shayn Persian Geode Ava-82M local TTS",
+            "runtime": "sherpa-onnx",
+            "runtimeVersion": "2.0.4",
+            "model": "Geode-TTS-fa",
+            "source": "Maximilian228/Geode-TTS-fa",
+            "assetsPath": "tts/kokoro-fa/"
+          }
+          JSON
+          test -s voice-assets/manifest.json
+          test -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.js
+          test -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.wasm
+          test -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.data
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - name: Wait for Pages artifact registration
-        run: sleep 10
+
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
