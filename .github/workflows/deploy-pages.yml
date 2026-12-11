@@ -34,10 +34,20 @@ jobs:
         uses: actions/cache@v4
         with:
           path: voice-assets/tts/kokoro-fa
-          key: shayn-image-lab-kokoro-geode-ava-82m-sherpa-onnx-2.0.4-v1
+          key: shayn-image-lab-kokoro-geode-ava-82m-sherpa-onnx-2.0.4-v2
+
+      - name: Verify cached Persian TTS files
+        id: tts-cache-check
+        shell: bash
+        run: |
+          if [ -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.js ] && [ -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.wasm ] && [ -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.data ] && [ -s voice-assets/tts/kokoro-fa/sherpa-onnx-tts.worker.js ]; then
+            echo "cache-valid=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "cache-valid=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup Emscripten
-        if: steps.tts-cache.outputs.cache-hit != 'true'
+        if: steps.tts-cache.outputs.cache-hit != 'true' || steps.tts-cache-check.outputs.cache-valid != 'true'
         uses: mymindstorm/setup-emsdk@v14
         with:
           version: 4.0.23
