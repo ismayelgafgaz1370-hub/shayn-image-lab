@@ -34,7 +34,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: voice-assets/tts/kokoro-fa
-          key: shayn-image-lab-kokoro-geode-ava-82m-sherpa-2.0.4-v1
+          key: shayn-image-lab-kokoro-geode-ava-82m-sherpa-onnx-2.0.4-v1
 
       - name: Setup Emscripten
         if: steps.tts-cache.outputs.cache-hit != 'true'
@@ -108,3 +108,5 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000
