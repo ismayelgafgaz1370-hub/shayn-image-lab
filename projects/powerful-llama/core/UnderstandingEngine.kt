@@ -1,41 +1,59 @@
 package powerfulllama.core
 
 class UnderstandingEngine(private val normalizer: TextNormalizer = TextNormalizer()) {
-    private val greetings = setOf("سلام", "درود", "hello", "hi")
-    private val farewells = setOf("خداحافظ", "بدرود", "bye")
+    private val greetings = setOf("سلام", "درود", "hello", "hi", "سلامتی")
+    private val farewells = setOf("خداحافظ", "بدرود", "فعلا", "فعلاً", "bye")
+    private val questionWords = setOf("آیا", "چرا", "چگونه", "چطور", "چی", "چه", "کجا", "کی", "چهوقت", "چه‌وقت", "کیست", "کدام", "چند")
+    private val commandWords = setOf("بگو", "توضیح", "توضیح بده", "انجام", "انجام بده", "کن", "بده", "بساز", "بررسی", "بررسی کن", "حساب", "حساب کن", "پیدا", "پیدا کن")
+    private val metaWords = setOf("اسم", "نام", "یادته", "یادت", "می‌دونی", "میدونی", "کمک", "راهنما")
 
     fun analyze(input: String): SemanticFrame {
         val normalized = normalizer.normalize(input)
         val tokens = normalizer.tokenize(normalized)
-        val first = tokens.firstOrNull().orEmpty()
+        val tokenSet = tokens.toSet()
+        val lower = normalized.lowercase()
 
         val intent = when {
-            tokens.any { it in greetings } -> DialogueIntent.GREETING
-            tokens.any { it in farewells } -> DialogueIntent.FAREWELL
-            normalized.endsWith("?") || tokens.any { it in setOf("آیا", "چرا", "چگونه", "چی", "چه", "کجا", "کی", "کیست") } ->
-                DialogueIntent.QUESTION
-            tokens.any { it in setOf("بگو", "توضیح", "انجام", "کن", "بده") } -> DialogueIntent.COMMAND
-            normalized.isNotBlank() -> DialogueIntent.STATEMENT
-            else -> DialogueIntent.UNKNOWN
+            tokens.isEmpty() -> DialogueIntent.UNKNOWN
+            tokenSet.any { it in greetings } && tokens.size <= 5 -> DialogueIntent.GREETING
+            tokenSet.any { it in farewells } && tokens.size <= 6 -> DialogueIntent.FAREWELL
+            lower.endsWith("?") || tokenSet.any { it in questionWords } -> DialogueIntent.QUESTION
+            tokenSet.any { it in commandWords } -> DialogueIntent.COMMAND
+            tokenSet.any { it in metaWords } -> DialogueIntent.QUESTION
+            else -> DialogueIntent.STATEMENT
         }
 
         val questionKind = when {
-            tokens.any { it == "چرا" } -> QuestionKind.WHY
-            tokens.any { it == "چگونه" || it == "چطور" } -> QuestionKind.HOW
-            tokens.any { it == "کجا" } -> QuestionKind.WHERE
-            tokens.any { it == "کی" || it == "چه‌وقت" || it == "چهوقت" } -> QuestionKind.WHEN
-            tokens.any { it == "کیست" || it == "چهکسی" || it == "چه کسی" } -> QuestionKind.WHO
-            tokens.any { it == "چی" || it == "چه" } -> QuestionKind.WHAT
-            tokens.any { it == "آیا" } -> QuestionKind.YES_NO
+            tokenSet.any { it == "چرا" } -> QuestionKind.WHY
+            tokenSet.any { it == "چگونه" || it == "چطور" } -> QuestionKind.HOW
+            tokenSet.any { it == "کجا" } -> QuestionKind.WHERE
+            tokenSet.any { it == "کی" || it == "چه‌وقت" || it == "چهوقت" } -> QuestionKind.WHEN
+            tokenSet.any { it == "کیست" || it == "کدام شخص" } -> QuestionKind.WHO
+            tokenSet.any { it == "چی" || it == "چه" || it == "کدام" || it == "چند" } -> QuestionKind.WHAT
+            tokenSet.any { it == "آیا" } -> QuestionKind.YES_NO
             else -> QuestionKind.NONE
         }
 
-        val confidence = when (intent) {
-            DialogueIntent.UNKNOWN -> 0.0
-            DialogueIntent.QUESTION -> 0.85
+        val topic = tokens
+            .filterNot { it in questionWords || it in greetings || it in farewells }
+            .maxByOrNull { it.length }
+            ?.takeIf { it.length >= 2 }
+
+        val confidence = when {
+            intent == DialogueIntent.UNKNOWN -> 0.0
+            intent == DialogueIntent.QUESTION && questionKind != QuestionKind.NONE -> 0.92
+            intent == DialogueIntent.QUESTION -> 0.78
+            intent == DialogueIntent.COMMAND -> 0.88
             else -> 0.95
         }
 
-        return SemanticFrame(intent, questionKind, normalized, tokens, topic = first.ifBlank { null }, confidence)
+        return SemanticFrame(
+            intent = intent,
+            questionKind = questionKind,
+            normalizedText = normalized,
+            tokens = tokens,
+            topic = topic,
+            confidence = confidence
+        )
     }
 }
