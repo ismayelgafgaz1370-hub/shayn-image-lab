@@ -1,0 +1,51 @@
+project: powerful-llama
+status: design
+
+architecture:
+  family: decoder-only-transformer
+  style: llama-inspired
+  pretrained_weights: false
+  causal_language_model: true
+
+components:
+  normalization: RMSNorm
+  positional_encoding: RoPE
+  attention: configurable
+  mlp: gated-SwiGLU
+  residual_connections: true
+  language_model_head: true
+
+stages:
+  - tiny
+  - small
+  - medium
+  - large
+
+training:
+  objective: next-token-prediction
+  optimizer: AdamW
+  checkpointing: true
+  gradient_accumulation: true
+
+inference:
+  kv_cache: true
+  sampling:
+    - greedy
+    - temperature
+    - top_k
+    - top_p
+
+evaluation:
+  - perplexity
+  - persian
+  - english
+  - conversation
+  - mathematics
+  - reasoning
+  - coding
+  - instruction_following
+  - context_retention
+
+independence:
+  external_llm_inference: false
+  pretrained_llama_weights: false
