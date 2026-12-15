@@ -1,51 +1,45 @@
-project: powerful-llama
-status: design
+project: powerful-language-engine
+status: runtime-foundation
 
-architecture:
-  family: decoder-only-transformer
-  style: llama-inspired
-  pretrained_weights: false
-  causal_language_model: true
-
-components:
-  normalization: RMSNorm
-  positional_encoding: RoPE
-  attention: configurable
-  mlp: gated-SwiGLU
-  residual_connections: true
-  language_model_head: true
-
-stages:
-  - tiny
-  - small
-  - medium
-  - large
-
-training:
-  objective: next-token-prediction
-  optimizer: AdamW
-  checkpointing: true
-  gradient_accumulation: true
-
-inference:
-  kv_cache: true
-  sampling:
-    - greedy
-    - temperature
-    - top_k
-    - top_p
-
-evaluation:
-  - perplexity
-  - persian
-  - english
-  - conversation
-  - mathematics
-  - reasoning
-  - coding
-  - instruction_following
-  - context_retention
-
-independence:
+engine:
+  type: code-and-data-language-engine
   external_llm_inference: false
-  pretrained_llama_weights: false
+  pretrained_weights: false
+  gpu_required: false
+  shayn_dependency: false
+
+language_data:
+  storage: indexed-data
+  hardcoded_billion_if_else: false
+  planned_categories:
+    - vocabulary
+    - meanings
+    - synonyms
+    - antonyms
+    - phrases
+    - sentence_patterns
+    - grammar
+    - question_answer_patterns
+    - concepts
+    - general_knowledge
+    - dialogue_patterns
+
+runtime:
+  normalization: true
+  understanding: planned
+  context: planned
+  retrieval: planned
+  reasoning: planned
+  response_generation: planned
+  verification: planned
+
+remote:
+  enabled: true
+  protocol_version: 1
+  transport: http
+  engine_core_depends_on_http: false
+  shayn_is_web_app: false
+
+future:
+  android_native_adapter: supported_by_boundary
+  offline_runtime: possible
