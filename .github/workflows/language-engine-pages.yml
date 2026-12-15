@@ -21,9 +21,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/configure-pages@v5
+
+      - name: Prepare Pages site
+        run: |
+          rm -rf _site
+          mkdir -p _site/projects/powerful-llama/web
+          cp -R projects/powerful-llama/web/. _site/projects/powerful-llama/web/
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: './projects/powerful-llama/web'
+          path: './_site'
+
       - id: deployment
         uses: actions/deploy-pages@v4
