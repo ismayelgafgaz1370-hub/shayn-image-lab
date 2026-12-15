@@ -1,69 +1,86 @@
 # Architecture
 
-## 1. Model
+## 1. Engine core
 
-Causal decoder-only Transformer.
+The core is an independent code/data language engine, not a pretrained LLM.
 
-Each block:
-
+```
 Input
-→ RMSNorm
-→ RoPE-aware causal self-attention
-→ residual
-→ RMSNorm
-→ gated MLP
-→ residual
+→ normalization
+→ language understanding
+→ context retrieval
+→ knowledge retrieval
+→ rule/logic reasoning
+→ response composition
+→ verification
+→ output
+```
 
-Output:
-final RMSNorm → language-model head → next-token logits
+## 2. Language data
 
-## 2. Core components
+Language resources remain separate from executable logic:
 
-- Token embeddings
-- Rotary positional embeddings (RoPE)
-- Multi-head/grouped-query attention as a configurable option
-- Causal attention mask
-- RMSNorm
-- SwiGLU-style gated MLP
-- Residual connections
-- Final normalization
-- LM head
+- vocabulary
+- meanings
+- synonyms/antonyms
+- phrases and collocations
+- sentence patterns
+- grammar
+- question/answer patterns
+- concepts and relationships
+- general knowledge
+- dialogue patterns
 
-## 3. Training layers
+Large datasets are indexed and retrieved; they are not converted into billions of hard-coded branches.
 
-Data pipeline:
-raw data → normalization → quality filtering → deduplication → document packing → tokenization
+## 3. Conversation runtime
 
-Optimization:
-AdamW-compatible optimizer → learning-rate scheduler → gradient accumulation → mixed precision when supported → checkpointing
+The runtime maintains:
 
-## 4. Inference
+- current conversation context
+- recent messages
+- detected intent
+- question type
+- topic
+- references to previous turns
+- retrieved knowledge
+- response constraints
 
-Tokenizer → model → KV cache → sampling → decoded text
+## 4. Reasoning
 
-Sampling must support temperature, top-k, top-p and deterministic greedy generation.
+Reasoning is deterministic/code-driven at the core:
 
-## 5. Evaluation
+- rule matching
+- structured transformations
+- retrieval
+- scoring/ranking
+- arithmetic and symbolic operations where applicable
+- response verification
 
-Evaluate independently on:
-- perplexity
-- Persian language
-- English language
-- conversation
-- mathematics
-- reasoning
-- coding
-- instruction following
-- context retention
+## 5. Remote boundary
 
-## 6. Scaling strategy
+HTTP is an adapter only:
 
-The project will not jump directly to a large model.
+```
+Shayn APK
+→ Remote Client
+→ HTTP Adapter
+→ Engine Core
+→ HTTP Adapter
+→ Remote Client
+→ Shayn APK
+```
 
-Tiny → Small → Medium → Large
+The engine core must remain importable/executable without HTTP.
 
-A larger stage is accepted only after the previous stage passes correctness and stability tests.
+## 6. Independence boundary
 
-## 7. Independence boundary
+The engine must not require:
 
-The model itself must not call another LLM to produce its answers. External services, if ever used for data acquisition or experiments, must remain outside the inference core.
+- external LLM inference
+- pretrained LLM weights
+- GPU inference
+- paid AI APIs
+- API keys for language generation
+
+Internet access is only required when Shayn chooses to use the remote engine. The engine itself can remain independent of Web UI technology.
