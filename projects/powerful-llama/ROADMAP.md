@@ -36,3 +36,14 @@
 - [ ] Android adapter
 - [ ] Offline package format
 - [ ] Optional local execution inside Shayn
+
+
+## Intelligent Core — implemented foundation
+- text normalization and tokenization
+- semantic frame with dialogue intent and question kind
+- deterministic understanding pipeline
+- response planning
+- response verification
+- first composed `IntelligentLanguageEngine`
+
+This is the foundation only; it is not yet a full knowledge/reasoning engine. Next work should add indexed vocabulary, patterns, concepts, retrieval, context, and reasoning without turning the system into a giant if/else tree.
