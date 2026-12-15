@@ -3,32 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Powerful Language Engine — Neural Web Prototype</title>
+<title>هسته زبان هوشمند</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="app">
-  <header><h1>هسته زبان هوشمند</h1><p>شبکه تارعنکبوتیِ دانش، حافظه، زبان و استدلال</p></header>
-  <section class="network">
-    <div class="core" id="core">🧠<span>هسته هوشمند</span></div>
-    <div class="nodes" id="nodes">
-      <div class="node n1" data-node="زبان">زبان</div>
-      <div class="node n2" data-node="دانش">دانش</div>
-      <div class="node n3" data-node="علوم">علوم</div>
-      <div class="node n4" data-node="حافظه">حافظه</div>
-      <div class="node n5" data-node="جستجو">جستجو</div>
-      <div class="node n6" data-node="استدلال">استدلال</div>
-      <div class="node n7" data-node="مفاهیم">مفاهیم</div>
-      <div class="node n8" data-node="گفتگو">گفتگو</div>
-    </div>
-    <svg class="web" id="web" aria-hidden="true"></svg>
-  </section>
-  <section id="chat" class="chat"></section>
+  <header>
+    <h1>هسته زبان هوشمند</h1>
+    <p>آزمایش ساده گفت‌وگو با موتور زبان</p>
+  </header>
+  <section id="chat" class="chat" aria-live="polite"></section>
   <form id="form" class="input">
-    <input id="message" autocomplete="off" placeholder="یک جمله، سؤال یا درخواست بنویس..." />
-    <button>ارسال</button>
+    <input id="message" autocomplete="off" placeholder="پیامت را بنویس..." />
+    <button type="submit">ارسال</button>
   </form>
-  <div id="status" class="status">هسته آماده است</div>
+  <div id="status" class="status">آماده گفتگو</div>
 </main>
 <script src="engine.js"></script>
 </body>
