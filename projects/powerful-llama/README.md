@@ -1,37 +1,61 @@
-# Powerful Llama — Independent LLM Project
+# Powerful Language Engine — Independent Project
 
-A standalone research project for building a powerful causal language model from scratch.
+A standalone language and conversation engine built from internal code, rules, indexed knowledge, and language data.
 
 ## Goal
 
-Build an independent LLM with a Llama-inspired Transformer architecture while training its own weights from scratch. This project does not import pretrained Llama/Qwen/GPT weights.
+Build a language engine that can understand and generate useful conversations without depending on an external LLM, pretrained model, GPU inference, or cloud AI provider.
 
-## Design principles
+The engine is independent from Shayn. Shayn may later consume it remotely, while remaining a fully Native Android APK.
 
-- Independent model weights
-- Causal Transformer language model
-- Llama-inspired architecture: RMSNorm, RoPE, gated MLP, causal self-attention
-- Modular tokenizer, model, data, training, inference, and evaluation
-- Start with small models and scale only after each stage is verified
-- No dependency on an external LLM for inference
-- No hidden cloud inference path
+## Architecture
 
-## Planned pipeline
+```
+Language data → indexes → understanding → context → reasoning → response generation
+                                      ↑
+                              independent runtime
+```
 
-Data → cleaning/filtering/deduplication → tokenizer → pretraining → instruction tuning → preference/alignment → evaluation → inference
+A remote HTTP adapter is provided only as an access layer. The engine core is not a Web App and does not depend on HTTP.
 
-## Initial milestone
+## Remote use by Shayn
 
-Implement and verify a tiny end-to-end model before scaling:
-1. tokenizer
-2. model configuration
-3. Transformer block
-4. causal attention
-5. training loop
-6. checkpoint save/load
-7. text generation
-8. evaluation
+```
+Shayn Native APK
+    ↓
+Remote Language Client
+    ↓
+Internet
+    ↓
+Powerful Language Engine
+    ↓
+response
+    ↓
+Shayn Native APK
+```
+
+Shayn does not contain a copy of the engine in this mode.
+
+## Future local mode
+
+The same engine boundary can later receive an Android/Native adapter. That is optional and does not change the remote protocol.
+
+## Knowledge scaling
+
+Large language resources will be stored as data and indexes, not as billions of hard-coded if/else statements.
+
+Planned data categories:
+- vocabulary and meanings
+- synonyms and antonyms
+- phrases and collocations
+- sentence patterns
+- grammar rules
+- question/answer patterns
+- concepts and relationships
+- general knowledge
+- dialogue patterns
+- Persian colloquial language
 
 ## Status
 
-Architecture/design phase. No trained model exists yet.
+Initial independent runtime and remote-access boundary created. The language knowledge base and deeper understanding/reasoning layers are still under development.
