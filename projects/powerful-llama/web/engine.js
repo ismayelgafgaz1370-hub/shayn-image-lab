@@ -23,10 +23,11 @@ const colloquialSeeds = `
 خوشحالم خوشحال ناراحتم ناراحتم عصبانیم عصبانی نگرانم نگرانی می‌ترسم ترسیدم می‌ترسم دوست دارم دوستت دارم دوستش دارم متنفرم عاشقشم حال‌خوب حال‌بد حالم خوبه حالم بده دلم می‌خواد دلم‌نمی‌خواد دلم‌تنگه دلم‌تنگ‌شده دلم‌قرصه خیالم راحته خیالم‌راحت‌شد خیالم‌راحت‌نیست نگران نباش نگران‌نباش نترس آروم باش آروم آرومم کن کمکم کن کمک لازم دارم کمک می‌خوام کمکم‌می‌کنی
 `.trim().split(/\\s+/).filter(Boolean);
 
+const colloquialVocabulary = [...colloquialSeeds];
 const vocabulary = [];
 const seenWords = new Set();
 const forms = ["", "‌ها", "‌ی", "‌مند", "‌دار", "‌محور"];
-for (const root of vocabularySeeds) {
+for (const root of [...vocabularySeeds, ...colloquialVocabulary]) {
   for (const suffix of forms) {
     const word = root + suffix;
     if (!seenWords.has(word)) {
