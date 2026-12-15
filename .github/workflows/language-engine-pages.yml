@@ -2,7 +2,9 @@ name: Deploy language engine web test
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feature/response-decision-engine
   workflow_dispatch:
 
 permissions:
