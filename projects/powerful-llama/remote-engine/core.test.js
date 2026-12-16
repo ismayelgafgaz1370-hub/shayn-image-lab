@@ -1,0 +1,1 @@
+const core=require("../web/core/language-core.js");for(const q of ["سلام","سلام","khubi","2+3","پایتخت ایران چیه؟","چرا آسمان آبیه؟"]){const r=core.respond(q,[]);if(!r.ok||!r.reply)throw Error(q);console.log("PASS",q,"=>",r.reply)}console.log("CORE",core.VERSION,"OK");
