@@ -145,16 +145,39 @@ function add(text,cls){
  chat.scrollTop=chat.scrollHeight;
 }
 
-form.addEventListener("submit",e=>{
- e.preventDefault();
+function sendMessage(){
  const text=input.value.trim();
- if(!text)return;
+ if(!text)return false;
  add(text,"user");
- const r=respond(text);
- add(r.answer,"engine");
- status.textContent="هسته: "+r.frame.intent+(r.frame.kind!=="none"?" / "+r.frame.kind:"")+(r.frame.topic?" / "+r.frame.topic:"");
+ try{
+  const r=respond(text);
+  add(r.answer,"engine");
+  status.textContent="هسته: "+r.frame.intent+(r.frame.kind!=="none"?" / "+r.frame.kind:"")+(r.frame.topic?" / "+r.frame.topic:"");
+ }catch(error){
+  add("خطا در پردازش پیام. دوباره تلاش کن.","engine");
+  status.textContent="هسته: خطای پردازش";
+  console.error(error);
+ }
  input.value="";
  input.focus();
+ return true;
+}
+
+form.addEventListener("submit",e=>{
+ e.preventDefault();
+ sendMessage();
+});
+
+form.querySelector("button").addEventListener("click",e=>{
+ e.preventDefault();
+ sendMessage();
+});
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
 });
 
 add("سلام! اینجا می‌توانی مستقیماً با نمونه اولیه هسته زبان هوشمند گفتگو کنی.","engine");
