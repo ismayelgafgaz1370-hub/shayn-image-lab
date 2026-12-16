@@ -18,22 +18,32 @@
     <button id="send" type="button">ارسال</button>
   </form>
   <div id="status" class="status">آماده گفتگو</div>
+
+</main>
+<script src="intelligence.js?v=4"></script>
+<script src="engine.js?v=5"></script>
 <script>
 (function(){
-  const form=document.getElementById("form"), input=document.getElementById("message"), button=document.getElementById("send");
-  function send(){
-    if(typeof window.sendMessage==="function"){ window.sendMessage(); return; }
-    const text=input.value.trim(); if(!text) return;
-    const chat=document.getElementById("chat"); const d=document.createElement("div"); d.className="msg user"; d.textContent=text; chat.appendChild(d); input.value=""; input.focus();
-    const s=document.getElementById("status"); s.textContent="هسته در حال بارگذاری است؛ دوباره ارسال کن.";
+  function boot(){
+    const form=document.getElementById("form"),input=document.getElementById("message"),button=document.getElementById("send"),status=document.getElementById("status");
+    if(!form||!input||!button)return;
+    const dispatch=function(e){
+      if(e)e.preventDefault();
+      if(typeof window.sendMessage==="function") window.sendMessage();
+      else if(status) status.textContent="هسته: موتور زبان بارگذاری نشد";
+    };
+    form.addEventListener("submit",dispatch);
+    button.addEventListener("click",dispatch);
+    input.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey)dispatch(e);});
+    if(window.PowerfulEngineReady&&status) status.textContent="هسته: آماده گفتگو";
   }
-  button.addEventListener("click",send);
-  form.addEventListener("submit",function(e){e.preventDefault();send();});
+  window.addEventListener("error",function(e){
+    const s=document.getElementById("status");
+    if(s)s.textContent="هسته: خطای JavaScript";
+    console.error(e.error||e.message);
+  });
+  boot();
 })();
 </script>
-</main>
-<script src="intelligence.js?v=3"></script>
-<script src="engine.js?v=4"></script>
-<script>window.addEventListener("error",function(e){var s=document.getElementById("status");if(s)s.textContent="هسته: خطای بارگذاری جاوااسکریپت";console.error(e.error||e.message);});</script>
 </body>
 </html>
