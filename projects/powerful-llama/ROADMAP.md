@@ -1,38 +1,40 @@
 # Powerful Language Engine Roadmap
-
-## Phase 1 — Native foundation
-- [x] Platform-independent engine interface
-- [x] Deterministic starter runtime
-- [ ] Tokenization and normalization
-- [ ] Vocabulary store
-- [ ] Indexed sentence/pattern store
-
-## Phase 2 — Language understanding
-- [ ] Intent detection
-- [ ] Question classification
-- [ ] Semantic frames
-- [ ] Context resolution
-- [ ] Persian grammar and colloquial rules
-
-## Phase 3 — Conversation
-- [ ] Dialogue state
-- [ ] Multi-turn context
-- [ ] Response planning
+## Phase 1 — Unified foundation
+- [x] Platform-independent core
+- [x] Browser adapter
+- [x] Remote adapter
+- [x] Normalization
+- [x] Initial Finglish normalization
+- [x] Intent/question classification
+- [x] Conversation state
+- [x] Indexed starter knowledge
+- [x] Automated pre-deploy tests
+## Phase 2 — Understanding
+- [x] Semantic frame
+- [x] Topic extraction
+- [x] Recent-turn references
+- [ ] Full Persian grammar
+- [ ] General phonetic Finglish normalization
+- [ ] Entity/concept resolution
+## Phase 3 — Reasoning
+- [x] Arithmetic
+- [x] Basic deterministic rules
+- [ ] Multi-step reasoning
+- [ ] Contradiction resolution
+- [ ] Confidence scoring
 - [ ] Response verification
-
 ## Phase 4 — Knowledge
+- [x] Indexed knowledge interface
 - [ ] Concepts and relations
 - [ ] General knowledge datasets
-- [ ] Question/answer knowledge
-- [ ] Large-scale indexed language corpus
-
+- [ ] Large Persian language resources
+- [ ] Dialogue patterns
 ## Phase 5 — Remote access
-- [ ] Stable request/response protocol
+- [x] Stable request/response boundary
+- [x] Remote adapter
 - [ ] Authentication boundary
-- [ ] Remote adapter
-- [ ] Shayn remote client specification
-
-## Phase 6 — Android integration
-- [ ] Android adapter
+- [ ] Shayn client implementation
+## Phase 6 — Android
+- [ ] Native adapter
 - [ ] Offline package format
-- [ ] Optional local execution inside Shayn
+- [ ] Optional local execution
