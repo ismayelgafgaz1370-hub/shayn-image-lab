@@ -71,8 +71,28 @@ const definitions = {
   "عشق":"احساس عمیق علاقه، دلبستگی و توجه به فرد، موجود یا موضوعی دیگر."
 };
 
-const normalize=s=>s.trim().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
+const typoMap={
+ "ثطری":"طوری","چطثری":"چطوری","چطوریی":"چطوری","چطوري":"چطوری",
+ "چیکار":"چیکار","چکار":"چیکار","چیکارا":"چیکار",
+ "میکنی":"می‌کنی","ميکنی":"می‌کنی","میکنم":"می‌کنم","میکنه":"می‌کنه",
+ "خوبیی":"خوبی","خوبين":"خوبین","حالتچطوره":"حالت چطوره"
+};
+const normalize=s=>{
+ let n=s.trim().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/ـ/g,"").replace(/\s+/g," ");
+ for(const [a,b] of Object.entries(typoMap)) n=n.replaceAll(a,b);
+ return n;
+};
 const tokenize=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+const intentPhrases=[
+ {patterns:["چیکار می‌کنی","چیکار میکنی","چکار می‌کنی","چه کار می‌کنی","چه‌کار می‌کنی"],intent:"self_activity",answer:"الان دارم پیامت را بررسی می‌کنم و بر اساس معنی و زمینه‌اش پاسخ می‌سازم."},
+ {patterns:["چطوری","چطوری؟","حالت چطوره","حالت چطوره؟","داداش چطوری","داداش چطوری؟","داداش چطثری"],intent:"wellbeing",answer:"خوبم داداش، ممنون که پرسیدی. تو چطوری؟"},
+ {patterns:["چه خبر","چه خبر؟","چه‌خبر","چه‌خبر؟"],intent:"news_chat",answer:"فعلاً خبر خاصی ندارم؛ ولی آماده‌ام باهات حرف بزنم. تو چه خبر؟"}
+];
+function matchIntentPhrase(text){
+ const n=normalize(text).replace(/[؟?!.،]+$/g,"");
+ return intentPhrases.find(x=>x.patterns.some(p=>n===p||n.includes(p)))||null;
+}
 
 const conversationReplies=[
  {patterns:["خوبی","خوب هستی","حالت چطوره","حالت چطور است","چطوری","چطور هستی"],answer:"ممنون، خوبم. آماده‌ام باهات گفتگو کنم."},
@@ -82,6 +102,8 @@ const conversationReplies=[
 
 function findConversation(text){
  const n=normalize(text).replace(/[؟?!.،]+$/g,"");
+ const phrase=matchIntentPhrase(n);
+ if(phrase) return {answer:phrase.answer,intent:phrase.intent};
  return conversationReplies.find(x=>x.patterns.some(p=>n===p||n.includes(p)))||null;
 }
 
@@ -120,10 +142,10 @@ function retrieve(frame){
 }
 
 function respond(text){
- const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text);
+ const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),phrase=matchIntentPhrase(text);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
- if(frame.intent==="greeting")answer="سلام! آماده‌ام باهات گفتگو کنم.";
+ if(phrase) { answer=phrase.answer; frame.intent=phrase.intent; }\n else if(frame.intent==="greeting")answer="سلام! آماده‌ام باهات گفتگو کنم.";
  else if(frame.intent==="farewell")answer="خداحافظ! هر وقت خواستی ادامه می‌دهیم.";
  else if(conversation)answer=conversation.answer;
  else if(definitionKey)answer=definitions[definitionKey];
