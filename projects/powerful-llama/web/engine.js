@@ -238,7 +238,10 @@ function extractQuestionFrame(text){
  if(!n)return null;
  const frame={intent:"question",modality:"question",action:null,target:null,state:null,raw:n,kind:"what",time:null};
  const temporal=n.match(/^(پریشب|دیشب|دیروز|امروز|امشب|الان|فردا|پسفردا)\s+(.+)$/);
- const qtext=temporal?temporal[2]:n;
+ let qtext=temporal?temporal[2]:n;
+ // Ignore polite/address words before classifying the actual question.
+ qtext=qtext.replace(/^(?:سلامتی|خب|خوب|راستی)\s+/,'').trim();
+ qtext=qtext.replace(/^(?:عشقم|نفسم|جانم|عزیزم|عمرم|زندگیم|گلم|ماهم|ماه‌من|دلبرم|دل‌من|جونم|جونی|داداش|داش|رفیق|رفیقم|آبجی|عزیز)\s+/,'').trim();
  if(temporal) frame.time=temporal[1];
  if(/^(?:کجا|کجایی|کجا هستی|کجا بودی|کجا میری|کجا می‌ری|کجا رفتی)\b/.test(qtext)){
   frame.kind="where"; frame.state="location_question"; return frame;
@@ -258,9 +261,6 @@ function extractQuestionFrame(text){
  if(/^(?:آیا|مگر|مگه|نکنه)\b/.test(qtext)){
   frame.kind="yes_no"; frame.state="boolean_question"; return frame;
  }
- if(/^(?:چی|چه|چیه|چه چیزی|کدام|کدوم|چند|چقدر)\b/.test(qtext)){
-  frame.kind="what"; frame.state="information_question"; return frame;
- }
  if(/^(?:چیکار|چکار|چه کار|چه‌کار)(?:\s+|$)/.test(qtext)){
   frame.kind="what"; frame.state="activity_question";
   frame.action=qtext.replace(/^(?:چیکار|چکار|چه کار|چه‌کار)\s*/,"").trim()||null;
@@ -269,10 +269,12 @@ function extractQuestionFrame(text){
  if(/^(?:خوبی|حالت چطوره|چطوری)\b/.test(qtext)){
   frame.kind="how"; frame.state="wellbeing_question"; return frame;
  }
+ if(/^(?:چی|چه|چیه|چه چیزی|کدام|کدوم|چند|چقدر)\b/.test(qtext)){
+  frame.kind="what"; frame.state="information_question"; return frame;
+ }
  if(/[؟?]$/.test(qtext)){ frame.kind="what"; frame.state="generic_question"; return frame; }
  return null;
 }
-
 function extractSemanticFrame(text){
  const n=cleanSemanticText(text);
  const frame={intent:"statement",modality:null,action:null,target:null,state:null,raw:n,kind:"none",meaning:null};
@@ -886,7 +888,7 @@ function respond(text){
   if(semantic.state==="wellbeing_question") answer="ممنون عشقم ❤️ خوبم؛ تو چطوری؟";
   else answer="آره عشقم، بگو ببینم دقیقاً چی می‌خوای بدونی؟";
  }
- else if(frame.tokens.some(x=>["عشقم","داداش","داش","رفیق","عزیزم","آبجی","جانم"].includes(x)) && frame.intent==="statement"){
+ else if(extractAddressTokens(frame).length>0 && frame.intent==="statement"){
   answer=frame.tokens.includes("عشقم") ? "جان دلم ❤️ بگو، گوش می‌دم." : "جان داش ❤️ بگو ببینم چی شده.";
  }
  else if(semantic && (semantic.intent==="desire"||semantic.intent==="emotion"||semantic.intent==="state")) answer=semanticResponse(semantic);
