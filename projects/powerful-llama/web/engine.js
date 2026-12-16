@@ -273,7 +273,10 @@ function retrieve(frame){
 }
 
 function respond(text){
- const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text);\n // Guardrail: personal/emotional statements must never enter unrelated knowledge retrieval.\n if(frame.emotion!=="neutral" && frame.intent==="statement") frame.intent="personal_state";\n if(frame.intent==="personal_intention") retrieved.knowledgeHits.length=0;
+ const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text);
+ // Guardrail: personal/emotional statements must never enter unrelated knowledge retrieval.
+ if(frame.emotion!=="neutral" && frame.intent==="statement") frame.intent="personal_state";
+ if(frame.intent==="personal_intention") retrieved.knowledgeHits.length=0;
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
  const emotionReplies={
