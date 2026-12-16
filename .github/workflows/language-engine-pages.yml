@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - feature/response-decision-engine
+    paths:
+      - 'projects/powerful-llama/web/**'
+      - '.github/workflows/language-engine-pages.yml'
   workflow_dispatch:
 
 permissions:
