@@ -1,54 +1,44 @@
 name: Deploy language engine web test
-
 on:
   push:
-    branches:
-      - main
-      - feature/response-decision-engine
+    branches: [main]
     paths:
       - 'projects/powerful-llama/web/**'
+      - 'projects/powerful-llama/remote-engine/**'
       - '.github/workflows/language-engine-pages.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: true
-
 jobs:
-  deploy:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
+      - name: Syntax check
+        run: |
+          node --check projects/powerful-llama/web/core/language-core.js
+          node --check projects/powerful-llama/web/engine.js
+          node --check projects/powerful-llama/remote-engine/engine.js
+      - name: Core behavior test
+        run: node projects/powerful-llama/remote-engine/core.test.js
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-
       - name: Prepare Pages site
         run: |
           rm -rf _site
           mkdir -p _site
           cp -R projects/powerful-llama/web/. _site/
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: './_site'
-
-      - name: Wait for Pages artifact indexing
-        run: sleep 15
-
       - id: deployment
         uses: actions/deploy-pages@v4
-
-# deploy after chat send fix
-
-# chat engine repair deployment trigger
-# send flow verification
-# response resilience deployment
-
-# fresh asset cache bust
-
-# deploy syntax-repair 2026-12-16
