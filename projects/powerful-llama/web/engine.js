@@ -95,16 +95,44 @@ function matchIntentPhrase(text){
 }
 
 const conversationReplies=[
- {patterns:["خوبی","خوب هستی","حالت چطوره","حالت چطور است","چطوری","چطور هستی"],answer:"ممنون، خوبم. آماده‌ام باهات گفتگو کنم."},
- {patterns:["چه خبر","خبری هست"],answer:"فعلاً اینجا آماده‌ام باهات گفتگو کنم و درخواستت را بررسی کنم."},
- {patterns:["مرسی","ممنون","دمت گرم"],answer:"خواهش می‌کنم."}
+ {patterns:["خوبی","خوب هستی","حالت چطوره","حالت چطور است","چطوری","چطور هستی"],answers:["ممنون، خوبم. تو چطوری؟","خوبم، مرسی که پرسیدی. تو چه خبر؟","خوبم و آماده‌ام باهات حرف بزنم. خودت خوبی؟"]},
+ {patterns:["چه خبر","خبری هست"],answers:["فعلاً خبر خاصی ندارم؛ تو چه خبر؟","همه‌چیز آماده است برای گفتگو. تو چه خبر داری؟","فعلاً اینجام و گوش می‌دم؛ چه خبر از تو؟"]},
+ {patterns:["مرسی","ممنون","دمت گرم"],answers:["خواهش می‌کنم.","قربانت، خوشحالم که کمک کردم.","خواهش می‌کنم رفیق."]}
 ];
+
+const emotionalPatterns=[
+ {state:"sad",patterns:["ناراحتم","ناراحتی","ناراحنه","حالم بده","حالم بد است","حالم خوب نیست","خوشحال نیستم","غمگینم","دلم گرفته","دلم گرفته است"],answers:["متأسفم که حالت خوب نیست. اگر دوست داری بگو چی شده؛ گوش می‌دم.","می‌فهمم؛ ناراحتی سخته. اگه خواستی درباره‌اش حرف بزنیم، من گوش می‌دم.","متأسفم که امشب حالت خوب نیست. دوست داری بگی چی ناراحتت کرده؟"]},
+ {state:"happy",patterns:["خوشحالم","خوشحالی","حالم خوبه","حالم خوب است","خیلی خوشحالم","راضی‌ام","راضی هستم"],answers:["چه خوب! خوشحالم که حالت خوبه. چی باعث شده خوشحال باشی؟","عالیه! 😄 چه اتفاق خوبی افتاده؟","چه خبر خوبی! دوست داری برام تعریف کنی چی خوشحالت کرده؟"]},
+ {state:"angry",patterns:["عصبانی‌ام","عصبانی ام","عصبانی‌ام","عصبانی هستم","کلافه‌ام","کلافه ام","حرصم گرفته"],answers:["می‌فهمم؛ عصبانیت می‌تونه خیلی سنگین باشه. اگه دوست داری بگو چی عصبانی‌ات کرده.","حق داری ناراحت یا عصبانی باشی. می‌خوای درباره چیزی که اتفاق افتاده حرف بزنیم؟"]},
+ {state:"worried",patterns:["نگرانم","نگران هستم","استرس دارم","می‌ترسم","می ترسم","دلشوره دارم","نگرانم کرده"],answers:["می‌فهمم که نگرانی. اگر دوست داری بگو نگرانی‌ات درباره چیه تا با هم بررسیش کنیم.","نگران بودن طبیعیه. بگو چی ذهنت رو درگیر کرده؛ با هم نگاهش می‌کنیم."]}
+];
+
+function matchEmotionalState(text){
+ const n=normalize(text).replace(/[؟?!.،]+/g,"");
+ for(const item of emotionalPatterns){
+  if(item.patterns.some(p=>n===p||n.includes(p))) return item;
+ }
+ return null;
+}
+
+function variedAnswer(item){
+ const answers=item.answers||[item.answer];
+ if(!answers.length)return "";
+ const previous=memory.slice(-8).filter(x=>x.role==="engine").map(x=>x.text);
+ const unused=answers.filter(x=>!previous.includes(x));
+ const pool=unused.length?unused:answers;
+ return pool[Math.floor(Math.random()*pool.length)];
+}
 
 function findConversation(text){
  const n=normalize(text).replace(/[؟?!.،]+$/g,"");
  const phrase=matchIntentPhrase(n);
  if(phrase) return {answer:phrase.answer,intent:phrase.intent};
- return conversationReplies.find(x=>x.patterns.some(p=>n===p||n.includes(p)))||null;
+ const emotional=matchEmotionalState(n);
+ if(emotional) return {answer:variedAnswer(emotional),intent:"emotion",state:emotional.state};
+ const item=conversationReplies.find(x=>x.patterns.some(p=>n===p||n.includes(p)));
+ if(item) return {answer:variedAnswer(item),intent:"conversation"};
+ return null;
 }
 
 function understand(text){
@@ -146,7 +174,19 @@ function respond(text){
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
  if(phrase) { answer=phrase.answer; frame.intent=phrase.intent; }
- else if(frame.intent==="greeting")answer="سلام! آماده‌ام باهات گفتگو کنم.";
+ else if(frame.intent==="greeting"){
+ const greetings=[
+  "سلام! خوش اومدی 😊",
+  "سلام! خوبی؟",
+  "سلام رفیق، چه خبر؟",
+  "سلام! آماده‌ام باهات حرف بزنم.",
+  "سلام! بگو ببینم امروز چه خبر داری."
+ ];
+ const previous=memory.slice(-8).filter(x=>x.role==="engine").map(x=>x.text);
+ const unused=greetings.filter(x=>!previous.includes(x));
+ const pool=unused.length?unused:greetings;
+ answer=pool[Math.floor(Math.random()*pool.length)];
+ }
  else if(frame.intent==="farewell")answer="خداحافظ! هر وقت خواستی ادامه می‌دهیم.";
  else if(conversation)answer=conversation.answer;
  else if(definitionKey)answer=definitions[definitionKey];
@@ -155,7 +195,7 @@ function respond(text){
  else if(frame.kind==="how")answer="برای پاسخ به «چگونه» باید مراحل و وابستگی‌های مرتبط با موضوع را بررسی کنم.";
  else if(frame.intent==="command")answer="درخواستت را فهمیدم. مسیر مناسب برای اجرای آن باید در هسته انتخاب شود.";
  else if(frame.intent==="question")answer=retrieved.vocabularyHits.length?"واژه‌های مرتبط با این سؤال را شناختم، اما تعریف یا دانش کافی برای پاسخ کامل هنوز ثبت نشده است.":"سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
- else if(frame.intent==="statement")answer="متوجه شدم. این پیام به عنوان زمینه گفتگو در حافظه موقت نگه داشته شد.";
+ else if(frame.intent==="statement")answer="متوجه شدم. این پیام را در زمینه گفتگو نگه می‌دارم تا پاسخ‌های بعدی را بهتر با صحبتت هماهنگ کنم.";
  else answer="لطفاً پیامت را کمی دقیق‌تر بنویس.";
  memory.push({role:"user",text,frame},{role:"engine",text:answer});
  return{answer,frame,vocabularySize:vocabulary.length};
