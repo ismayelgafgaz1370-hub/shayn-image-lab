@@ -1014,15 +1014,10 @@ form.addEventListener("submit",e=>{
  sendMessage();
 });
 
-form.querySelector("button").addEventListener("click",e=>{
- e.preventDefault();
- sendMessage();
-});
-
 input.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&!e.shiftKey){
   e.preventDefault();
-  sendMessage();
+  if(document.activeElement===input) sendMessage();
  }
 });
 
