@@ -85,9 +85,7 @@ const normalize=s=>{
 const tokenize=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
 const intentPhrases=[
- {patterns:["چیکار می‌کنی","چیکار میکنی","چکار می‌کنی","چه کار می‌کنی","چه‌کار می‌کنی"],intent:"self_activity",answer:"الان دارم پیامت را بررسی می‌کنم و بر اساس معنی و زمینه‌اش پاسخ می‌سازم."},
- {patterns:["چطوری","چطوری؟","حالت چطوره","حالت چطوره؟","داداش چطوری","داداش چطوری؟","داداش چطثری"],intent:"wellbeing",answer:"خوبم داداش، ممنون که پرسیدی. تو چطوری؟"},
- {patterns:["چه خبر","چه خبر؟","چه‌خبر","چه‌خبر؟"],intent:"news_chat",answer:"فعلاً خبر خاصی ندارم؛ ولی آماده‌ام باهات حرف بزنم. تو چه خبر؟"}
+ {patterns:["چیکار می‌کنی","چیکار میکنی","چکار می‌کنی","چه کار می‌کنی","چه‌کار می‌کنی"],intent:"self_activity",answer:"الان دارم پیامت را بررسی می‌کنم و بر اساس معنی و زمینه‌اش پاسخ می‌سازم."}
 ];
 function matchIntentPhrase(text){
  const n=normalize(text).replace(/[؟?!.،]+$/g,"");
@@ -125,36 +123,95 @@ function variedAnswer(item){
 }
 
 const semanticPatterns=[
- {intent:"solitude",patterns:["دوست دارم تنها باشم","دوست دارم تنها بمونم","می‌خوام تنها باشم","میخوام تنها باشم","می‌خوام تنها بمونم","میخوام تنها بمونم","نیاز دارم تنها باشم"],answers:["می‌فهمم؛ گاهی آدم دلش می‌خواد کمی تنها باشه و با خودش خلوت کنه. اگر خواستی، من هم مزاحمت نمی‌شم و هر وقت آماده بودی اینجام.","باشه. اگر الان ترجیح می‌دی تنها باشی، بهت فضا می‌دم. هر وقت خواستی حرف بزنی، من اینجام."]},
- {intent:"conversation_desire",patterns:["دوست دارم باهات حرف بزنم","دوست دارم باهات صحبت کنم","می‌خوام باهات حرف بزنم","میخوام باهات حرف بزنم"],answers:["حتماً، من اینجام. بگو دوست داری درباره چی حرف بزنیم.","حتماً، با کمال میل. از هر جا دوست داری شروع کن."]},
- {intent:"activity_desire",patterns:["دوست دارم برم بیرون","دوست دارم سفر کنم","دوست دارم بخوابم","می‌خوام برم بیرون","میخوام برم بیرون"],answers:["فهمیدم؛ این جمله درباره یک خواسته و کاریه که دوست داری انجام بدی. اگر بخوای می‌تونیم بیشتر درباره‌اش حرف بزنیم."]}
+ {intent:"desire",type:"desire"},
+ {intent:"emotion",type:"emotion"}
 ];
-function matchSemanticPattern(text){
- const n=normalize(text).replace(/[؟?!.،]+/g,"");
- for(const item of semanticPatterns){
-  if(item.patterns.some(p=>n===p||n.includes(p))) return item;
- }
- return null;
+
+// Semantic frame: instead of matching a list of complete sentences, the engine
+// extracts the speaker's intention, modality, action/state and target from the
+// sentence. This lets unseen sentences with the same grammatical structure work too.
+function cleanSemanticText(text){
+ return normalize(text).replace(/[؟?!.،]+/g," ").replace(/\\s+/g," ").trim();
 }
+function extractSemanticFrame(text){
+ const n=cleanSemanticText(text);
+ const frame={intent:"statement",modality:null,action:null,target:null,state:null,raw:n};
+ if(!n)return frame;
+
+ const desireMatch=n.match(/^(?:من|من که)?\\s*(دوست دارم|دلم می ?خواد|دلم می‌خواد|می ?خوام|می‌خوام|نیاز دارم|ترجیح می ?دم|ترجیح می‌دم)\\s+(.+)$/);
+ if(desireMatch){
+  frame.intent="desire";
+  frame.modality=desireMatch[1];
+  frame.action=desireMatch[2].trim();
+  const clause=frame.action;
+  if(/(?:تنها|خلوت|تنهایی)/.test(clause)) frame.state="solitude";
+  else if(/(?:حرف بزن|صحبت کن|گپ بزن|درد دل|گفتگو)/.test(clause) && /(?:با تو|باهات|با شما|باهاش|با من)/.test(clause)) frame.state="conversation_desire";
+  else if(/(?:بر(?:م|وم)|بیرون|سفر|بخواب|استراحت|بازی|کار|ورزش|خرید|بگرد)/.test(clause)) frame.state="activity_desire";
+  else frame.state="general_desire";
+  frame.target=clause;
+  return frame;
+ }
+
+ const emotionalMatch=n.match(/^(?:الان |امشب |امروز |این روزها |واقعاً |خیلی |یه کم |یکم )*(ناراحت(?:م|م هستم|هستم)?|غمگین(?:م|هستم)?|خوشحال(?:م|هستم)?|عصبانی(?:م|هستم)?|کلافه(?:م|هستم)?|نگران(?:م|هستم)?|دلشوره دارم|استرس دارم|می ?ترسم|می‌ترسم|حالم (?:خوب|بد) است|حالم (?:خوبه|بده|خوب نیست|بد نیست))(.{0,80})$/);
+ if(emotionalMatch){
+  frame.intent="emotion";
+  const s=emotionalMatch[1];
+  if(/ناراحت|غمگین|حالم بد|خوب نیست/.test(s)) frame.state="sad";
+  else if(/خوشحال|حالم خوب/.test(s)) frame.state="happy";
+  else if(/عصبانی|کلافه/.test(s)) frame.state="angry";
+  else if(/نگران|دلشوره|استرس|می ?ترسم|می‌ترسم/.test(s)) frame.state="worried";
+  frame.target=emotionalMatch[2]?.trim()||null;
+  return frame;
+ }
+ return frame;
+}
+
+function semanticResponse(frame){
+ const answers={
+  solitude:[
+   "می‌فهمم؛ به نظر می‌رسه الان بیشتر به خلوت و کمی فاصله نیاز داری. اگر بخوای، مزاحمت نمی‌شم و هر وقت آماده بودی اینجام.",
+   "باشه. از حرفت می‌فهمم که فعلاً ترجیح می‌دی تنها باشی. هر وقت خواستی دوباره حرف بزنیم، من هستم."
+  ],
+  conversation_desire:[
+   "حتماً. از حرفت می‌فهمم که دوست داری وارد گفتگو بشی. از هر موضوعی که راحت‌تری شروع کن.",
+   "حتماً، من آماده‌ام. موضوعی که دوست داری درباره‌اش حرف بزنیم رو بگو."
+  ],
+  activity_desire:[
+   "فهمیدم؛ داری یک خواسته یا کاری که دوست داری انجام بدی رو بیان می‌کنی. اگر بخوای می‌تونیم خودِ اون کار رو هم بررسی کنیم.",
+   "متوجه شدم؛ این جمله درباره یک خواسته و یک عمله. اگر بگی دقیقاً چه کاری مدنظرت هست، می‌تونیم ادامه بدیم."
+  ],
+  general_desire:[
+   "متوجه شدم؛ داری یک خواسته یا ترجیح شخصی رو بیان می‌کنی. اگر بخوای، درباره دلیل یا جزئیاتش هم حرف می‌زنیم.",
+   "فهمیدم که این جمله بیان یک خواسته است. اگر دوست داری، بیشتر درباره‌اش بگو."
+  ],
+  sad:["می‌فهمم که حالت خوب نیست. اگر دوست داری بگو چه چیزی باعث این حس شده؛ گوش می‌دم.","متأسفم که ناراحتی. اگر خواستی، می‌تونی درباره چیزی که اذیتت کرده با من حرف بزنی."],
+  happy:["چه خوب که حالت خوبه! اگر دوست داری بگو چه چیزی خوشحالت کرده.","عالیه؛ خوشحالم که حس خوبی داری. دوست داری درباره دلیلش حرف بزنیم؟"],
+  angry:["می‌فهمم که عصبانی یا کلافه‌ای. اگر بخوای، بگو چه اتفاقی افتاده تا با هم بررسیش کنیم.","به نظر می‌رسه چیزی حسابی اذیتت کرده. اگر دوست داری، از اول برام تعریف کن."],
+  worried:["می‌فهمم که نگرانی. اگر بگی نگرانی‌ات دقیقاً درباره چیه، می‌تونیم مرحله‌به‌مرحله بررسیش کنیم.","نگرانی قابل درکه. موضوعی که ذهنت رو درگیر کرده رو بگو تا با هم نگاهش کنیم."]
+ };
+ const pool=answers[frame.state]||answers.general_desire;
+ const previous=memory.slice(-8).filter(x=>x.role==="engine").map(x=>x.text);
+ const unused=pool.filter(x=>!previous.includes(x));
+ return (unused.length?unused:pool)[Math.floor(Math.random()*(unused.length?unused.length:pool.length))];
+}
+
 function findConversation(text){
- const n=normalize(text).replace(/[؟?!.،]+$/g,"");
- const phrase=matchIntentPhrase(n);
- if(phrase) return {answer:phrase.answer,intent:phrase.intent};
- const emotional=matchEmotionalState(n);
- if(emotional) return {answer:variedAnswer(emotional),intent:"emotion",state:emotional.state};
- const semantic=matchSemanticPattern(n);
- if(semantic) return {answer:variedAnswer(semantic),intent:semantic.intent};
- const item=conversationReplies.find(x=>x.patterns.some(p=>n===p||n.includes(p)));
+ const n=cleanSemanticText(text);
+ const semantic=extractSemanticFrame(n);
+ if(semantic.intent==="desire"||semantic.intent==="emotion") return {answer:semanticResponse(semantic),intent:semantic.intent,state:semantic.state,semantic};
+ const normalized=normalize(text).replace(/[؟?!.،]+$/g,"");
+ const item=conversationReplies.find(x=>x.patterns.some(p=>normalized===p||normalized.includes(p)));
  if(item) return {answer:variedAnswer(item),intent:"conversation"};
  return null;
 }
 
 function understand(text){
- const n=normalize(text),t=tokenize(n),set=new Set(t);
+ const n=normalize(text),t=tokenize(n),set=new Set(t),semantic=extractSemanticFrame(n);
  let intent="statement";
  if(!t.length)intent="unknown";
  else if(["سلام","درود","hello","hi"].some(x=>set.has(x))&&t.length<6)intent="greeting";
  else if(["خداحافظ","بدرود","فعلا","فعلاً","bye"].some(x=>set.has(x)))intent="farewell";
+ else if(semantic.intent!=="statement")intent=semantic.intent;
  else if(findConversation(n))intent="conversation";
  else if(n.endsWith("?")||n.endsWith("؟")||["آیا","چرا","چگونه","چطور","چی","چه","کجا","کی","کیست","کدام","چند"].some(x=>set.has(x)))intent="question";
  else if(["بگو","توضیح","انجام","کن","بده","بساز","بررسی","حساب","پیدا"].some(x=>set.has(x)))intent="command";
@@ -168,7 +225,7 @@ function understand(text){
  else if(set.has("آیا"))kind="yes_no";
  const stop=new Set(["آیا","چرا","چگونه","چطور","چی","چه","کجا","کی","کیست","کدام","چند"]);
  const topic=t.filter(x=>!stop.has(x)).sort((a,b)=>b.length-a.length)[0]||null;
- return{tokens:t,intent,kind,topic};
+ return{tokens:t,intent,kind,topic,semantic};
 }
 
 function retrieve(frame){
@@ -184,26 +241,20 @@ function retrieve(frame){
 }
 
 function respond(text){
- const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),phrase=matchIntentPhrase(text),semantic=matchSemanticPattern(text);
+ const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),phrase=matchIntentPhrase(text),semantic=frame.semantic;
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
  if(phrase) { answer=phrase.answer; frame.intent=phrase.intent; }
  else if(frame.intent==="greeting"){
- const greetings=[
-  "سلام! خوش اومدی 😊",
-  "سلام! خوبی؟",
-  "سلام رفیق، چه خبر؟",
-  "سلام! آماده‌ام باهات حرف بزنم.",
-  "سلام! بگو ببینم امروز چه خبر داری."
- ];
- const previous=memory.slice(-8).filter(x=>x.role==="engine").map(x=>x.text);
- const unused=greetings.filter(x=>!previous.includes(x));
- const pool=unused.length?unused:greetings;
- answer=pool[Math.floor(Math.random()*pool.length)];
+  const greetings=["سلام! خوش اومدی 😊","سلام! خوبی؟","سلام رفیق، چه خبر؟","سلام! آماده‌ام باهات حرف بزنم.","سلام! بگو ببینم امروز چه خبر داری."];
+  const previous=memory.slice(-8).filter(x=>x.role==="engine").map(x=>x.text);
+  const unused=greetings.filter(x=>!previous.includes(x));
+  const pool=unused.length?unused:greetings;
+  answer=pool[Math.floor(Math.random()*pool.length)];
  }
  else if(frame.intent==="farewell")answer="خداحافظ! هر وقت خواستی ادامه می‌دهیم.";
+ else if(semantic && (semantic.intent==="desire"||semantic.intent==="emotion")) answer=semanticResponse(semantic);
  else if(conversation)answer=conversation.answer;
- else if(semantic)answer=variedAnswer(semantic);
  else if(definitionKey)answer=definitions[definitionKey];
  else if(retrieved.knowledgeHits[0])answer=retrieved.knowledgeHits[0].text;
  else if(frame.kind==="why")answer="برای پاسخ به «چرا» باید علت‌ها و روابط مرتبط با موضوع را بررسی کنم.";
