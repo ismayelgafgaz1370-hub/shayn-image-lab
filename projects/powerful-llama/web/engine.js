@@ -87,7 +87,11 @@ const tokenize=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const intentPhrases=[];
 function matchIntentPhrase(text){ return null; }
 
-const addressLexicon=new Set(["عشقم","نفسم","جانم","عزیزم","عمرم","زندگیم","گلم","ماهم","ماه‌من","دلبرم","دل‌من","جونم","جونی","داداش","داش","رفیق","رفیقم","آبجی","بچه‌جون","عزیز"]);\nconst isAddressToken=token=>addressLexicon.has(token);\nconst extractAddressTokens=frame=>frame.tokens.filter(isAddressToken);\n\nconst conversationReplies=[
+const addressLexicon=new Set(["عشقم","نفسم","جانم","عزیزم","عمرم","زندگیم","گلم","ماهم","ماه‌من","دلبرم","دل‌من","جونم","جونی","داداش","داش","رفیق","رفیقم","آبجی","بچه‌جون","عزیز"]);
+const isAddressToken=token=>addressLexicon.has(token);
+const extractAddressTokens=frame=>frame.tokens.filter(isAddressToken);
+
+const conversationReplies=[
  {patterns:["خوبی","خوب هستی","حالت چطوره","حالت چطور است","چطوری","چطور هستی"],answers:["ممنون داش، خوبم. تو چطوری؟","خوبم رفیق؛ مرسی که پرسیدی. خودت خوبی؟","خوبم و آماده‌ام باهات حرف بزنم. تو چه خبر؟"]},
  {patterns:["چه خبر","خبری هست"],answers:["فعلاً خبر خاصی ندارم؛ تو چه خبر؟","همه‌چیز آماده است برای گفتگو. تو چه خبر داری؟","فعلاً اینجام و گوش می‌دم؛ چه خبر از تو؟"]},
  {patterns:["مرسی","ممنون","دمت گرم"],answers:["خواهش می‌کنم.","قربانت، خوشحالم که کمک کردم.","خواهش می‌کنم رفیق."]}
@@ -239,39 +243,18 @@ function extractQuestionFrame(text){
  const frame={intent:"question",modality:"question",action:null,target:null,state:null,raw:n,kind:"what",time:null};
  const temporal=n.match(/^(پریشب|دیشب|دیروز|امروز|امشب|الان|فردا|پسفردا)\s+(.+)$/);
  let qtext=temporal?temporal[2]:n;
- // Ignore polite/address words before classifying the actual question.
+ if(temporal) frame.time=temporal[1];
  qtext=qtext.replace(/^(?:سلامتی|خب|خوب|راستی)\s+/,'').trim();
  qtext=qtext.replace(/^(?:عشقم|نفسم|جانم|عزیزم|عمرم|زندگیم|گلم|ماهم|ماه‌من|دلبرم|دل‌من|جونم|جونی|داداش|داش|رفیق|رفیقم|آبجی|عزیز)\s+/,'').trim();
- if(temporal) frame.time=temporal[1];
- if(/^(?:کجا|کجایی|کجا هستی|کجا بودی|کجا میری|کجا می‌ری|کجا رفتی)\b/.test(qtext)){
-  frame.kind="where"; frame.state="location_question"; return frame;
- }
- if(/^(?:کی|چه وقت|چه‌وقت|چه زمانی|کی میای|کی میای|کی می‌ری|کی رسیدی|کی می‌رسی)\b/.test(qtext)){
-  frame.kind="when"; frame.state="time_question"; return frame;
- }
- if(/^(?:کی هستی|کی بود|چه کسی|کیه)\b/.test(qtext)){
-  frame.kind="who"; frame.state="identity_question"; return frame;
- }
- if(/^(?:چرا|به چه دلیل|برای چی|برای چه)\b/.test(qtext)){
-  frame.kind="why"; frame.state="cause_question"; return frame;
- }
- if(/^(?:چطور|چگونه|چه جوری|چجوری|به چه صورت)\b/.test(qtext)){
-  frame.kind="how"; frame.state="method_question"; return frame;
- }
- if(/^(?:آیا|مگر|مگه|نکنه)\b/.test(qtext)){
-  frame.kind="yes_no"; frame.state="boolean_question"; return frame;
- }
- if(/^(?:چیکار|چکار|چه کار|چه‌کار)(?:\s+|$)/.test(qtext)){
-  frame.kind="what"; frame.state="activity_question";
-  frame.action=qtext.replace(/^(?:چیکار|چکار|چه کار|چه‌کار)\s*/,"").trim()||null;
-  return frame;
- }
- if(/^(?:خوبی|حالت چطوره|چطوری)\b/.test(qtext)){
-  frame.kind="how"; frame.state="wellbeing_question"; return frame;
- }
- if(/^(?:چی|چه|چیه|چه چیزی|کدام|کدوم|چند|چقدر)\b/.test(qtext)){
-  frame.kind="what"; frame.state="information_question"; return frame;
- }
+ if(/^(?:کجا|کجایی|کجا هستی|کجا بودی|کجا میری|کجا می‌ری|کجا رفتی)\b/.test(qtext)){ frame.kind="where"; frame.state="location_question"; return frame; }
+ if(/^(?:کی|چه وقت|چه‌وقت|چه زمانی|کی میای|کی می‌ری|کی رسیدی|کی می‌رسی)\b/.test(qtext)){ frame.kind="when"; frame.state="time_question"; return frame; }
+ if(/^(?:کی هستی|کی بود|چه کسی|کیه)\b/.test(qtext)){ frame.kind="who"; frame.state="identity_question"; return frame; }
+ if(/^(?:چرا|به چه دلیل|برای چی|برای چه)\b/.test(qtext)){ frame.kind="why"; frame.state="cause_question"; return frame; }
+ if(/^(?:چطور|چگونه|چه جوری|چجوری|به چه صورت)\b/.test(qtext)){ frame.kind="how"; frame.state="method_question"; return frame; }
+ if(/^(?:آیا|مگر|مگه|نکنه)\b/.test(qtext)){ frame.kind="yes_no"; frame.state="boolean_question"; return frame; }
+ if(/^(?:چیکار|چکار|چه کار|چه‌کار)(?:\s+|$)/.test(qtext)){ frame.kind="what"; frame.state="activity_question"; frame.action=qtext.replace(/^(?:چیکار|چکار|چه کار|چه‌کار)\s*/,"").trim()||null; return frame; }
+ if(/^(?:خوبی|حالت چطوره|چطوری)\b/.test(qtext)){ frame.kind="how"; frame.state="wellbeing_question"; return frame; }
+ if(/^(?:چی|چه|چیه|چه چیزی|کدام|کدوم|چند|چقدر)\b/.test(qtext)){ frame.kind="what"; frame.state="information_question"; return frame; }
  if(/[؟?]$/.test(qtext)){ frame.kind="what"; frame.state="generic_question"; return frame; }
  return null;
 }
@@ -285,7 +268,7 @@ function extractSemanticFrame(text){
  if(question){
   question.meaning=meaning;
   // Address terms are part of the utterance frame, not standalone facts.
-  const addressTerms=["عشقم","داداش","داش","رفیق","عزیزم","آبجی","جانم"];
+  const addressTerms=[...addressLexicon];
   const tokens=tokenize(n);
   question.address=tokens.filter(x=>addressTerms.includes(x));
   return question;
@@ -444,7 +427,11 @@ function respond(text){
   if(semantic.state==="wellbeing_question") answer="ممنون عشقم ❤️ خوبم؛ تو چطوری؟";
   else answer="آره عشقم، بگو ببینم دقیقاً چی می‌خوای بدونی؟";
  }
- else if(extractAddressTokens(frame).length>0 && frame.intent==="statement"){\n  const address=extractAddressTokens(frame);\n  const warm=address.some(x=>["عشقم","نفسم","جانم","عزیزم","عمرم","زندگیم","گلم","ماهم","ماه‌من","دلبرم","دل‌من","جونم"].includes(x));\n  answer=warm ? "جان دلم ❤️ بگو، گوش می‌دم." : "جان داش ❤️ بگو ببینم چی شده.";\nonst chat=document.querySelector("#chat"),form=document.querySelector("#form"),input=document.querySelector("#message"),status=document.querySelector("#status");
+ else if(extractAddressTokens(frame).length>0 && frame.intent==="statement"){
+  const address=extractAddressTokens(frame);
+  const warm=address.some(x=>["عشقم","نفسم","جانم","عزیزم","عمرم","زندگیم","گلم","ماهم","ماه‌من","دلبرم","دل‌من","جونم"].includes(x));
+  answer=warm ? "جان دلم ❤️ بگو، گوش می‌دم." : "جان داش ❤️ بگو ببینم چی شده.";
+onst chat=document.querySelector("#chat"),form=document.querySelector("#form"),input=document.querySelector("#message"),status=document.querySelector("#status");
 const memory=[];
 const knowledge=[
  {text:"پایتخت ایران تهران است.",tags:["ایران","پایتخت","تهران"]},
@@ -533,7 +520,11 @@ const tokenize=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const intentPhrases=[];
 function matchIntentPhrase(text){ return null; }
 
-const addressLexicon=new Set(["عشقم","نفسم","جانم","عزیزم","عمرم","زندگیم","گلم","ماهم","ماه‌من","دلبرم","دل‌من","جونم","جونی","داداش","داش","رفیق","رفیقم","آبجی","بچه‌جون","عزیز"]);\nconst isAddressToken=token=>addressLexicon.has(token);\nconst extractAddressTokens=frame=>frame.tokens.filter(isAddressToken);\n\nconst conversationReplies=[
+const addressLexicon=new Set(["عشقم","نفسم","جانم","عزیزم","عمرم","زندگیم","گلم","ماهم","ماه‌من","دلبرم","دل‌من","جونم","جونی","داداش","داش","رفیق","رفیقم","آبجی","بچه‌جون","عزیز"]);
+const isAddressToken=token=>addressLexicon.has(token);
+const extractAddressTokens=frame=>frame.tokens.filter(isAddressToken);
+
+const conversationReplies=[
  {patterns:["خوبی","خوب هستی","حالت چطوره","حالت چطور است","چطوری","چطور هستی"],answers:["ممنون داش، خوبم. تو چطوری؟","خوبم رفیق؛ مرسی که پرسیدی. خودت خوبی؟","خوبم و آماده‌ام باهات حرف بزنم. تو چه خبر؟"]},
  {patterns:["چه خبر","خبری هست"],answers:["فعلاً خبر خاصی ندارم؛ تو چه خبر؟","همه‌چیز آماده است برای گفتگو. تو چه خبر داری؟","فعلاً اینجام و گوش می‌دم؛ چه خبر از تو؟"]},
  {patterns:["مرسی","ممنون","دمت گرم"],answers:["خواهش می‌کنم.","قربانت، خوشحالم که کمک کردم.","خواهش می‌کنم رفیق."]}
