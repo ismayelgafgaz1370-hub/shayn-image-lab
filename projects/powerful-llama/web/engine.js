@@ -70,7 +70,8 @@ const definitions = {
   "دوست":"فردی که با شخص دیگر رابطه‌ای مبتنی بر صمیمیت و اعتماد دارد.",
   "عشق":"احساس عمیق علاقه، دلبستگی و توجه به فرد، موجود یا موضوعی دیگر."
 };
-\nconst normalize=s=>s.trim().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
+
+const normalize=s=>s.trim().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ");
 const tokenize=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
 const conversationReplies=[
