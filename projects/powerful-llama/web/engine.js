@@ -29,6 +29,8 @@ function updateConversationStyle(text){
 
 function adaptReply(answer){
   if(!answer) return answer;
+  answer=answer.replace(/(?:متوجه شدم؛|متوجه شدم که|پیامت را در ارتباط با).{0,180}(?:حافظه|ذخیره|ثبتش کردم|نگه می‌دارم|در زمینه گفتگو).*/g,"").trim();
+  if(!answer) answer="بگو داش، گوش می‌دم.";
   let out=answer;
   if(conversationStyle.register==="casual"){
     const replacements=[
@@ -465,9 +467,8 @@ function respond(text){
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
  if(frame.intent==="greeting"){
-  const addressTerms=["عشقم","داداش","داش","رفیق","عزیزم","آبجی","جانم"];
-  const address=frame.tokens.filter(x=>addressTerms.includes(x));
-  const warm=address.length>0;
+  const address=extractAddressTokens(frame);
+  const warm=address.length>0 || conversationStyle.warmth>0;
   const greetings=warm
     ? ["سلام عشقم ❤️ خوش اومدی؛ خوبی؟","سلام داش ❤️ چه خبر؟","سلام رفیق، خوش اومدی 😊"]
     : ["سلام! خوش اومدی 😊","سلام! خوبی؟","سلام رفیق، چه خبر؟","سلام! آماده‌ام باهات حرف بزنم.","سلام! بگو ببینم امروز چه خبر داری."];
@@ -477,8 +478,8 @@ function respond(text){
  } else if(frame.intent==="farewell") answer="خداحافظ! هر وقت خواستی ادامه می‌دهیم.";
  else if(semantic && semantic.intent==="question"){
   const q=semantic;
-  if(q.state==="location_question") answer="من جای فیزیکی مشخصی ندارم؛ همین‌جا داخل این گفتگو در دسترسم.";
-  else if(q.state==="activity_question") answer=variedAnswer({answers:["الان دارم پیامت رو تحلیل می‌کنم و بر اساس معنی و زمینه‌اش پاسخ می‌سازم.","الان مشغول فهمیدن پیام تو و آماده‌کردن پاسخ مناسبم.","الان دارم روی همین گفت‌وگو کار می‌کنم؛ پیامت رو بررسی می‌کنم."]});
+  if(q.state==="location_question") answer=conversationStyle.register==="casual" ? "همین‌جام داش ❤️ داخل همین گفت‌وگو کنارتم." : "همین‌جا هستم و از داخل همین محیط گفتگو در دسترسم.";
+  else if(q.state==="activity_question") answer=conversationStyle.register==="casual" ? variedAnswer({answers:["دارم باهات گپ می‌زنم داش 😄 پیام تو رو می‌خونم و جواب می‌دم.","الان مشغول حرف‌زدن با توام؛ بگو ببینم چه خبر.","همین الان دارم روی حرفت تمرکز می‌کنم و باهات گپ می‌زنم."]}) : variedAnswer({answers:["الان مشغول پاسخ‌دادن به پیام تو هستم.","دارم پیام تو را بررسی می‌کنم و پاسخ مناسب می‌سازم."]});
   else if(q.state==="wellbeing_question") answer=variedAnswer({answers:["ممنون، خوبم و آماده‌ام باهات حرف بزنم.","خوبم رفیق؛ بگو ببینم چه خبر؟","خوبم، مرسی که پرسیدی. تو چطوری؟"]});
   else if(q.state==="identity_question") answer="تو همون کاربری هستی که داری با من گفتگو می‌کنی؛ اگر منظورت اسم یا اطلاعات شخصیته، هنوز اون اطلاعات رو ازت ندارم.";
   else if(q.kind==="why") answer="سؤال تو درباره علت یک موضوعه. برای پاسخ دقیق، باید خودِ موضوع و رابطه علت و معلولش رو بررسی کنم.";
@@ -971,7 +972,10 @@ else if(frame.intent==="statement" && frame.meaning?.state){
   else if(s.type==="emotional_state") answer="فهمیدم؛ داری وضعیت احساسی خودت را بیان می‌کنی.";
   else answer="فهمیدم؛ این پیام یک وضعیت یا تجربه را بیان می‌کند.";
 }
-else if(frame.intent==="statement") answer="فهمیدم.";
+else if(frame.intent==="statement"){
+  if(conversationStyle.register==="casual") answer=conversationStyle.warmth>0 ? "آره عشقم، گرفتم چی می‌گی ❤️" : "آره داش، گرفتم چی می‌گی.";
+  else answer="متوجه شدم.";
+}
  else answer="لطفاً پیامت را کمی دقیق‌تر بنوی.";
  answer=adaptReply(answer);
  memory.push({role:"user",text,frame},{role:"engine",text:answer});
