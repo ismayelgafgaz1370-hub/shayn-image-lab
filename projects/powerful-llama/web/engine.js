@@ -1,5 +1,6 @@
 const chat=document.querySelector("#chat"),form=document.querySelector("#form"),input=document.querySelector("#message"),status=document.querySelector("#status");
 const memory=[];
+const responseCursor=new Map();
 const knowledge=[
  {text:"پایتخت ایران تهران است.",tags:["ایران","پایتخت","تهران"]},
  {text:"آب در فشار معمولی در حدود ۱۰۰ درجه سلسیوس به جوش می‌آید.",tags:["آب","جوش","دما"]},
@@ -132,7 +133,7 @@ const intentPhrases=[
  {patterns:["چطوری","حالت چطوره","حالت چطور است","خوبی","خوب هستی","داداش چطوری","داداش چطثری","چه‌طوری"],intent:"wellbeing"},
  {patterns:["چه خبر","خبری هست","چه‌خبر"],intent:"news_chat"},
  {patterns:["کجایی","کجا هستی","الان کجایی","موقعیتت کجاست"],intent:"location"},
- {patterns:["امروز خوش گذشت","امروز چطور گذشت","روزت چطور بود","امروز خوب بود","امروزت چطور بود"],intent:"day_chat"}
+ {patterns:["امروز خوش گذشت","امروز چطور گذشت","امروز چطور بود","امروز خوب بود","امروزت چطور بود","امروزت چطور گذشت","امروز چه خبر بود","امروز چطور","امروز چه‌طور","امروز چه طور"],intent:"day_chat"}
 ];
 function matchIntentPhrase(text){
  const n=normalize(text).replace(/[؟?!.،]+$/g,"");
@@ -156,10 +157,14 @@ function findConversation(text){
 }
 
 function pickResponse(key,answers){
- const recent=memory.slice(-8).filter(x=>x.role==="engine").map(x=>x.text);
+ if(!answers.length) return "";
+ const recent=memory.slice(-10).filter(x=>x.role==="engine").map(x=>x.text);
  const available=answers.filter(x=>!recent.includes(x));
  const pool=available.length?available:answers;
- return pool[Math.floor(Math.random()*pool.length)];
+ const index=responseCursor.get(key)||0;
+ const choice=pool[index%pool.length];
+ responseCursor.set(key,index+1);
+ return choice;
 }
 
 const semanticAnswers={
@@ -205,7 +210,7 @@ function understand(text){
  else if(["سلام","درود","hello","hi"].some(x=>set.has(x))&&t.length<6)intent="greeting";
  else if(["خداحافظ","بدرود","فعلا","فعلاً","bye"].some(x=>set.has(x)))intent="farewell";
  else if(findConversation(n))intent="conversation";
- else if(n.endsWith("?")||n.endsWith("؟")||["آیا","چرا","چگونه","چطور","چی","چه","کجا","کی","کیست","کدام","چند"].some(x=>set.has(x)))intent="question";
+ else if(n.endsWith("?")||n.endsWith("؟")||["آیا","چرا","چگونه","چطور","چطوری","چی","چه","کجا","کی","کیست","کدام","چند"].some(x=>set.has(x)))intent="question";
  else if(["بگو","توضیح","انجام","کن","بده","بساز","بررسی","حساب","پیدا"].some(x=>set.has(x)))intent="command";
 
  let kind="none";
@@ -240,8 +245,8 @@ function respond(text){
  const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
- if(semanticAnswers[frame.intent]) answer=pickResponse(frame.intent,semanticAnswers[frame.intent]);
- else if(frame.intent==="greeting") answer=pickResponse("greeting",semanticAnswers.greeting);
+ if(frame.intent==="greeting") answer=pickResponse("greeting",semanticAnswers.greeting);
+ else if(semanticAnswers[frame.intent]) answer=pickResponse(frame.intent,semanticAnswers[frame.intent]);
  else if(frame.intent==="farewell") answer=pickResponse("farewell",["خداحافظ! هر وقت خواستی ادامه می‌دیم.","فعلاً خداحافظ؛ هر وقت برگشتی از همین‌جا ادامه می‌دیم.","به امید دیدار!"]);
  else if(conversation&&conversation.answers) answer=pickResponse("conversation",conversation.answers);
  else if(definitionKey)answer=definitions[definitionKey];
