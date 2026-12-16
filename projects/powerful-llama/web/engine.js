@@ -174,55 +174,45 @@ function buildMeaning(text){
   const n=cleanSemanticText(text);
   const tokens=tokenize(n);
   const concepts=semanticConcepts(n);
-  const meaning={
-    raw:text, normalized:n, tokens, concepts,
-    act:null, state:null, topic:null, time:null,
-    polarity:"affirmative", modality:null,
-    references:[], confidence:0
-  };
+  const meaning={raw:text,normalized:n,tokens,concepts,act:null,state:null,topic:null,time:null,polarity:"affirmative",modality:null,references:[],confidence:0};
 
-  if(/\b(?:نمی|نیست|نبود|ندارم|نداره|نمیشه|نمی‌شه)\b/.test(n)) meaning.polarity="negative";
+  if(/(?:نمی|نیست|نبود|ندارم|نداره|نمیشه|نمی‌شه|نکردم|نکرد|نخوابیدم|نخوابید)/.test(n)) meaning.polarity="negative";
   if(/(?:می‌خوام|میخوام|دلم می‌خواد|دوست دارم|نیاز دارم)/.test(n)) meaning.modality="desire";
   if(/(?:میشه|می‌شه|میتونی|می‌تونی|لطفا|لطفاً)/.test(n)) meaning.modality="request";
 
-  const body=concepts.find(x=>x.type==="body");
-  const sensation=concepts.find(x=>x.type==="sensation");
-  const emotion=concepts.find(x=>x.type==="emotion");
-  const time=concepts.find(x=>x.type==="time");
-  if(body)meaning.topic=body.value;
-  if(sensation){
-    meaning.state={type:"physical_state",value:sensation.value,target:body?.value||null};
-    meaning.confidence+=2;
+  const body=concepts.find(x=>x.type==="body"), sensation=concepts.find(x=>x.type==="sensation");
+  const emotion=concepts.find(x=>x.type==="emotion"), time=concepts.find(x=>x.type==="time");
+  if(body) meaning.topic=body.value;
+  if(time) meaning.time=time.value;
+
+  const pain=/(?:درد|دردم|دردناک)/.test(n);
+  const sleep=/(?:خواب|خوابید|خوابم|خوابیدن)/.test(n) && /(?:نمی|نخواب|ندارم|نداشتم|نتونستم|نتوانستم|بد|کم|کافی نیست|کافی نبود)/.test(n);
+  const unwell=/(?:حالم|حال من|وضعم|وضع من).*(?:خوب نیست|خوب نبود|بد بود|خوب نبوده)/.test(n);
+  const well=/(?:حالم|حال من|وضعم|وضع من).*(?:خوبه|خوب است|خوبم|خوب بود)/.test(n);
+
+  if(pain){
+    meaning.act="experience"; meaning.state={type:"physical_state",value:"pain",target:body?.value||(/دل|شکم/.test(n)?"abdomen":null)}; meaning.confidence+=3;
+  } else if(sleep){
+    meaning.act="experience"; meaning.state={type:"physical_state",value:"sleep_problem",target:"sleep"}; meaning.confidence+=3;
+  } else if(unwell){
+    meaning.act="experience"; meaning.state={type:"wellbeing_state",value:"unwell"}; meaning.confidence+=3;
+  } else if(well){
+    meaning.act="experience"; meaning.state={type:"wellbeing_state",value:"well"}; meaning.confidence+=3;
+  } else if(sensation){
+    meaning.act="experience"; meaning.state={type:"physical_state",value:sensation.value,target:body?.value||null}; meaning.confidence+=2;
   } else if(emotion){
-    meaning.state={type:"emotional_state",value:emotion.value};
-    meaning.confidence+=2;
-  }
-  if(time)meaning.time=time.value;
-
-  if(/(?:درد|دردم|درد می|دردم می)/.test(n)){
-    meaning.act="experience";
-    meaning.state={type:"physical_state",value:"pain",target:body?.value||(/دل|شکم/.test(n)?"abdomen":null)};
-    meaning.confidence+=2;
-  } else if(/(?:رفتم|می‌رم|میرم|اومدم|میام|آمدم|خوابیدم|می‌خوابم|خوردم|می‌خورم)/.test(n)){
-    meaning.act="action";
-    meaning.confidence+=1;
+    meaning.act="experience"; meaning.state={type:"emotional_state",value:emotion.value}; meaning.confidence+=2;
+  } else if(/(?:رفتم|می‌رم|میرم|اومدم|میام|آمدم|خوابیدم|می‌خوابم|خوردم|می‌خورم|نوشیدم|می‌نوشم)/.test(n)){
+    meaning.act="action"; meaning.confidence+=1;
   }
 
-  if(/^(?:چی|چه|چیه|چی شده|چه شده|چرا|چطور|چجوری|کجا|کی|چه کسی|آیا|مگه|مگر)/.test(n)){
-    meaning.act="question";
-    meaning.modality="question";
-    meaning.confidence+=2;
+  if(/^(?:چی|چه|چیه|چرا|چطور|چجوری|کجا|کی|چه کسی|آیا|مگه|مگر)(?:\s|$)/.test(n)){
+    meaning.act="question"; meaning.modality="question"; meaning.confidence+=2;
+    meaning.references.push({type:"active_context",scope:"conversation"});
   }
-
-  // Resolve short follow-ups against the active conversation rather than
-  // creating a special rule for each phrase.
-  const followup=/^(?:چی|چه|چیه|چی شده|چه شده|چی شد|چرا|چطور|چجوری|کجا|کی|آیا|مگه|مگر)(?:\s|$)/.test(n);
-  if(followup) meaning.references.push({type:"active_context",scope:"conversation"});
-
   meaning.confidence=Math.min(1,meaning.confidence/5);
   return meaning;
 }
-
 function mergeContextMeaning(meaning){
   const previous=memory.slice(-8).reverse()
     .filter(x=>x.role==="user"&&x.frame&&x.frame.meaning)
@@ -284,12 +274,12 @@ function extractSemanticFrame(text){
  const question=extractQuestionFrame(n);
  if(question)return question;
 
- const health=matchHealthState(n);
- if(health){
+ // The semantic meaning layer is authoritative for state detection.
+ if(meaning.state){
   frame.intent="state";
   frame.modality="statement";
-  frame.state=health.state;
-  frame.target=n;
+  frame.state=meaning.state.value;
+  frame.target=meaning.state.target||meaning.topic||null;
   return frame;
  }
 
@@ -337,8 +327,16 @@ function semanticResponse(frame){
    "متوجه شدم که دلت درد می‌کنه. اگر خواستی بگو دقیقاً کجای بدنت درد می‌کنه و از کی شروع شده.",
    "فهمیدم؛ الان از درد بدنی حرف می‌زنی. اگر درد شدیده یا ادامه‌داره، بهتره جدی گرفته بشه. می‌تونی بگی درد کجاست و از چه زمانی شروع شده؟"
   ],
-  sleep:[
-   "متوجه شدم که خوابت مشکل پیدا کرده. اگر خواستی بگو از کی شروع شده و چه حالتی داری."
+  sleep_problem:[
+   "فهمیدم؛ از حرفت برداشت می‌کنم که دیشب خواب کافی نداشتی. اگر خواستی بگو چرا نتونستی بخوابی.",
+   "متوجه شدم که خوابت به‌هم خورده. اگر دوست داری بگو چه چیزی باعث شد دیشب نخوابی."
+  ],
+  unwell:[
+   "فهمیدم؛ داری می‌گی حالت خوب نبوده. اگر دوست داری بگو چه چیزی باعث شد حالت بد بشه.",
+   "متوجه شدم که دیشب حالت خوب نبوده. اگر بخوای می‌تونیم بررسی کنیم چه اتفاقی افتاده."
+  ],
+  well:[
+   "خوبه؛ از حرفت می‌فهمم که حالت خوب بوده. اگر دوست داری بگو چه خبر بوده."
   ],
   sad:["می‌فهمم که حالت خوب نیست. اگر دوست داری بگو چه چیزی باعث این حس شده؛ گوش می‌دم.","متأسفم که ناراحتی. اگر خواستی، می‌تونی درباره چیزی که اذیتت کرده با من حرف بزنی."],
   happy:["چه خوب که حالت خوبه! اگر دوست داری بگو چه چیزی خوشحالت کرده.","عالیه؛ خوشحالم که حس خوبی داری. دوست داری درباره دلیلش حرف بزنیم؟"],
@@ -426,10 +424,11 @@ function respond(text){
  else if(frame.intent==="question" && retrieved.knowledgeHits[0]) answer=retrieved.knowledgeHits[0].text;
  else if(frame.intent==="command") answer="درخواستت را فهمیدم. مسیر مناسب برای اجرای آن باید در هسته انتخاب شود.";
  else if(frame.intent==="question"){
-  const recentState=memory.slice(-6).reverse().find(x=>x.role==="user" && x.frame && (x.frame.intent==="state"||x.frame.intent==="emotion"||x.frame.intent==="desire"));
-  if(semantic && semantic.kind==="what" && /^(?:چی شده|چی شد|چه شده|چه شد)$/.test(semantic.raw) && recentState){
-    if(recentState.frame.state==="pain") answer="از حرف قبلیت فهمیدم که دلت درد می‌کرد یا می‌کنه. اگر منظورت اینه که چه اتفاقی افتاده، بگو درد از کجا و از چه زمانی شروع شده تا بهتر متوجه بشم.";
-    else answer="اگر منظورت ادامه حرف قبلیته، بگو دقیقاً درباره کدوم بخشش می‌پرسی تا بر اساس زمینه گفتگو جواب بدم.";
+  const recentState=memory.slice(-8).reverse().find(x=>x.role==="user" && x.frame && x.frame.meaning && x.frame.meaning.state);
+  if(semantic && semantic.meaning && semantic.meaning.references.some(x=>x.type==="active_context") && recentState){
+    const s=recentState.frame.meaning.state;
+    const desc=s.value==="pain"?"درد بدنی":s.value==="sleep_problem"?"مشکل خواب":s.value==="unwell"?"حال خوب نبودن":s.value==="well"?"حال خوب":"یک وضعیت یا تجربه شخصی";
+    answer="پیامت را در ارتباط با حرف قبلیت می‌فهمم؛ موضوع قبلی درباره "+desc+" بود. اگر منظورت ادامه همان موضوع است، جزئیاتش را بگو تا دقیق‌تر پاسخ بدهم.";
   } else {
     answer="سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
   }
