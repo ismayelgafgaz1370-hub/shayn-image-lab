@@ -184,6 +184,8 @@ function buildMeaning(text){
   const emotion=concepts.find(x=>x.type==="emotion"), time=concepts.find(x=>x.type==="time");
   if(body) meaning.topic=body.value;
   if(time) meaning.time=time.value;
+  const temporalWord=n.match(/(?:^|\s)(پریشب|دیشب|دیروز|امروز|امشب|الان|فردا|پسفردا)(?=\s|$)/);
+  if(temporalWord) meaning.time=temporalWord[1];
 
   const pain=/(?:درد|دردم|دردناک)/.test(n);
   const sleep=/(?:خواب|خوابید|خوابم|خوابیدن)/.test(n) && /(?:نمی|نخواب|ندارم|نداشتم|نتونستم|نتوانستم|بد|کم|کافی نیست|کافی نبود)/.test(n);
@@ -206,7 +208,7 @@ function buildMeaning(text){
     meaning.act="action"; meaning.confidence+=1;
   }
 
-  if(/^(?:چی|چه|چیه|چرا|چطور|چجوری|کجا|کی|چه کسی|آیا|مگه|مگر)(?:\s|$)/.test(n)){
+  if(/(?:^|\s)(?:چی|چه|چیه|چرا|چطور|چجوری|کجا|کی|چه کسی|آیا|مگه|مگر)(?:\s|$)/.test(n)){
     meaning.act="question"; meaning.modality="question"; meaning.confidence+=2;
     meaning.references.push({type:"active_context",scope:"conversation"});
   }
@@ -234,37 +236,40 @@ function mergeContextMeaning(meaning){
 function extractQuestionFrame(text){
  const n=cleanSemanticText(text);
  if(!n)return null;
- const frame={intent:"question",modality:"question",action:null,target:null,state:null,raw:n,kind:"what"};
- if(/^(?:کجا|کجایی|کجا هستی|کجا بودی|کجا میری|کجا می‌ری|کجا رفتی)\b/.test(n)){
+ const frame={intent:"question",modality:"question",action:null,target:null,state:null,raw:n,kind:"what",time:null};
+ const temporal=n.match(/^(پریشب|دیشب|دیروز|امروز|امشب|الان|فردا|پسفردا)\s+(.+)$/);
+ const qtext=temporal?temporal[2]:n;
+ if(temporal) frame.time=temporal[1];
+ if(/^(?:کجا|کجایی|کجا هستی|کجا بودی|کجا میری|کجا می‌ری|کجا رفتی)\b/.test(qtext)){
   frame.kind="where"; frame.state="location_question"; return frame;
  }
- if(/^(?:کی|چه وقت|چه‌وقت|چه زمانی|کی میای|کی میای|کی می‌ری|کی رسیدی|کی می‌رسی)\b/.test(n)){
+ if(/^(?:کی|چه وقت|چه‌وقت|چه زمانی|کی میای|کی میای|کی می‌ری|کی رسیدی|کی می‌رسی)\b/.test(qtext)){
   frame.kind="when"; frame.state="time_question"; return frame;
  }
- if(/^(?:کی هستی|کی بود|چه کسی|کیه)\b/.test(n)){
+ if(/^(?:کی هستی|کی بود|چه کسی|کیه)\b/.test(qtext)){
   frame.kind="who"; frame.state="identity_question"; return frame;
  }
- if(/^(?:چرا|به چه دلیل|برای چی|برای چه)\b/.test(n)){
+ if(/^(?:چرا|به چه دلیل|برای چی|برای چه)\b/.test(qtext)){
   frame.kind="why"; frame.state="cause_question"; return frame;
  }
- if(/^(?:چطور|چگونه|چه جوری|چجوری|به چه صورت)\b/.test(n)){
+ if(/^(?:چطور|چگونه|چه جوری|چجوری|به چه صورت)\b/.test(qtext)){
   frame.kind="how"; frame.state="method_question"; return frame;
  }
- if(/^(?:آیا|مگر|مگه|نکنه)\b/.test(n)){
+ if(/^(?:آیا|مگر|مگه|نکنه)\b/.test(qtext)){
   frame.kind="yes_no"; frame.state="boolean_question"; return frame;
  }
- if(/^(?:چی|چه|چیه|چه چیزی|کدام|کدوم|چند|چقدر)\b/.test(n)){
+ if(/^(?:چی|چه|چیه|چه چیزی|کدام|کدوم|چند|چقدر)\b/.test(qtext)){
   frame.kind="what"; frame.state="information_question"; return frame;
  }
- if(/^(?:چیکار|چکار|چه کار|چه‌کار)(?:\s+|$)/.test(n)){
+ if(/^(?:چیکار|چکار|چه کار|چه‌کار)(?:\s+|$)/.test(qtext)){
   frame.kind="what"; frame.state="activity_question";
-  frame.action=n.replace(/^(?:چیکار|چکار|چه کار|چه‌کار)\s*/,"").trim()||null;
+  frame.action=qtext.replace(/^(?:چیکار|چکار|چه کار|چه‌کار)\s*/,"").trim()||null;
   return frame;
  }
- if(/^(?:خوبی|حالت چطوره|چطوری)\b/.test(n)){
+ if(/^(?:خوبی|حالت چطوره|چطوری)\b/.test(qtext)){
   frame.kind="how"; frame.state="wellbeing_question"; return frame;
  }
- if(/[؟?]$/.test(n)){ frame.kind="what"; frame.state="generic_question"; return frame; }
+ if(/[؟?]$/.test(qtext)){ frame.kind="what"; frame.state="generic_question"; return frame; }
  return null;
 }
 
