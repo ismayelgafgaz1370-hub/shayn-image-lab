@@ -134,15 +134,15 @@ const normalize=s=>{
 const tokenize=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
 const emotionPatterns=[
- {type:"sad",patterns:["ناراحتم","غمگینم","حالم بده","دلم گرفته","دلم‌گرفته","دلم تنگه","دلم‌تنگه","دلم‌تنگ‌شده"]},
+ {type:"sad",patterns:["ناراحتم","غمگینم","حالم بده","دلم گرفته","دلم‌گرفته","دلم تنگه","دلم‌تنگه","دلم‌تنگ‌شده","دلم گرفته"]},
  {type:"happy",patterns:["خوشحالم","حالم خوبه","خیلی خوشحالم","ذوق دارم","هیجان دارم"]},
  {type:"angry",patterns:["عصبانی‌ام","عصبانیم","کلافه‌ام","حرصم گرفته","اعصابم خورده"]},
- {type:"afraid",patterns:["می‌ترسم","ترسیدم","نگرانم","نگرانم که","استرس دارم"]},
- {type:"tired",patterns:["خسته‌ام","خستم","دیگه خسته شدم","حوصله ندارم"]},
+ {type:"afraid",patterns:["می‌ترسم","ترسیدم","نگرانم","نگرانم که","نگران فردام","نگران فردا","استرس دارم"]},
+ {type:"tired",patterns:["خسته‌ام","خستم","خسته ام","دیگه خسته شدم","حوصله ندارم","حوصله‌م نیست","حوصله هیشکی رو ندارم","حوصله هیچ‌کس رو ندارم","حوصله هیچکس رو ندارم"]},
  {type:"affection",patterns:["دوستت دارم","عاشقشم","عاشقتم","دلم می‌خواد باهات حرف بزنم"]}
 ];
 const personalIntentPatterns=[
- {intent:"personal_intention",patterns:["می‌خوام","می خواهم","دلم می‌خواد","قصد دارم","تصمیم دارم","می‌خوام امشب","می‌خوام فردا","نمی‌خوام"]},
+ {intent:"personal_intention",patterns:["می‌خوام","می خواهم","می‌خواهم","میخوام","میخام","دلم می‌خواد","دلم‌می‌خواد","قصد دارم","تصمیم دارم","می‌خوام امشب","می‌خوام فردا","نمی‌خوام","نمی‌خواهم","نمیخوام"]},
  {intent:"personal_state",patterns:["خسته‌ام","خستم","گرسنمه","تشنمه","حوصله ندارم","حال ندارم","خوشحالم","ناراحتم","عصبانی‌ام","نگرانم","می‌ترسم"]},
  {intent:"personal_plan",patterns:["برنامه دارم","قرار دارم","امشب می‌رم","فردا می‌رم","بعداً انجام می‌دم"]}
 ];
@@ -284,7 +284,6 @@ function respond(text){
   tired:["به نظر میاد خسته‌ای. اگه دوست داری، اول ببینیم چی بیشتر خسته‌ات کرده و بعد ساده‌ترین راه رو پیدا کنیم.","وقتی آدم خسته‌ست تصمیم گرفتن هم سخت‌تر می‌شه. می‌خوای اول مسئله رو سبک‌تر کنیم؟"],
   affection:["این حرفت خیلی صمیمی بود ❤️ من هم از ادامه این گفت‌وگو خوشحال می‌شم. بگو دوست داری درباره چی حرف بزنیم."]
 }; if(frame.intent==="greeting") answer=pickResponse("greeting",semanticAnswers.greeting);
- else if(frame.emotion!=="neutral" && emotionReplies[frame.emotion]) answer=pickResponse("emotion:"+frame.emotion,emotionReplies[frame.emotion]);
  else if(frame.intent==="personal_intention") answer=pickResponse("personal_intention",[
    "متوجه شدم؛ این یک تصمیم یا خواسته شخصی توئه، نه یک سؤال دانشی. اگر بخوای می‌تونیم مزایا، معایب و پیامدهاش رو هم بررسی کنیم.",
    "فهمیدم چی می‌خوای. من اول منظور و شرایطت رو در نظر می‌گیرم و بعد اگر لازم باشه درباره انتخابت باهات فکر می‌کنم.",
@@ -294,6 +293,8 @@ function respond(text){
    "متوجه برنامه‌ات شدم. اگر بخوای، می‌تونیم ترتیب کارها و محدودیت‌هاش رو هم با هم بررسی کنیم.",
    "باشه، برنامه‌ات رو گرفتم. می‌تونم کمک کنم گزینه‌ها و پیامدهاش رو سبک‌سنگین کنیم."
  ]);
+ else if(frame.intent==="personal_state" && frame.emotion!=="neutral" && emotionReplies[frame.emotion]) answer=pickResponse("emotion:"+frame.emotion,emotionReplies[frame.emotion]);
+ else if(frame.emotion!=="neutral" && emotionReplies[frame.emotion]) answer=pickResponse("emotion:"+frame.emotion,emotionReplies[frame.emotion]);
  else if(semanticAnswers[frame.intent]) answer=pickResponse(frame.intent,semanticAnswers[frame.intent]);
  else if(frame.intent==="farewell") answer=pickResponse("farewell",["خداحافظ! هر وقت خواستی ادامه می‌دیم.","فعلاً خداحافظ؛ هر وقت برگشتی از همین‌جا ادامه می‌دیم.","به امید دیدار!"]);
  else if(conversation&&conversation.answers) answer=pickResponse("conversation",conversation.answers);
@@ -304,7 +305,8 @@ function respond(text){
  else if(frame.intent==="command")answer="درخواستت را فهمیدم. مسیر مناسب برای اجرای آن باید در هسته انتخاب شود.";
  else if(frame.intent==="question")answer=retrieved.vocabularyHits.length?"واژه‌های مرتبط با این سؤال را شناختم، اما تعریف یا دانش کافی برای پاسخ کامل هنوز ثبت نشده است.":"سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
  else if(frame.intent==="statement")answer=frame.emotion!=="neutral"
-   ?"متوجه شدم چه حسی داری. اگر بخوای، می‌تونیم خود موضوع و دلیلش رو هم با هم باز کنیم."
+   ?pickResponse("emotion:"+frame.emotion,emotionReplies[frame.emotion]||["متوجه شدم چه حسی داری. اگر بخوای، می‌تونیم خود موضوع و دلیلش رو هم با هم باز کنیم."])
+   :"متوجه شدم. این پیام را به عنوان زمینه گفتگو نگه می‌دارم و از این به بعد سعی می‌کنم پاسخ‌ها را با همین زمینه بسازم.";
    :"متوجه شدم. این پیام را به عنوان زمینه گفتگو نگه می‌دارم و از این به بعد سعی می‌کنم پاسخ‌ها را با همین زمینه بسازم.";
  else answer="لطفاً پیامت را کمی دقیق‌تر بنویس.";
  memory.push({role:"user",text,frame},{role:"engine",text:answer});
