@@ -1,86 +1,27 @@
-# Architecture
+# Powerful Language Engine — Architecture
+The project now has one dependency-free language core used by both the browser test UI and the remote adapter.
 
-## 1. Engine core
+Input → normalization → semantic frame → conversation state → retrieval → deterministic reasoning → response planning → response → verification boundary → output.
 
-The core is an independent code/data language engine, not a pretrained LLM.
+## Runtime boundary
+- `web/core/language-core.js` is the single source of language behavior.
+- `web/engine.js` is UI only.
+- `remote-engine/engine.js` is an HTTP adapter only.
+- Shayn can consume the remote adapter without embedding the web UI.
+- No external LLM, pretrained weights, GPU inference, API key, or network call is required for language generation.
 
-```
-Input
-→ normalization
-→ language understanding
-→ context retrieval
-→ knowledge retrieval
-→ rule/logic reasoning
-→ response composition
-→ verification
-→ output
-```
+## Current capabilities
+- Persian normalization and initial Finglish normalization
+- intent/question classification
+- semantic frame with topic
+- conversational facts and recent-turn references
+- adaptive casual/formal style
+- indexed knowledge retrieval
+- deterministic arithmetic
+- deterministic rule/context handling
+- varied greetings instead of one fixed reply
+- browser and Node compatibility
+- automated syntax and behavior tests before deployment
 
-## 2. Language data
-
-Language resources remain separate from executable logic:
-
-- vocabulary
-- meanings
-- synonyms/antonyms
-- phrases and collocations
-- sentence patterns
-- grammar
-- question/answer patterns
-- concepts and relationships
-- general knowledge
-- dialogue patterns
-
-Large datasets are indexed and retrieved; they are not converted into billions of hard-coded branches.
-
-## 3. Conversation runtime
-
-The runtime maintains:
-
-- current conversation context
-- recent messages
-- detected intent
-- question type
-- topic
-- references to previous turns
-- retrieved knowledge
-- response constraints
-
-## 4. Reasoning
-
-Reasoning is deterministic/code-driven at the core:
-
-- rule matching
-- structured transformations
-- retrieval
-- scoring/ranking
-- arithmetic and symbolic operations where applicable
-- response verification
-
-## 5. Remote boundary
-
-HTTP is an adapter only:
-
-```
-Shayn APK
-→ Remote Client
-→ HTTP Adapter
-→ Engine Core
-→ HTTP Adapter
-→ Remote Client
-→ Shayn APK
-```
-
-The engine core must remain importable/executable without HTTP.
-
-## 6. Independence boundary
-
-The engine must not require:
-
-- external LLM inference
-- pretrained LLM weights
-- GPU inference
-- paid AI APIs
-- API keys for language generation
-
-Internet access is only required when Shayn chooses to use the remote engine. The engine itself can remain independent of Web UI technology.
+## Next expansion
+The core should grow by adding structured language data, concepts/relations, grammar, broader Persian/Finglish normalization, multi-step reasoning, response verification, and larger indexed knowledge—not phrase-specific patches.
