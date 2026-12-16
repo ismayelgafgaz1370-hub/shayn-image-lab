@@ -1009,7 +1009,14 @@ function sendMessage(){
  return true;
 }
 
+const sendButton=form.querySelector("button");
+
 form.addEventListener("submit",e=>{
+ e.preventDefault();
+ sendMessage();
+});
+
+sendButton.addEventListener("click",e=>{
  e.preventDefault();
  sendMessage();
 });
@@ -1017,7 +1024,7 @@ form.addEventListener("submit",e=>{
 input.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&!e.shiftKey){
   e.preventDefault();
-  if(document.activeElement===input) sendMessage();
+  sendMessage();
  }
 });
 
