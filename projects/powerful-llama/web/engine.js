@@ -131,14 +131,14 @@ const semanticPatterns=[
 // extracts the speaker's intention, modality, action/state and target from the
 // sentence. This lets unseen sentences with the same grammatical structure work too.
 function cleanSemanticText(text){
- return normalize(text).replace(/[؟?!.،]+/g," ").replace(/\\s+/g," ").trim();
+ return normalize(text).replace(/[؟?!.،]+/g," ").replace(/\s+/g," ").trim();
 }
 function extractSemanticFrame(text){
  const n=cleanSemanticText(text);
  const frame={intent:"statement",modality:null,action:null,target:null,state:null,raw:n};
  if(!n)return frame;
 
- const desireMatch=n.match(/^(?:من|من که)?\\s*(دوست دارم|دلم می ?خواد|دلم می‌خواد|می ?خوام|می‌خوام|نیاز دارم|ترجیح می ?دم|ترجیح می‌دم)\\s+(.+)$/);
+ const desireMatch=n.match(/^(?:من|من که)?\\s*(دوست دارم|دلم می ?خواد|دلم می‌خواد|می ?خوام|می‌خوام|نیاز دارم|ترجیح می ?دم|ترجیح می‌دم)\s+(.+)$/);
  if(desireMatch){
   frame.intent="desire";
   frame.modality=desireMatch[1];
