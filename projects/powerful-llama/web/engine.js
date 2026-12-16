@@ -907,7 +907,7 @@ else if(frame.intent==="statement" && frame.meaning?.state){
   else if(s.type==="emotional_state") answer="فهمیدم؛ داری وضعیت احساسی خودت را بیان می‌کنی.";
   else answer="فهمیدم؛ این پیام یک وضعیت یا تجربه را بیان می‌کند.";
 }
-else if(frame.intent==="statement") answer="متوجه شدم. این پیام را در زمینه گفتگو نگه می‌دارم تا پاسخ‌های بعدی را بهتر با صحبتت هماهنگ کنم.";
+else if(frame.intent==="statement") answer="فهمیدم.";
  else answer="لطفاً پیامت را کمی دقیق‌تر بنوی.";
  memory.push({role:"user",text,frame},{role:"engine",text:answer});
  return{answer,frame,vocabularySize:vocabulary.length};
