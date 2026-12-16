@@ -145,7 +145,8 @@ function respond(text){
  const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),phrase=matchIntentPhrase(text);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
- if(phrase) { answer=phrase.answer; frame.intent=phrase.intent; }\n else if(frame.intent==="greeting")answer="سلام! آماده‌ام باهات گفتگو کنم.";
+ if(phrase) { answer=phrase.answer; frame.intent=phrase.intent; }
+ else if(frame.intent==="greeting")answer="سلام! آماده‌ام باهات گفتگو کنم.";
  else if(frame.intent==="farewell")answer="خداحافظ! هر وقت خواستی ادامه می‌دهیم.";
  else if(conversation)answer=conversation.answer;
  else if(definitionKey)answer=definitions[definitionKey];
