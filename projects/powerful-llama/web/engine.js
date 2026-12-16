@@ -463,6 +463,7 @@ function retrieve(frame){
 function respond(text){
  updateConversationStyle(text);
  const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),semantic=frame.semantic;
+ const deepResult=(typeof PowerfulIntelligence!=="undefined"&&PowerfulIntelligence.run)?PowerfulIntelligence.run(text,frame,memory):null;
  mergeContextMeaning(frame.meaning);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
