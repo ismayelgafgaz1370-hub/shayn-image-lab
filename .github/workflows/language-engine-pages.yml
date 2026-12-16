@@ -32,6 +32,7 @@ jobs:
           rm -rf _site
           mkdir -p _site/projects/powerful-llama/web
           cp -R projects/powerful-llama/web/. _site/projects/powerful-llama/web/
+          cp -R projects/powerful-llama/web/. _site/
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -42,5 +43,3 @@ jobs:
 
       - id: deployment
         uses: actions/deploy-pages@v4
-
-# deployment trigger verification
