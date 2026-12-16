@@ -1,16 +1,18 @@
 /* Powerful Language Engine — Unified Core */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const VERSION="0.3.1";
+const VERSION="0.4.0";
 const F={"salam":"سلام","salamti":"سلامتی","khubi":"خوبی","khobi":"خوبی","chetori":"چطوری","kojayi":"کجایی","che khabar":"چه خبر","chikhabar":"چه خبر","chikar mikoni":"چیکار می‌کنی","man":"من","to":"تو","tu":"تو","ma":"ما","shoma":"شما","oon":"اون","on":"اون","in":"این","esmam":"اسمم","kiam":"کی‌ام","kim":"کیم","chi":"چی","che":"چه","chera":"چرا","chejuri":"چه‌جوری","chejori":"چه‌جوری","mitooni":"می‌تونی","mitoni":"می‌تونی","mikham":"می‌خوام","nemikham":"نمی‌خوام","merci":"مرسی","merc":"مرسی","mamnoon":"ممنون","ok":"اوکی","are":"آره","na":"نه","bale":"بله","lotfan":"لطفاً","farda":"فردا","emrooz":"امروز","alan":"الان","gheymat":"قیمت","dollar":"دلار","toman":"تومان","khobe":"خوبه","khoob":"خوب","chek":"چک","dorost":"درست","kon":"کن","mikonam":"می‌کنم","mikoni":"می‌کنی","mishe":"می‌شه","nemishe":"نمی‌شه","nemidoonam":"نمی‌دونم","fadat":"فدات","eshgh":"عشق"};
 function normalize(s){let x=String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ـ]/g,"");const d={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};for(const[a,b]of Object.entries(d))x=x.replaceAll(a,b);for(const[k,v]of Object.entries(F).sort((a,b)=>b[0].length-a[0].length)){const e=k.replace(/[.*+?^{}()|[\]\\]/g,"\\$&");x=x.replace(new RegExp("(^|\\s)"+e+"(?=\\s|$)","gi"),"$1"+v)}return x.replace(/[\u200c\u200f\u202a-\u202e]/g," ").replace(/\s+/g," ").replace(/ ?، ?/g,"، ").replace(/ ?([؟!?])/g,"$1").trim()}
 function clean(s){return normalize(s).replace(/[!؟?.,؛:]+$/g,"").trim()} function tokens(s){return clean(s).split(/[^\p{L}\p{N}_]+/u).filter(Boolean)}
-const knowledge=[
+const seedKnowledge=[
 {id:"iran",keys:["ایران","پایتخت","تهران"],answer:"پایتخت ایران تهران است."},
 {id:"water",keys:["آب","جوش","درجه","سلسیوس"],answer:"آب در فشار معمولی حدود ۱۰۰ درجهٔ سلسیوس به جوش می‌آید."},
 {id:"earth",keys:["زمین","خورشید","سال"],answer:"زمین به دور خورشید حرکت می‌کند و یک دور آن تقریباً یک سال طول می‌کشد."},
 {id:"sky",keys:["آسمان","آبی","رنگ","چرا"],answer:"آسمان در روز عمدتاً آبی دیده می‌شود چون نور خورشید در جو زمین پراکنده می‌شود و نور آبی بیشتر در جهات مختلف پخش می‌شود."}
 ];
+const shardKnowledge=(typeof globalThis!=="undefined"&&Array.isArray(globalThis.PowerfulKnowledgeShards))?globalThis.PowerfulKnowledgeShards:[];
+const knowledge=[...shardKnowledge,...seedKnowledge];
 function retrieve(n){const ts=tokens(n);let best=null,score=0;for(const k of knowledge){let s=0;for(const a of k.keys)for(const t of ts){if(t===a)s+=3;else if(t.includes(a)||a.includes(t))s++}if(s>score){score=s;best=k}}return best&&score>=3?best:null}
 function arithmetic(s){
 const n=normalize(s);
