@@ -273,7 +273,7 @@ function retrieve(frame){
 }
 
 function respond(text){
- const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text);
+ const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text);\n // Guardrail: personal/emotional statements must never enter unrelated knowledge retrieval.\n if(frame.emotion!=="neutral" && frame.intent==="statement") frame.intent="personal_state";\n if(frame.intent==="personal_intention") retrieved.knowledgeHits.length=0;
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
  const emotionReplies={
@@ -306,7 +306,6 @@ function respond(text){
  else if(frame.intent==="question")answer=retrieved.vocabularyHits.length?"واژه‌های مرتبط با این سؤال را شناختم، اما تعریف یا دانش کافی برای پاسخ کامل هنوز ثبت نشده است.":"سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
  else if(frame.intent==="statement")answer=frame.emotion!=="neutral"
    ?pickResponse("emotion:"+frame.emotion,emotionReplies[frame.emotion]||["متوجه شدم چه حسی داری. اگر بخوای، می‌تونیم خود موضوع و دلیلش رو هم با هم باز کنیم."])
-   :"متوجه شدم. این پیام را به عنوان زمینه گفتگو نگه می‌دارم و از این به بعد سعی می‌کنم پاسخ‌ها را با همین زمینه بسازم.";
    :"متوجه شدم. این پیام را به عنوان زمینه گفتگو نگه می‌دارم و از این به بعد سعی می‌کنم پاسخ‌ها را با همین زمینه بسازم.";
  else answer="لطفاً پیامت را کمی دقیق‌تر بنویس.";
  memory.push({role:"user",text,frame},{role:"engine",text:answer});
