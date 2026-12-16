@@ -1,5 +1,68 @@
 const chat=document.querySelector("#chat"),form=document.querySelector("#form"),input=document.querySelector("#message"),status=document.querySelector("#status");
 const memory=[];
+const conversationStyle={
+  register:"neutral",
+  warmth:0,
+  emoji:0,
+  humor:0,
+  brevity:"normal",
+  address:"none"
+};
+
+function updateConversationStyle(text){
+  const n=normalize(text);
+  const casual=/(داداش|داش|رفیق|عشقم|نفسم|گلم|جونم|جانم|عزیزم|لوکی|گلم|دمت گرم|فدات|مرسی|خوبه|خوبی|چخبر|چه خبرا)/.test(n);
+  const formal=/(لطفاً|خواهشمندم|می‌فرمایید|بفرمایید|سپاسگزارم|احتراماً|درخواست دارم|ممکن است)/.test(n);
+  const warm=/(عشقم|نفسم|گلم|جونم|جانم|عزیزم|فدات|قربونت|لوکی)/.test(n);
+  const funny=/(😂|🤣|😄|😅|خخ|هه|شوخی|باحال|خفن)/.test(text);
+  const emojiCount=(text.match(/[\u{1F300}-\u{1FAFF}]/gu)||[]).length;
+  if(casual) conversationStyle.register="casual";
+  else if(formal) conversationStyle.register="formal";
+  if(warm) conversationStyle.warmth=Math.min(3,conversationStyle.warmth+1);
+  if(funny) conversationStyle.humor=Math.min(2,conversationStyle.humor+1);
+  if(emojiCount) conversationStyle.emoji=Math.min(2,conversationStyle.emoji+1);
+  if(text.length<18) conversationStyle.brevity="short";
+  else if(text.length>90) conversationStyle.brevity="detailed";
+  if(warm) conversationStyle.address="warm";
+  else if(casual) conversationStyle.address="casual";
+}
+
+function adaptReply(answer){
+  if(!answer) return answer;
+  let out=answer;
+  if(conversationStyle.register==="casual"){
+    const replacements=[
+      [/اگر بخوای/g,"اگه بخوای"],
+      [/اگر خواستی/g,"اگه خواستی"],
+      [/اگر دوست داری/g,"اگه دوست داری"],
+      [/اگر می‌خواهی/g,"اگه می‌خوای"],
+      [/می‌توانم/g,"می‌تونم"],
+      [/می‌تونیم/g,"می‌تونیم"],
+      [/می‌توانیم/g,"می‌تونیم"],
+      [/می‌گویم/g,"می‌گم"],
+      [/می‌گویی/g,"می‌گی"],
+      [/درباره/g,"راجع به"],
+      [/برای پاسخ دقیق/g,"برای اینکه دقیق جواب بدم"],
+      [/لطفاً/g,"لطفاً"]
+    ];
+    for(const [a,b] of replacements) out=out.replace(a,b);
+  }
+  if(conversationStyle.register==="formal"){
+    out=out.replace(/اگه/g,"اگر").replace(/می‌تونم/g,"می‌توانم").replace(/می‌تونیم/g,"می‌توانیم").replace(/می‌گی/g,"می‌گویید").replace(/می‌گم/g,"می‌گویم").replace(/راجع به/g,"درباره");
+  }
+  if(conversationStyle.brevity==="short" && out.length>150){
+    const parts=out.split(/[.!؟]/).map(x=>x.trim()).filter(Boolean);
+    if(parts.length>1) out=parts.slice(0,2).join("؛ ")+"؟";
+  }
+  if(conversationStyle.warmth>=2 && conversationStyle.register==="casual" && !/[❤️😊😄]/.test(out) && !/متأسفم|نگران/.test(out)){
+    out+=" ❤️";
+  }
+  if(conversationStyle.emoji>=1 && conversationStyle.register==="casual" && !/[❤️😊😄😂]/.test(out) && conversationStyle.warmth===0){
+    out+=" 😊";
+  }
+  return out;
+}
+
 const knowledge=[
  {text:"پایتخت ایران تهران است.",tags:["ایران","پایتخت","تهران"]},
  {text:"آب در فشار معمولی در حدود ۱۰۰ درجه سلسیوس به جوش می‌آید.",tags:["آب","جوش","دما"]},
@@ -396,6 +459,7 @@ function retrieve(frame){
 }
 
 function respond(text){
+ updateConversationStyle(text);
  const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),semantic=frame.semantic;
  mergeContextMeaning(frame.meaning);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
@@ -909,6 +973,7 @@ else if(frame.intent==="statement" && frame.meaning?.state){
 }
 else if(frame.intent==="statement") answer="فهمیدم.";
  else answer="لطفاً پیامت را کمی دقیق‌تر بنوی.";
+ answer=adaptReply(answer);
  memory.push({role:"user",text,frame},{role:"engine",text:answer});
  return{answer,frame,vocabularySize:vocabulary.length};
 }
