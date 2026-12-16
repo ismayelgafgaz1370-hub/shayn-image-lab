@@ -30,8 +30,7 @@ jobs:
       - name: Prepare Pages site
         run: |
           rm -rf _site
-          mkdir -p _site/projects/powerful-llama/web
-          cp -R projects/powerful-llama/web/. _site/projects/powerful-llama/web/
+          mkdir -p _site
           cp -R projects/powerful-llama/web/. _site/
 
       - uses: actions/upload-pages-artifact@v3
