@@ -17,10 +17,14 @@ class ResponseDecisionEngine {
         val memoryScore = scoreMemory(input.context, topicTokens)
         val knowledgeScore = scoreKnowledge(intent, questionKind, topicTokens)
         val reasoningScore = scoreReasoning(intent, questionKind, topicTokens)
+        val knowledgeDomain = detectKnowledgeDomain(topicTokens)
+        val constraints = detectConstraints(normalized)
+        val emotion = detectEmotion(normalized)
 
         val structure = chooseStructure(intent, questionKind, reasoningScore >= 0.45)
         val length = chooseLength(intent, questionKind)
-        val tone = if (intent == "greeting" || normalized.contains("مرسی") || normalized.contains("ممنون"))
+        val tone = if (emotion != HumanEmotion.NEUTRAL || intent == "greeting" ||
+            normalized.contains("مرسی") || normalized.contains("ممنون"))
             ResponseTone.WARM else ResponseTone.CLEAR
 
         val lexicalMode = when {
@@ -39,6 +43,10 @@ class ResponseDecisionEngine {
             useMemory = memoryScore >= 0.30,
             useKnowledge = knowledgeScore >= 0.35,
             useReasoning = reasoningScore >= 0.45,
+            knowledgeDomain = knowledgeDomain,
+            constraints = constraints,
+            emotion = emotion,
+            reasoningSteps = buildReasoningSteps(intent, questionKind, constraints),
             memoryScore = memoryScore,
             knowledgeScore = knowledgeScore,
             reasoningScore = reasoningScore,
@@ -129,6 +137,56 @@ class ResponseDecisionEngine {
         return score.coerceAtMost(1.0)
     }
 
+    private fun detectKnowledgeDomain(tokens: List<String>): KnowledgeDomain = when {
+        tokens.any { it in setOf("خواب", "سلامت", "بدن", "بیماری", "دارو") } -> KnowledgeDomain.HEALTH
+        tokens.any { it in setOf("استدلال", "دلیل", "علت", "نتیجه", "تصمیم", "انتخاب", "گزینه") } -> KnowledgeDomain.DECISION
+        tokens.any { it in setOf("زمین", "خورشید", "آب", "فیزیک", "شیمی", "علم") } -> KnowledgeDomain.SCIENCE
+        tokens.any { it in setOf("احساس", "غم", "شادی", "ترس", "نگرانی", "خشم") } -> KnowledgeDomain.EMOTION
+        tokens.any { it in setOf("زبان", "واژه", "جمله", "معنی") } -> KnowledgeDomain.LANGUAGE
+        tokens.isNotEmpty() -> KnowledgeDomain.GENERAL
+        else -> KnowledgeDomain.UNKNOWN
+    }
+
+    private fun detectConstraints(text: String): List<ResponseConstraint> {
+        val result = mutableListOf<ResponseConstraint>()
+        if (text.contains("امشب") || text.contains("امروز") || text.contains("فردا") || text.contains("الان"))
+            result += ResponseConstraint(ConstraintType.TIME, "زمان مشخص")
+        if (text.contains("نمی‌") || text.contains("نمی "))
+            result += ResponseConstraint(ConstraintType.NEGATION, "منفی")
+        if (text.contains("اگر") || text.contains("اگه") || text.contains("در صورتی"))
+            result += ResponseConstraint(ConstraintType.CONDITION, "شرط")
+        if (text.contains("فقط") || text.contains("حداقل") || text.contains("حداکثر") || text.contains("نباید"))
+            result += ResponseConstraint(ConstraintType.LIMITATION, "محدودیت")
+        if (text.contains("می‌خوام") || text.contains("دلم می‌خواد"))
+            result += ResponseConstraint(ConstraintType.PREFERENCE, "ترجیح یا خواسته شخصی")
+        return result
+    }
+
+    private fun detectEmotion(text: String): HumanEmotion = when {
+        text.contains("ناراحتم") || text.contains("غمگین") || text.contains("دلم گرفته") -> HumanEmotion.SAD
+        text.contains("خوشحالم") || text.contains("حالم خوبه") -> HumanEmotion.HAPPY
+        text.contains("عصبانی") || text.contains("کلافه") || text.contains("حرصم") -> HumanEmotion.ANGRY
+        text.contains("می‌ترسم") || text.contains("نگرانم") || text.contains("استرس") -> HumanEmotion.AFRAID
+        text.contains("خسته‌ام") || text.contains("خستم") -> HumanEmotion.TIRED
+        text.contains("دوستت دارم") || text.contains("عاشقتم") -> HumanEmotion.AFFECTIONATE
+        else -> HumanEmotion.NEUTRAL
+    }
+
+    private fun buildReasoningSteps(
+        intent: String,
+        kind: QuestionKind,
+        constraints: List<ResponseConstraint>
+    ): List<String> {
+        val steps = mutableListOf<String>()
+        steps += "منظور و نوع پیام را مشخص کن"
+        if (constraints.isNotEmpty()) steps += "قیود و شرایط پیام را در نظر بگیر"
+        if (kind != QuestionKind.NONE) steps += "دانش مرتبط را از موضوعات نامرتبط جدا کن"
+        if (intent == "command" || kind == QuestionKind.WHY || kind == QuestionKind.HOW)
+            steps += "دلیل، رابطه یا پیامدهای مرتبط را بررسی کن"
+        steps += "پاسخ را با زمینه گفت‌وگو سازگار و سپس بازبینی کن"
+        return steps
+    }
+
     private fun chooseStructure(intent: String, kind: QuestionKind, reasoning: Boolean): ResponseStructure = when {
         kind == QuestionKind.HOW -> ResponseStructure.STEPS
         kind == QuestionKind.WHY -> ResponseStructure.EXPLANATION
@@ -180,6 +238,10 @@ data class ResponseDecision(
     val memoryScore: Double,
     val knowledgeScore: Double,
     val reasoningScore: Double,
+    val knowledgeDomain: KnowledgeDomain,
+    val constraints: List<ResponseConstraint>,
+    val emotion: HumanEmotion,
+    val reasoningSteps: List<String>,
     val length: ResponseLength,
     val structure: ResponseStructure,
     val tone: ResponseTone,
@@ -193,3 +255,14 @@ enum class ResponseLength { SHORT, NORMAL, EXPLANATORY }
 enum class ResponseStructure { DIRECT, EXPLANATION, STEPS, ACTION, CONVERSATIONAL }
 enum class ResponseTone { CLEAR, WARM }
 enum class LexicalMode { NEUTRAL, FRIENDLY, EXPLANATORY, ACTION_ORIENTED, COMPACT }
+
+enum class HumanEmotion { NEUTRAL, SAD, HAPPY, ANGRY, AFRAID, TIRED, AFFECTIONATE }
+
+enum class KnowledgeDomain { GENERAL, SCIENCE, HEALTH, DECISION, LANGUAGE, EMOTION, UNKNOWN }
+
+data class ResponseConstraint(
+    val type: ConstraintType,
+    val value: String
+)
+
+enum class ConstraintType { TIME, NEGATION, QUANTITY, CONDITION, LIMITATION, PREFERENCE }
