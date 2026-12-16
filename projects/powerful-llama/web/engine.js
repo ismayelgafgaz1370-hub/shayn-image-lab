@@ -466,7 +466,8 @@ function respond(text){
  mergeContextMeaning(frame.meaning);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
- if(frame.intent==="greeting"){
+ if(deepResult?.handled) answer=deepResult.answer;
+ else if(frame.intent==="greeting"){
   const address=extractAddressTokens(frame);
   const warm=address.length>0 || conversationStyle.warmth>0;
   const greetings=warm
@@ -915,6 +916,7 @@ function retrieve(frame){
 function respond(text){
  const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),semantic=frame.semantic;
  mergeContextMeaning(frame.meaning);
+ const deepResult=(typeof PowerfulIntelligence!=="undefined"&&PowerfulIntelligence.run)?PowerfulIntelligence.run(text,frame,memory):null;
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
  if(frame.intent==="greeting"){
