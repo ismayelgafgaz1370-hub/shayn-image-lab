@@ -85,46 +85,98 @@ const normalize=s=>{
 const tokenize=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
 const intentPhrases=[
- {patterns:["چیکار می‌کنی","چیکار میکنی","چکار می‌کنی","چه کار می‌کنی","چه‌کار می‌کنی"],intent:"self_activity",answer:"الان دارم پیامت را بررسی می‌کنم و بر اساس معنی و زمینه‌اش پاسخ می‌سازم."},
- {patterns:["چطوری","چطوری؟","حالت چطوره","حالت چطوره؟","داداش چطوری","داداش چطوری؟","داداش چطثری"],intent:"wellbeing",answer:"خوبم داداش، ممنون که پرسیدی. تو چطوری؟"},
- {patterns:["چه خبر","چه خبر؟","چه‌خبر","چه‌خبر؟"],intent:"news_chat",answer:"فعلاً خبر خاصی ندارم؛ ولی آماده‌ام باهات حرف بزنم. تو چه خبر؟"}
+ {patterns:["چیکار می‌کنی","چیکار میکنی","چکار می‌کنی","چه کار می‌کنی","چه‌کار می‌کنی","چی کار می‌کنی","چی‌کار می‌کنی"],intent:"self_activity"},
+ {patterns:["چطوری","حالت چطوره","حالت چطور است","خوبی","خوب هستی","داداش چطوری","داداش چطثری","چه‌طوری"],intent:"wellbeing"},
+ {patterns:["چه خبر","خبری هست","چه‌خبر"],intent:"news_chat"},
+ {patterns:["کجایی","کجا هستی","الان کجایی","موقعیتت کجاست"],intent:"location"},
+ {patterns:["امروز خوش گذشت","امروز چطور گذشت","روزت چطور بود","امروز خوب بود","امروزت چطور بود"],intent:"day_chat"}
 ];
 function matchIntentPhrase(text){
  const n=normalize(text).replace(/[؟?!.،]+$/g,"");
- return intentPhrases.find(x=>x.patterns.some(p=>n===p||n.includes(p)))||null;
+ for(const rule of intentPhrases){
+  if(rule.patterns.some(p=>n===p||n.includes(p))) return {intent:rule.intent};
+ }
+ return null;
 }
 
 const conversationReplies=[
- {patterns:["خوبی","خوب هستی","حالت چطوره","حالت چطور است","چطوری","چطور هستی"],answer:"ممنون، خوبم. آماده‌ام باهات گفتگو کنم."},
- {patterns:["چه خبر","خبری هست"],answer:"فعلاً اینجا آماده‌ام باهات گفتگو کنم و درخواستت را بررسی کنم."},
- {patterns:["مرسی","ممنون","دمت گرم"],answer:"خواهش می‌کنم."}
+ {patterns:["مرسی","ممنون","دمت گرم"],answers:["خواهش می‌کنم.","قربانت، خوشحالم که به کارت اومد.","خواهش می‌کنم داداش."]},
+ {patterns:["سلام","درود"],answers:["سلام! خوش اومدی. چه خبر؟","سلام 👋 آماده‌ام؛ بگو از کجا شروع کنیم.","سلام! بریم ببینیم امروز چی می‌خوای بررسی کنیم."]}
 ];
 
 function findConversation(text){
  const n=normalize(text).replace(/[؟?!.،]+$/g,"");
  const phrase=matchIntentPhrase(n);
- if(phrase) return {answer:phrase.answer,intent:phrase.intent};
- return conversationReplies.find(x=>x.patterns.some(p=>n===p||n.includes(p)))||null;
+ if(phrase) return {intent:phrase.intent};
+ const hit=conversationReplies.find(x=>x.patterns.some(p=>n===p||n.includes(p)));
+ return hit?{answers:hit.answers}:null;
 }
+
+function pickResponse(key,answers){
+ const recent=memory.slice(-8).filter(x=>x.role==="engine").map(x=>x.text);
+ const available=answers.filter(x=>!recent.includes(x));
+ const pool=available.length?available:answers;
+ return pool[Math.floor(Math.random()*pool.length)];
+}
+
+const semanticAnswers={
+ greeting:[
+  "سلام! خوش اومدی. چه خبر؟",
+  "سلام 👋 بگو ببینم امروز درباره چی حرف بزنیم.",
+  "سلام! آماده‌ام؛ سؤال یا موضوعت رو بگو.",
+  "سلام! من اینجام، از هر جا خواستی شروع کن."
+ ],
+ wellbeing:[
+  "خوبم داداش، ممنون که پرسیدی. تو چطوری؟",
+  "مرسی، خوبم و آماده‌ام باهات حرف بزنم. خودت چه خبر؟",
+  "خوبم 🙂 امروز چه چیزی تو ذهنت هست؟"
+ ],
+ news_chat:[
+  "فعلاً خبر خاصی ندارم؛ تو چه خبر؟",
+  "اینجا اتفاق تازه‌ای ندارم که خودم ازش خبر داشته باشم. بگو ببینم برای تو چه خبره.",
+  "اگر منظورت خبرهای روزه، باید سراغ منبع خبری بریم؛ ولی برای گپ خودمون، من آماده‌ام. چه خبر؟"
+ ],
+ self_activity:[
+  "الان دارم پیامت رو از نظر معنی و زمینه بررسی می‌کنم و بعد جواب مناسب می‌سازم.",
+  "فعلاً مشغول فهمیدن درخواستت و انتخاب مسیر مناسب برای پاسخ هستم.",
+  "دارم روی همین گفت‌وگو کار می‌کنم؛ پیام رو تحلیل می‌کنم و بر اساسش پاسخ می‌سازم."
+ ],
+ location:[
+  "اگر منظورت جای فیزیکی منه، من مکان فیزیکی ندارم؛ داخل همین محیط گفت‌وگو باهات هستم.",
+  "من جای فیزیکی مشخصی مثل یک آدم ندارم؛ اینجا در همین محیط گفت‌وگو در دسترسم.",
+  "اگر منظورت موقعیت من در این برنامه است، همین‌جا کنار گفت‌وگومون هستم."
+ ],
+ day_chat:[
+  "من مثل آدم‌ها تجربه شخصی از امروز ندارم، ولی می‌تونم درباره روزت باهات حرف بزنم. امروز خودت چطور گذشت؟",
+  "من روزم رو به شکل انسانی تجربه نمی‌کنم؛ اما اگر منظورت گپ زدنه، بگو امروز بهت خوش گذشت یا نه.",
+  "تجربه شخصی از «امروز» ندارم، ولی کنجکاوم بدونم امروز برای تو چطور گذشت."
+ ]
+};
 
 function understand(text){
  const n=normalize(text),t=tokenize(n),set=new Set(t);
+ const phrase=matchIntentPhrase(n);
  let intent="statement";
  if(!t.length)intent="unknown";
+ else if(phrase)intent=phrase.intent;
  else if(["سلام","درود","hello","hi"].some(x=>set.has(x))&&t.length<6)intent="greeting";
  else if(["خداحافظ","بدرود","فعلا","فعلاً","bye"].some(x=>set.has(x)))intent="farewell";
  else if(findConversation(n))intent="conversation";
  else if(n.endsWith("?")||n.endsWith("؟")||["آیا","چرا","چگونه","چطور","چی","چه","کجا","کی","کیست","کدام","چند"].some(x=>set.has(x)))intent="question";
  else if(["بگو","توضیح","انجام","کن","بده","بساز","بررسی","حساب","پیدا"].some(x=>set.has(x)))intent="command";
+
  let kind="none";
- if(set.has("چرا"))kind="why";
- else if(set.has("چگونه")||set.has("چطور"))kind="how";
+ if(intent==="location")kind="where";
+ else if(intent==="day_chat")kind="conversation";
+ else if(intent==="self_activity"||intent==="wellbeing"||intent==="news_chat")kind="conversation";
+ else if(set.has("چرا"))kind="why";
+ else if(set.has("چگونه")||set.has("چطور")||set.has("چطوری"))kind="how";
  else if(set.has("کجا"))kind="where";
  else if(set.has("کی")||set.has("چهوقت")||set.has("چه‌وقت"))kind="when";
  else if(set.has("کیست"))kind="who";
  else if(set.has("چی")||set.has("چه")||set.has("کدام")||set.has("چند"))kind="what";
  else if(set.has("آیا"))kind="yes_no";
- const stop=new Set(["آیا","چرا","چگونه","چطور","چی","چه","کجا","کی","کیست","کدام","چند"]);
+ const stop=new Set(["آیا","چرا","چگونه","چطور","چطوری","چی","چه","کجا","کی","کیست","کدام","چند"]);
  const topic=t.filter(x=>!stop.has(x)).sort((a,b)=>b.length-a.length)[0]||null;
  return{tokens:t,intent,kind,topic};
 }
@@ -142,13 +194,13 @@ function retrieve(frame){
 }
 
 function respond(text){
- const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),phrase=matchIntentPhrase(text);
+ const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
- if(phrase) { answer=phrase.answer; frame.intent=phrase.intent; }
- else if(frame.intent==="greeting")answer="سلام! آماده‌ام باهات گفتگو کنم.";
- else if(frame.intent==="farewell")answer="خداحافظ! هر وقت خواستی ادامه می‌دهیم.";
- else if(conversation)answer=conversation.answer;
+ if(semanticAnswers[frame.intent]) answer=pickResponse(frame.intent,semanticAnswers[frame.intent]);
+ else if(frame.intent==="greeting") answer=pickResponse("greeting",semanticAnswers.greeting);
+ else if(frame.intent==="farewell") answer=pickResponse("farewell",["خداحافظ! هر وقت خواستی ادامه می‌دیم.","فعلاً خداحافظ؛ هر وقت برگشتی از همین‌جا ادامه می‌دیم.","به امید دیدار!"]);
+ else if(conversation&&conversation.answers) answer=pickResponse("conversation",conversation.answers);
  else if(definitionKey)answer=definitions[definitionKey];
  else if(retrieved.knowledgeHits[0])answer=retrieved.knowledgeHits[0].text;
  else if(frame.kind==="why")answer="برای پاسخ به «چرا» باید علت‌ها و روابط مرتبط با موضوع را بررسی کنم.";
