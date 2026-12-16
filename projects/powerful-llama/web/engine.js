@@ -214,6 +214,7 @@ function buildMeaning(text){
   return meaning;
 }
 function mergeContextMeaning(meaning){
+  if(!meaning) return meaning;
   const previous=memory.slice(-8).reverse()
     .filter(x=>x.role==="user"&&x.frame&&x.frame.meaning)
     .map(x=>x.frame.meaning);
@@ -224,6 +225,8 @@ function mergeContextMeaning(meaning){
     if(!meaning.state&&active.state)meaning.state={...active.state};
     if(!meaning.topic&&active.topic)meaning.topic=active.topic;
     if(!meaning.time&&active.time)meaning.time=active.time;
+  } else if(meaning.time && !meaning.state && !meaning.topic){
+    meaning.context=active;
   }
   return meaning;
 }
@@ -272,7 +275,7 @@ function extractSemanticFrame(text){
  const meaning=buildMeaning(text);
  frame.meaning=meaning;
  const question=extractQuestionFrame(n);
- if(question)return question;
+ if(question){ question.meaning=meaning; return question; }
 
  // The semantic meaning layer is authoritative for state detection.
  if(meaning.state){
@@ -433,7 +436,11 @@ function respond(text){
     answer="سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
   }
  }
- else if(frame.intent==="statement" && frame.meaning?.state){
+ else if(frame.intent==="statement" && frame.meaning?.time && !frame.meaning?.state){
+  const t=frame.meaning.time;
+  answer="فهمیدم؛ داری به بازه زمانی «"+t+"» اشاره می‌کنی. اگر منظورت ادامه حرف قبلیه، همون زمینه رو در نظر می‌گیرم.";
+}
+else if(frame.intent==="statement" && frame.meaning?.state){
   const s=frame.meaning.state;
   if(s.type==="physical_state") answer="فهمیدم؛ داری یک وضعیت بدنی را بیان می‌کنی"+(s.target?" و به "+s.target+" مربوطه":"")+".";
   else if(s.type==="emotional_state") answer="فهمیدم؛ داری وضعیت احساسی خودت را بیان می‌کنی.";
