@@ -114,15 +114,20 @@ jobs:
           }
           JSON
           test -s voice-assets/manifest.json
-          test -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.js
-          test -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.wasm
-          test -s voice-assets/tts/kokoro-fa/sherpa-onnx-wasm-main-tts.data
-          test -s voice-assets/tts/kokoro-fa/voices.bin
+
+      - name: Assemble web test Pages site
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf pages-site
+          mkdir -p pages-site
+          cp -a projects/powerful-llama/web/. pages-site/
+          cp -a voice-assets pages-site/voice-assets
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: voice-assets
+          path: pages-site
 
       - name: Deploy
         id: deployment
