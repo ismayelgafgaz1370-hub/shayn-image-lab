@@ -463,7 +463,7 @@ function retrieve(frame){
 function respond(text){
  updateConversationStyle(text);
  const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),semantic=frame.semantic;
- const deepResult=(typeof PowerfulIntelligence!=="undefined"&&PowerfulIntelligence.run)?PowerfulIntelligence.run(text,frame,memory):null;
+ let deepResult=null;\n try{\n  deepResult=(typeof PowerfulIntelligence!=="undefined"&&PowerfulIntelligence.run)?PowerfulIntelligence.run(text,frame,memory):null;\n }catch(error){\n  console.error("PowerfulIntelligence error:",error);\n  status.textContent="هسته: لایه هوش خطا داد؛ پاسخ پایه فعال شد";\n }
  mergeContextMeaning(frame.meaning);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
@@ -1033,3 +1033,4 @@ input.addEventListener("keydown",e=>{
 
 add("سلام! اینجا می‌توانی مستقیماً با نمونه اولیه هسته زبان هوشمند گفتگو کنی.","engine");
 input.focus();
+\nwindow.sendMessage=sendMessage;\n
