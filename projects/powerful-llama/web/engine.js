@@ -84,13 +84,8 @@ const normalize=s=>{
 };
 const tokenize=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
-const intentPhrases=[
- {patterns:["چیکار می‌کنی","چیکار میکنی","چکار می‌کنی","چه کار می‌کنی","چه‌کار می‌کنی"],intent:"self_activity",answer:"الان دارم پیامت را بررسی می‌کنم و بر اساس معنی و زمینه‌اش پاسخ می‌سازم."}
-];
-function matchIntentPhrase(text){
- const n=normalize(text).replace(/[؟?!.،]+$/g,"");
- return intentPhrases.find(x=>x.patterns.some(p=>n===p||n.includes(p)))||null;
-}
+const intentPhrases=[];
+function matchIntentPhrase(text){ return null; }
 
 const conversationReplies=[
  {patterns:["خوبی","خوب هستی","حالت چطوره","حالت چطور است","چطوری","چطور هستی"],answers:["ممنون، خوبم. تو چطوری؟","خوبم، مرسی که پرسیدی. تو چه خبر؟","خوبم و آماده‌ام باهات حرف بزنم. خودت خوبی؟"]},
@@ -133,39 +128,72 @@ const semanticPatterns=[
 function cleanSemanticText(text){
  return normalize(text).replace(/[؟?!.،]+/g," ").replace(/\s+/g," ").trim();
 }
+function extractQuestionFrame(text){
+ const n=cleanSemanticText(text);
+ if(!n)return null;
+ const frame={intent:"question",modality:"question",action:null,target:null,state:null,raw:n,kind:"what"};
+ if(/^(?:کجا|کجایی|کجا هستی|کجا بودی|کجا میری|کجا می‌ری|کجا رفتی)\b/.test(n)){
+  frame.kind="where"; frame.state="location_question"; return frame;
+ }
+ if(/^(?:کی|چه وقت|چه‌وقت|چه زمانی|کی میای|کی میای|کی می‌ری|کی رسیدی|کی می‌رسی)\b/.test(n)){
+  frame.kind="when"; frame.state="time_question"; return frame;
+ }
+ if(/^(?:کی هستی|کی بود|چه کسی|کیه)\b/.test(n)){
+  frame.kind="who"; frame.state="identity_question"; return frame;
+ }
+ if(/^(?:چرا|به چه دلیل|برای چی|برای چه)\b/.test(n)){
+  frame.kind="why"; frame.state="cause_question"; return frame;
+ }
+ if(/^(?:چطور|چگونه|چه جوری|چجوری|به چه صورت)\b/.test(n)){
+  frame.kind="how"; frame.state="method_question"; return frame;
+ }
+ if(/^(?:آیا|مگر|مگه|نکنه)\b/.test(n)){
+  frame.kind="yes_no"; frame.state="boolean_question"; return frame;
+ }
+ if(/^(?:چی|چه|چیه|چه چیزی|کدام|کدوم|چند|چقدر)\b/.test(n)){
+  frame.kind="what"; frame.state="information_question"; return frame;
+ }
+ if(/^(?:چیکار|چکار|چه کار|چه‌کار)(?:\s+|$)/.test(n)){
+  frame.kind="what"; frame.state="activity_question";
+  frame.action=n.replace(/^(?:چیکار|چکار|چه کار|چه‌کار)\s*/,"").trim()||null;
+  return frame;
+ }
+ if(/^(?:خوبی|حالت چطوره|چطوری)\b/.test(n)){
+  frame.kind="how"; frame.state="wellbeing_question"; return frame;
+ }
+ if(/[؟?]$/.test(n)){ frame.kind="what"; frame.state="generic_question"; return frame; }
+ return null;
+}
+
 function extractSemanticFrame(text){
  const n=cleanSemanticText(text);
- const frame={intent:"statement",modality:null,action:null,target:null,state:null,raw:n};
+ const frame={intent:"statement",modality:null,action:null,target:null,state:null,raw:n,kind:"none"};
  if(!n)return frame;
+ const question=extractQuestionFrame(n);
+ if(question)return question;
 
- const desireMatch=n.match(/^(?:من|من که)?\\s*(دوست دارم|دلم می ?خواد|دلم می‌خواد|می ?خوام|می‌خوام|نیاز دارم|ترجیح می ?دم|ترجیح می‌دم)\s+(.+)$/);
+ const desireMatch=n.match(/^(?:من|من که)?\s*(دوست دارم|دلم می ?خواد|دلم می‌خواد|می ?خوام|می‌خوام|نیاز دارم|ترجیح می ?دم|ترجیح می‌دم)\s+(.+)$/);
  if(desireMatch){
-  frame.intent="desire";
-  frame.modality=desireMatch[1];
-  frame.action=desireMatch[2].trim();
+  frame.intent="desire"; frame.modality=desireMatch[1]; frame.action=desireMatch[2].trim();
   const clause=frame.action;
   if(/(?:تنها|خلوت|تنهایی)/.test(clause)) frame.state="solitude";
   else if(/(?:حرف بزن|صحبت کن|گپ بزن|درد دل|گفتگو)/.test(clause) && /(?:با تو|باهات|با شما|باهاش|با من)/.test(clause)) frame.state="conversation_desire";
   else if(/(?:بر(?:م|وم)|بیرون|سفر|بخواب|استراحت|بازی|کار|ورزش|خرید|بگرد)/.test(clause)) frame.state="activity_desire";
   else frame.state="general_desire";
-  frame.target=clause;
-  return frame;
+  frame.target=clause; return frame;
  }
 
  const emotionalMatch=n.match(/^(?:الان |امشب |امروز |این روزها |واقعاً |خیلی |یه کم |یکم )*(ناراحت(?:م|م هستم|هستم)?|غمگین(?:م|هستم)?|خوشحال(?:م|هستم)?|عصبانی(?:م|هستم)?|کلافه(?:م|هستم)?|نگران(?:م|هستم)?|دلشوره دارم|استرس دارم|می ?ترسم|می‌ترسم|حالم (?:خوب|بد) است|حالم (?:خوبه|بده|خوب نیست|بد نیست))(.{0,80})$/);
  if(emotionalMatch){
-  frame.intent="emotion";
-  const s=emotionalMatch[1];
+  frame.intent="emotion"; const s=emotionalMatch[1];
   if(/ناراحت|غمگین|حالم بد|خوب نیست/.test(s)) frame.state="sad";
   else if(/خوشحال|حالم خوب/.test(s)) frame.state="happy";
   else if(/عصبانی|کلافه/.test(s)) frame.state="angry";
   else if(/نگران|دلشوره|استرس|می ?ترسم|می‌ترسم/.test(s)) frame.state="worried";
-  frame.target=emotionalMatch[2]?.trim()||null;
-  return frame;
+  frame.target=emotionalMatch[2]?.trim()||null; return frame;
  }
  return frame;
 }
-
 function semanticResponse(frame){
  const answers={
   solitude:[
@@ -213,21 +241,22 @@ function understand(text){
  else if(["خداحافظ","بدرود","فعلا","فعلاً","bye"].some(x=>set.has(x)))intent="farewell";
  else if(semantic.intent!=="statement")intent=semantic.intent;
  else if(findConversation(n))intent="conversation";
- else if(n.endsWith("?")||n.endsWith("؟")||["آیا","چرا","چگونه","چطور","چی","چه","کجا","کی","کیست","کدام","چند"].some(x=>set.has(x)))intent="question";
+ else if(n.endsWith("?")||n.endsWith("؟"))intent="question";
  else if(["بگو","توضیح","انجام","کن","بده","بساز","بررسی","حساب","پیدا"].some(x=>set.has(x)))intent="command";
- let kind="none";
- if(set.has("چرا"))kind="why";
- else if(set.has("چگونه")||set.has("چطور"))kind="how";
- else if(set.has("کجا"))kind="where";
- else if(set.has("کی")||set.has("چهوقت")||set.has("چه‌وقت"))kind="when";
- else if(set.has("کیست"))kind="who";
- else if(set.has("چی")||set.has("چه")||set.has("کدام")||set.has("چند"))kind="what";
- else if(set.has("آیا"))kind="yes_no";
+ let kind=semantic.kind||"none";
+ if(kind==="none"){
+  if(set.has("چرا"))kind="why";
+  else if(set.has("چگونه")||set.has("چطور"))kind="how";
+  else if(set.has("کجا"))kind="where";
+  else if(set.has("کی")||set.has("چهوقت")||set.has("چه‌وقت"))kind="when";
+  else if(set.has("کیست"))kind="who";
+  else if(set.has("چی")||set.has("چه")||set.has("کدام")||set.has("چند"))kind="what";
+  else if(set.has("آیا"))kind="yes_no";
+ }
  const stop=new Set(["آیا","چرا","چگونه","چطور","چی","چه","کجا","کی","کیست","کدام","چند"]);
  const topic=t.filter(x=>!stop.has(x)).sort((a,b)=>b.length-a.length)[0]||null;
  return{tokens:t,intent,kind,topic,semantic};
 }
-
 function retrieve(frame){
  const knowledgeHits=knowledge
   .map(k=>({k,score:k.tags.reduce((s,tag)=>s+(frame.tokens.some(x=>x===tag||tag.includes(x)||x.includes(tag))?1:0),0)}))
@@ -241,32 +270,38 @@ function retrieve(frame){
 }
 
 function respond(text){
- const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),phrase=matchIntentPhrase(text),semantic=frame.semantic;
+ const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),semantic=frame.semantic;
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
- if(phrase) { answer=phrase.answer; frame.intent=phrase.intent; }
- else if(frame.intent==="greeting"){
+ if(frame.intent==="greeting"){
   const greetings=["سلام! خوش اومدی 😊","سلام! خوبی؟","سلام رفیق، چه خبر؟","سلام! آماده‌ام باهات حرف بزنم.","سلام! بگو ببینم امروز چه خبر داری."];
   const previous=memory.slice(-8).filter(x=>x.role==="engine").map(x=>x.text);
-  const unused=greetings.filter(x=>!previous.includes(x));
-  const pool=unused.length?unused:greetings;
+  const unused=greetings.filter(x=>!previous.includes(x)); const pool=unused.length?unused:greetings;
   answer=pool[Math.floor(Math.random()*pool.length)];
- }
- else if(frame.intent==="farewell")answer="خداحافظ! هر وقت خواستی ادامه می‌دهیم.";
- else if(semantic && (semantic.intent==="desire"||semantic.intent==="emotion")) answer=semanticResponse(semantic);
- else if(conversation)answer=conversation.answer;
- else if(definitionKey)answer=definitions[definitionKey];
- else if(retrieved.knowledgeHits[0])answer=retrieved.knowledgeHits[0].text;
- else if(frame.kind==="why")answer="برای پاسخ به «چرا» باید علت‌ها و روابط مرتبط با موضوع را بررسی کنم.";
- else if(frame.kind==="how")answer="برای پاسخ به «چگونه» باید مراحل و وابستگی‌های مرتبط با موضوع را بررسی کنم.";
- else if(frame.intent==="command")answer="درخواستت را فهمیدم. مسیر مناسب برای اجرای آن باید در هسته انتخاب شود.";
- else if(frame.intent==="question")answer=retrieved.vocabularyHits.length?"واژه‌های مرتبط با این سؤال را شناختم، اما تعریف یا دانش کافی برای پاسخ کامل هنوز ثبت نشده است.":"سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
- else if(frame.intent==="statement")answer="متوجه شدم. این پیام را در زمینه گفتگو نگه می‌دارم تا پاسخ‌های بعدی را بهتر با صحبتت هماهنگ کنم.";
- else answer="لطفاً پیامت را کمی دقیق‌تر بنویس.";
+ } else if(frame.intent==="farewell") answer="خداحافظ! هر وقت خواستی ادامه می‌دهیم.";
+ else if(semantic && semantic.intent==="question"){
+  const q=semantic;
+  if(q.state==="location_question") answer="من مکان فیزیکی مشخصی ندارم؛ داخل همین محیط گفتگو در دسترسم.";
+  else if(q.state==="activity_question") answer=variedAnswer({answers:["الان دارم پیامت رو تحلیل می‌کنم و بر اساس معنی و زمینه‌اش پاسخ می‌سازم.","الان مشغول فهمیدن پیام تو و آماده‌کردن پاسخ مناسبم.","الان دارم روی همین گفت‌وگو کار می‌کنم؛ پیامت رو بررسی می‌کنم."]});
+  else if(q.state==="wellbeing_question") answer=variedAnswer({answers:["ممنون، خوبم و آماده‌ام باهات حرف بزنم.","خوبم رفیق؛ بگو ببینم چه خبر؟","خوبم، مرسی که پرسیدی. تو چطوری؟"]});
+  else if(q.state==="identity_question") answer="من هسته زبان هوشمند Powerful LLaMA هستم و برای فهم و پاسخ‌دادن به گفت‌وگو ساخته شده‌ام.";
+  else if(q.kind==="why") answer="سؤال تو درباره علت یک موضوعه. برای پاسخ دقیق، باید خودِ موضوع و رابطه علت و معلولش رو بررسی کنم.";
+  else if(q.kind==="how") answer="سؤال تو درباره روش یا چگونگی انجام یک کاره. موضوعش رو بگو تا مراحلش رو بررسی کنم.";
+  else if(q.kind==="when") answer="سؤال تو درباره زمانه. اگر رویداد یا موضوعش رو مشخص کنی، می‌تونم دقیق‌تر بررسیش کنم.";
+  else if(q.kind==="who") answer="سؤال تو درباره هویت یا شخص مربوط به موضوعه. موضوع رو مشخص کن تا دقیق‌تر پاسخ بدم.";
+  else if(q.kind==="yes_no") answer="سؤال تو از نوع بله یا خیر است؛ برای پاسخ دقیق باید موضوعش را بررسی کنم.";
+  else answer="سؤال تو را به‌عنوان یک درخواست اطلاعاتی فهمیدم. موضوعش را مشخص کن تا پاسخ دقیق‌تری بسازم.";
+ } else if(semantic && (semantic.intent==="desire"||semantic.intent==="emotion")) answer=semanticResponse(semantic);
+ else if(conversation) answer=conversation.answer;
+ else if(definitionKey) answer=definitions[definitionKey];
+ else if(retrieved.knowledgeHits[0]) answer=retrieved.knowledgeHits[0].text;
+ else if(frame.intent==="command") answer="درخواستت را فهمیدم. مسیر مناسب برای اجرای آن باید در هسته انتخاب شود.";
+ else if(frame.intent==="question") answer="سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
+ else if(frame.intent==="statement") answer="متوجه شدم. این پیام را در زمینه گفتگو نگه می‌دارم تا پاسخ‌های بعدی را بهتر با صحبتت هماهنگ کنم.";
+ else answer="لطفاً پیامت را کمی دقیق‌تر بنوی.";
  memory.push({role:"user",text,frame},{role:"engine",text:answer});
  return{answer,frame,vocabularySize:vocabulary.length};
 }
-
 function add(text,cls){
  const d=document.createElement("div");
  d.className="msg "+cls;
