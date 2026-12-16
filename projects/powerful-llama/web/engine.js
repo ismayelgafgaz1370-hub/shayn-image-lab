@@ -4,7 +4,12 @@ const responseCursor=new Map();
 const knowledge=[
  {text:"پایتخت ایران تهران است.",tags:["ایران","پایتخت","تهران"]},
  {text:"آب در فشار معمولی در حدود ۱۰۰ درجه سلسیوس به جوش می‌آید.",tags:["آب","جوش","دما"]},
- {text:"زمین به دور خورشید حرکت می‌کند و یک دور آن تقریباً یک سال طول می‌کشد.",tags:["زمین","خورشید","سال"]}
+ {text:"زمین به دور خورشید حرکت می‌کند و یک دور آن تقریباً یک سال طول می‌کشد.",tags:["زمین","خورشید","سال"]},
+ {text:"خواب کافی به بدن و ذهن برای بازیابی و حفظ عملکرد مناسب کمک می‌کند.",tags:["خواب","استراحت","بدن","ذهن","سلامت"]},
+ {text:"کمبود خواب می‌تواند روی تمرکز، خلق‌وخو و عملکرد روزانه اثر منفی بگذارد.",tags:["خواب","کمبود","تمرکز","خلق","عملکرد"]},
+ {text:"برای تصمیم‌گیری بهتر، هدف، گزینه‌ها، محدودیت‌ها و پیامدهای هر گزینه باید در نظر گرفته شوند.",tags:["تصمیم","هدف","گزینه","محدودیت","پیامد"]},
+ {text:"در استدلال، نتیجه باید با اطلاعات و فرض‌هایی که برای آن استفاده شده سازگار باشد.",tags:["استدلال","نتیجه","اطلاعات","فرض","سازگار"]},
+ {text:"احساسات انسانی می‌توانند نشانه‌ای از وضعیت و نیاز فرد باشند، اما هر احساس به‌تنهایی دلیل قطعی درباره واقعیت نیست.",tags:["احساس","غم","شادی","ترس","نگرانی","واقعیت"]}
 ];
 
 const vocabularySeeds = `
@@ -128,6 +133,29 @@ const normalize=s=>{
 };
 const tokenize=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
+const emotionPatterns=[
+ {type:"sad",patterns:["ناراحتم","غمگینم","حالم بده","دلم گرفته","دلم‌گرفته","دلم تنگه","دلم‌تنگه","دلم‌تنگ‌شده"]},
+ {type:"happy",patterns:["خوشحالم","حالم خوبه","خیلی خوشحالم","ذوق دارم","هیجان دارم"]},
+ {type:"angry",patterns:["عصبانی‌ام","عصبانیم","کلافه‌ام","حرصم گرفته","اعصابم خورده"]},
+ {type:"afraid",patterns:["می‌ترسم","ترسیدم","نگرانم","نگرانم که","استرس دارم"]},
+ {type:"tired",patterns:["خسته‌ام","خستم","دیگه خسته شدم","حوصله ندارم"]},
+ {type:"affection",patterns:["دوستت دارم","عاشقشم","عاشقتم","دلم می‌خواد باهات حرف بزنم"]}
+];
+const personalIntentPatterns=[
+ {intent:"personal_intention",patterns:["می‌خوام","می خواهم","دلم می‌خواد","قصد دارم","تصمیم دارم","می‌خوام امشب","می‌خوام فردا","نمی‌خوام"]},
+ {intent:"personal_state",patterns:["خسته‌ام","خستم","گرسنمه","تشنمه","حوصله ندارم","حال ندارم","خوشحالم","ناراحتم","عصبانی‌ام","نگرانم","می‌ترسم"]},
+ {intent:"personal_plan",patterns:["برنامه دارم","قرار دارم","امشب می‌رم","فردا می‌رم","بعداً انجام می‌دم"]}
+];
+function detectEmotion(text){
+ const n=normalize(text);
+ for(const rule of emotionPatterns) if(rule.patterns.some(p=>n.includes(p))) return rule.type;
+ return "neutral";
+}
+function matchPersonalIntent(text){
+ const n=normalize(text);
+ for(const rule of personalIntentPatterns) if(rule.patterns.some(p=>n.includes(p))) return rule.intent;
+ return null;
+}
 const intentPhrases=[
  {patterns:["چیکار می‌کنی","چیکار میکنی","چکار می‌کنی","چه کار می‌کنی","چه‌کار می‌کنی","چی کار می‌کنی","چی‌کار می‌کنی"],intent:"self_activity"},
  {patterns:["چطوری","حالت چطوره","حالت چطور است","خوبی","خوب هستی","داداش چطوری","داداش چطثری","چه‌طوری"],intent:"wellbeing"},
@@ -207,6 +235,7 @@ function understand(text){
  let intent="statement";
  if(!t.length)intent="unknown";
  else if(phrase)intent=phrase.intent;
+ else if(matchPersonalIntent(n))intent=matchPersonalIntent(n);
  else if(["سلام","درود","hello","hi"].some(x=>set.has(x))&&t.length<6)intent="greeting";
  else if(["خداحافظ","بدرود","فعلا","فعلاً","bye"].some(x=>set.has(x)))intent="farewell";
  else if(findConversation(n))intent="conversation";
@@ -225,12 +254,14 @@ function understand(text){
  else if(set.has("چی")||set.has("چه")||set.has("کدام")||set.has("چند"))kind="what";
  else if(set.has("آیا"))kind="yes_no";
  const stop=new Set(["آیا","چرا","چگونه","چطور","چطوری","چی","چه","کجا","کی","کیست","کدام","چند"]);
- const topic=t.filter(x=>!stop.has(x)).sort((a,b)=>b.length-a.length)[0]||null;
- return{tokens:t,intent,kind,topic};
+ const topicTokens=t.filter(x=>!stop.has(x)).filter(x=>!["می‌خوام","می‌خواهم","نمی‌خوام","دلم","می‌دم","می‌رم","میام"].includes(x));
+ const topic=topicTokens.sort((a,b)=>b.length-a.length)[0]||null;
+ return{tokens:t,intent,kind,topic,topicTokens,emotion:detectEmotion(n)};
 }
 
 function retrieve(frame){
- const knowledgeHits=knowledge
+ const allowKnowledge=["question","command"].includes(frame.intent);
+ const knowledgeHits=!allowKnowledge?[]:knowledge
   .map(k=>({k,score:k.tags.reduce((s,tag)=>s+(frame.tokens.some(x=>x===tag||tag.includes(x)||x.includes(tag))?1:0),0)}))
   .filter(x=>x.score>0)
   .sort((a,b)=>b.score-a.score)
@@ -245,7 +276,24 @@ function respond(text){
  const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
- if(frame.intent==="greeting") answer=pickResponse("greeting",semanticAnswers.greeting);
+ const emotionReplies={
+  sad:["می‌فهمم که حالت خوب نیست. اگر دوست داری، بگو چی ناراحتت کرده؛ گوش می‌دم.","اگه چیزی سنگینت کرده، لازم نیست یک‌دفعه همه‌اش رو توضیح بدی. از همون جایی که راحتی شروع کن."],
+  happy:["چه خوب 😊 از این حس خوبت خوشحالم. دوست داری بگی چه اتفاقی افتاده؟","عالیه! خوشحالم که حالت خوبه. تعریف کن ببینم چی خوشحالت کرده."],
+  angry:["می‌فهمم که عصبانی شدی. اگه بخوای می‌تونیم اول آروم مسئله رو باز کنیم و بعد ببینیم چه کاری بهتره.","حق داری ناراحت یا عصبانی باشی. بگو چی شد تا با هم قدم‌به‌قدم بررسیش کنیم."],
+  afraid:["نگرانیت قابل درکه. بیا موضوع رو از چیزی که دقیقاً می‌ترسونت جدا کنیم و بعد ببینیم چه کاری از دستمون برمیاد.","می‌فهمم که نگرانی. لازم نیست الان همه جواب‌ها رو داشته باشی؛ می‌تونیم مرحله‌به‌مرحله جلو بریم."],
+  tired:["به نظر میاد خسته‌ای. اگه دوست داری، اول ببینیم چی بیشتر خسته‌ات کرده و بعد ساده‌ترین راه رو پیدا کنیم.","وقتی آدم خسته‌ست تصمیم گرفتن هم سخت‌تر می‌شه. می‌خوای اول مسئله رو سبک‌تر کنیم؟"],
+  affection:["این حرفت خیلی صمیمی بود ❤️ من هم از ادامه این گفت‌وگو خوشحال می‌شم. بگو دوست داری درباره چی حرف بزنیم."]
+}; if(frame.intent==="greeting") answer=pickResponse("greeting",semanticAnswers.greeting);
+ else if(frame.emotion!=="neutral" && emotionReplies[frame.emotion]) answer=pickResponse("emotion:"+frame.emotion,emotionReplies[frame.emotion]);
+ else if(frame.intent==="personal_intention") answer=pickResponse("personal_intention",[
+   "متوجه شدم؛ این یک تصمیم یا خواسته شخصی توئه، نه یک سؤال دانشی. اگر بخوای می‌تونیم مزایا، معایب و پیامدهاش رو هم بررسی کنیم.",
+   "فهمیدم چی می‌خوای. من اول منظور و شرایطت رو در نظر می‌گیرم و بعد اگر لازم باشه درباره انتخابت باهات فکر می‌کنم.",
+   "باشه، متوجه برنامه‌ات شدم. اگر دوست داشته باشی، می‌تونیم ببینیم این تصمیم با هدفت و شرایطت چقدر جور درمیاد."
+ ]);
+ else if(frame.intent==="personal_plan") answer=pickResponse("personal_plan",[
+   "متوجه برنامه‌ات شدم. اگر بخوای، می‌تونیم ترتیب کارها و محدودیت‌هاش رو هم با هم بررسی کنیم.",
+   "باشه، برنامه‌ات رو گرفتم. می‌تونم کمک کنم گزینه‌ها و پیامدهاش رو سبک‌سنگین کنیم."
+ ]);
  else if(semanticAnswers[frame.intent]) answer=pickResponse(frame.intent,semanticAnswers[frame.intent]);
  else if(frame.intent==="farewell") answer=pickResponse("farewell",["خداحافظ! هر وقت خواستی ادامه می‌دیم.","فعلاً خداحافظ؛ هر وقت برگشتی از همین‌جا ادامه می‌دیم.","به امید دیدار!"]);
  else if(conversation&&conversation.answers) answer=pickResponse("conversation",conversation.answers);
@@ -255,7 +303,9 @@ function respond(text){
  else if(frame.kind==="how")answer="برای پاسخ به «چگونه» باید مراحل و وابستگی‌های مرتبط با موضوع را بررسی کنم.";
  else if(frame.intent==="command")answer="درخواستت را فهمیدم. مسیر مناسب برای اجرای آن باید در هسته انتخاب شود.";
  else if(frame.intent==="question")answer=retrieved.vocabularyHits.length?"واژه‌های مرتبط با این سؤال را شناختم، اما تعریف یا دانش کافی برای پاسخ کامل هنوز ثبت نشده است.":"سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
- else if(frame.intent==="statement")answer="متوجه شدم. این پیام به عنوان زمینه گفتگو در حافظه موقت نگه داشته شد.";
+ else if(frame.intent==="statement")answer=frame.emotion!=="neutral"
+   ?"متوجه شدم چه حسی داری. اگر بخوای، می‌تونیم خود موضوع و دلیلش رو هم با هم باز کنیم."
+   :"متوجه شدم. این پیام را به عنوان زمینه گفتگو نگه می‌دارم و از این به بعد سعی می‌کنم پاسخ‌ها را با همین زمینه بسازم.";
  else answer="لطفاً پیامت را کمی دقیق‌تر بنویس.";
  memory.push({role:"user",text,frame},{role:"engine",text:answer});
  return{answer,frame,vocabularySize:vocabulary.length};
@@ -276,7 +326,7 @@ function sendMessage(){
  try{
   const r=respond(text);
   add(r.answer,"engine");
-  status.textContent="هسته: "+r.frame.intent+(r.frame.kind!=="none"?" / "+r.frame.kind:"")+(r.frame.topic?" / "+r.frame.topic:"");
+  status.textContent="هسته: "+r.frame.intent+(r.frame.kind!=="none"?" / "+r.frame.kind:"")+(r.frame.topic?" / "+r.frame.topic:"")+(r.frame.emotion&&r.frame.emotion!=="neutral"?" / احساس:"+r.frame.emotion:"");
  }catch(error){
   add("خطا در پردازش پیام. دوباره تلاش کن.","engine");
   status.textContent="هسته: خطای پردازش";
