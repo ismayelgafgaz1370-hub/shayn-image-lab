@@ -88,7 +88,7 @@ const intentPhrases=[];
 function matchIntentPhrase(text){ return null; }
 
 const conversationReplies=[
- {patterns:["خوبی","خوب هستی","حالت چطوره","حالت چطور است","چطوری","چطور هستی"],answers:["ممنون، خوبم. تو چطوری؟","خوبم، مرسی که پرسیدی. تو چه خبر؟","خوبم و آماده‌ام باهات حرف بزنم. خودت خوبی؟"]},
+ {patterns:["خوبی","خوب هستی","حالت چطوره","حالت چطور است","چطوری","چطور هستی"],answers:["ممنون داش، خوبم. تو چطوری؟","خوبم رفیق؛ مرسی که پرسیدی. خودت خوبی؟","خوبم و آماده‌ام باهات حرف بزنم. تو چه خبر؟"]},
  {patterns:["چه خبر","خبری هست"],answers:["فعلاً خبر خاصی ندارم؛ تو چه خبر؟","همه‌چیز آماده است برای گفتگو. تو چه خبر داری؟","فعلاً اینجام و گوش می‌دم؛ چه خبر از تو؟"]},
  {patterns:["مرسی","ممنون","دمت گرم"],answers:["خواهش می‌کنم.","قربانت، خوشحالم که کمک کردم.","خواهش می‌کنم رفیق."]}
 ];
@@ -280,7 +280,14 @@ function extractSemanticFrame(text){
  const meaning=buildMeaning(text);
  frame.meaning=meaning;
  const question=extractQuestionFrame(n);
- if(question){ question.meaning=meaning; return question; }
+ if(question){
+  question.meaning=meaning;
+  // Address terms are part of the utterance frame, not standalone facts.
+  const addressTerms=["عشقم","داداش","داش","رفیق","عزیزم","آبجی","جانم"];
+  const tokens=tokenize(n);
+  question.address=tokens.filter(x=>addressTerms.includes(x));
+  return question;
+ }
 
  // The semantic meaning layer is authoritative for state detection.
  if(meaning.state){
@@ -409,7 +416,12 @@ function respond(text){
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
  if(frame.intent==="greeting"){
-  const greetings=["سلام! خوش اومدی 😊","سلام! خوبی؟","سلام رفیق، چه خبر؟","سلام! آماده‌ام باهات حرف بزنم.","سلام! بگو ببینم امروز چه خبر داری."];
+  const addressTerms=["عشقم","داداش","داش","رفیق","عزیزم","آبجی","جانم"];
+  const address=frame.tokens.filter(x=>addressTerms.includes(x));
+  const warm=address.length>0;
+  const greetings=warm
+    ? ["سلام عشقم ❤️ خوش اومدی؛ خوبی؟","سلام داش ❤️ چه خبر؟","سلام رفیق، خوش اومدی 😊"]
+    : ["سلام! خوش اومدی 😊","سلام! خوبی؟","سلام رفیق، چه خبر؟","سلام! آماده‌ام باهات حرف بزنم.","سلام! بگو ببینم امروز چه خبر داری."];
   const previous=memory.slice(-8).filter(x=>x.role==="engine").map(x=>x.text);
   const unused=greetings.filter(x=>!previous.includes(x)); const pool=unused.length?unused:greetings;
   answer=pool[Math.floor(Math.random()*pool.length)];
@@ -426,7 +438,14 @@ function respond(text){
   else if(q.kind==="who") answer="سؤال تو درباره هویت یا شخص مربوط به موضوعه. موضوع رو مشخص کن تا دقیق‌تر پاسخ بدم.";
   else if(q.kind==="yes_no") answer="سؤال تو از نوع بله یا خیر است؛ برای پاسخ دقیق باید موضوعش را بررسی کنم.";
   else answer="سؤال تو را به‌عنوان یک درخواست اطلاعاتی فهمیدم. موضوعش را مشخص کن تا پاسخ دقیق‌تری بسازم.";
- } else if(semantic && (semantic.intent==="desire"||semantic.intent==="emotion"||semantic.intent==="state")) answer=semanticResponse(semantic);
+ } else if(semantic && semantic.intent==="question" && semantic.address?.length){
+  if(semantic.state==="wellbeing_question") answer="ممنون عشقم ❤️ خوبم؛ تو چطوری؟";
+  else answer="آره عشقم، بگو ببینم دقیقاً چی می‌خوای بدونی؟";
+ }
+ else if(frame.tokens.some(x=>["عشقم","داداش","داش","رفیق","عزیزم","آبجی","جانم"].includes(x)) && frame.intent==="statement"){
+  answer=frame.tokens.includes("عشقم") ? "جان دلم ❤️ بگو، گوش می‌دم." : "جان داش ❤️ بگو ببینم چی شده.";
+ }
+ else if(semantic && (semantic.intent==="desire"||semantic.intent==="emotion"||semantic.intent==="state")) answer=semanticResponse(semantic);
  else if(conversation) answer=conversation.answer;
  else if(definitionKey) answer=definitions[definitionKey];
  else if(frame.intent==="question" && retrieved.knowledgeHits[0]) answer=retrieved.knowledgeHits[0].text;
