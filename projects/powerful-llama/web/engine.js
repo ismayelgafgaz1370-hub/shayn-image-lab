@@ -141,6 +141,103 @@ const semanticPatterns=[
 function cleanSemanticText(text){
  return normalize(text).replace(/[؟?!.،]+/g," ").replace(/\s+/g," ").trim();
 }
+
+// ===== Semantic Understanding Core =====
+// The goal is to represent meaning, not memorize complete sentences.
+const semanticLexicon={
+  time:{
+    past:["دیشب","دیروز","قبلا","قبل","پیش","صبح","ظهر","عصر","شب"],
+    present:["امروز","الان","امشب","این لحظه","فعلا","فعلاً"],
+    future:["فردا","بعدا","بعداً","بعد","پسفردا"]
+  },
+  stateVerbs:["بود","هست","شد","شدم","دارم","داره","داشت","داشتم","می‌شود","میشه","می‌کرد","می‌کنه","می‌کردم"],
+  relationWords:["من","تو","اون","او","این","آن","ما","شما","اونا","آنها"],
+  body:["سر","شکم","دل","دست","پا","قلب","کمر","گردن","چشم","گوش","گلو","سینه"],
+  sensation:["درد","دردناک","تب","سرگیجه","تهوع","خستگی","گرسنگی","تشنگی","خواب"],
+  emotion:["ناراحت","خوشحال","عصبانی","نگران","ترسیده","غمگین","آروم","مضطرب"],
+  actions:["رفتن","آمدن","خوردن","خوابیدن","دیدن","گفتن","شنیدن","کار کردن","حرف زدن","صحبت کردن"]
+};
+
+function semanticConcepts(n){
+  const concepts=[];
+  const add=(type,value)=>{ if(!concepts.some(x=>x.type===type&&x.value===value)) concepts.push({type,value}); };
+  for(const x of semanticLexicon.time.past)if(n.includes(x))add("time","past");
+  for(const x of semanticLexicon.time.present)if(n.includes(x))add("time","present");
+  for(const x of semanticLexicon.time.future)if(n.includes(x))add("time","future");
+  for(const x of semanticLexicon.body)if(n.includes(x))add("body",x);
+  for(const x of semanticLexicon.sensation)if(n.includes(x))add("sensation",x);
+  for(const x of semanticLexicon.emotion)if(n.includes(x))add("emotion",x);
+  return concepts;
+}
+
+function buildMeaning(text){
+  const n=cleanSemanticText(text);
+  const tokens=tokenize(n);
+  const concepts=semanticConcepts(n);
+  const meaning={
+    raw:text, normalized:n, tokens, concepts,
+    act:null, state:null, topic:null, time:null,
+    polarity:"affirmative", modality:null,
+    references:[], confidence:0
+  };
+
+  if(/\b(?:نمی|نیست|نبود|ندارم|نداره|نمیشه|نمی‌شه)\b/.test(n)) meaning.polarity="negative";
+  if(/(?:می‌خوام|میخوام|دلم می‌خواد|دوست دارم|نیاز دارم)/.test(n)) meaning.modality="desire";
+  if(/(?:میشه|می‌شه|میتونی|می‌تونی|لطفا|لطفاً)/.test(n)) meaning.modality="request";
+
+  const body=concepts.find(x=>x.type==="body");
+  const sensation=concepts.find(x=>x.type==="sensation");
+  const emotion=concepts.find(x=>x.type==="emotion");
+  const time=concepts.find(x=>x.type==="time");
+  if(body)meaning.topic=body.value;
+  if(sensation){
+    meaning.state={type:"physical_state",value:sensation.value,target:body?.value||null};
+    meaning.confidence+=2;
+  } else if(emotion){
+    meaning.state={type:"emotional_state",value:emotion.value};
+    meaning.confidence+=2;
+  }
+  if(time)meaning.time=time.value;
+
+  if(/(?:درد|دردم|درد می|دردم می)/.test(n)){
+    meaning.act="experience";
+    meaning.state={type:"physical_state",value:"pain",target:body?.value||(/دل|شکم/.test(n)?"abdomen":null)};
+    meaning.confidence+=2;
+  } else if(/(?:رفتم|می‌رم|میرم|اومدم|میام|آمدم|خوابیدم|می‌خوابم|خوردم|می‌خورم)/.test(n)){
+    meaning.act="action";
+    meaning.confidence+=1;
+  }
+
+  if(/^(?:چی|چه|چیه|چی شده|چه شده|چرا|چطور|چجوری|کجا|کی|چه کسی|آیا|مگه|مگر)/.test(n)){
+    meaning.act="question";
+    meaning.modality="question";
+    meaning.confidence+=2;
+  }
+
+  // Resolve short follow-ups against the active conversation rather than
+  // creating a special rule for each phrase.
+  const followup=/^(?:چی|چه|چیه|چی شده|چه شده|چی شد|چرا|چطور|چجوری|کجا|کی|آیا|مگه|مگر)(?:\s|$)/.test(n);
+  if(followup) meaning.references.push({type:"active_context",scope:"conversation"});
+
+  meaning.confidence=Math.min(1,meaning.confidence/5);
+  return meaning;
+}
+
+function mergeContextMeaning(meaning){
+  const previous=memory.slice(-8).reverse()
+    .filter(x=>x.role==="user"&&x.frame&&x.frame.meaning)
+    .map(x=>x.frame.meaning);
+  const active=previous.find(x=>x.state||x.topic||x.act);
+  if(!active)return meaning;
+  if(meaning.references.some(x=>x.type==="active_context")){
+    meaning.context=active;
+    if(!meaning.state&&active.state)meaning.state={...active.state};
+    if(!meaning.topic&&active.topic)meaning.topic=active.topic;
+    if(!meaning.time&&active.time)meaning.time=active.time;
+  }
+  return meaning;
+}
+
 function extractQuestionFrame(text){
  const n=cleanSemanticText(text);
  if(!n)return null;
@@ -180,8 +277,10 @@ function extractQuestionFrame(text){
 
 function extractSemanticFrame(text){
  const n=cleanSemanticText(text);
- const frame={intent:"statement",modality:null,action:null,target:null,state:null,raw:n,kind:"none"};
+ const frame={intent:"statement",modality:null,action:null,target:null,state:null,raw:n,kind:"none",meaning:null};
  if(!n)return frame;
+ const meaning=buildMeaning(text);
+ frame.meaning=meaning;
  const question=extractQuestionFrame(n);
  if(question)return question;
 
@@ -300,6 +399,7 @@ function retrieve(frame){
 
 function respond(text){
  const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),semantic=frame.semantic;
+ mergeContextMeaning(frame.meaning);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
  if(frame.intent==="greeting"){
@@ -334,7 +434,13 @@ function respond(text){
     answer="سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
   }
  }
- else if(frame.intent==="statement") answer="متوجه شدم. این پیام را در زمینه گفتگو نگه می‌دارم تا پاسخ‌های بعدی را بهتر با صحبتت هماهنگ کنم.";
+ else if(frame.intent==="statement" && frame.meaning?.state){
+  const s=frame.meaning.state;
+  if(s.type==="physical_state") answer="فهمیدم؛ داری یک وضعیت بدنی را بیان می‌کنی"+(s.target?" و به "+s.target+" مربوطه":"")+".";
+  else if(s.type==="emotional_state") answer="فهمیدم؛ داری وضعیت احساسی خودت را بیان می‌کنی.";
+  else answer="فهمیدم؛ این پیام یک وضعیت یا تجربه را بیان می‌کند.";
+}
+else if(frame.intent==="statement") answer="متوجه شدم. این پیام را در زمینه گفتگو نگه می‌دارم تا پاسخ‌های بعدی را بهتر با صحبتت هماهنگ کنم.";
  else answer="لطفاً پیامت را کمی دقیق‌تر بنوی.";
  memory.push({role:"user",text,frame},{role:"engine",text:answer});
  return{answer,frame,vocabularySize:vocabulary.length};
