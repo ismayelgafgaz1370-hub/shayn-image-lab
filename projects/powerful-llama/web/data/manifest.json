@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "capacity": 12000000,
+  "target_shards": 1200,
+  "target_entries_per_shard": 10000,
+  "loaded_shards": 1,
+  "runtime_network": false,
+  "schema": ["id","keys","answer","type","source","confidence"],
+  "note": "The architecture is sized for 12 million indexed entries; only real, verified datasets should be added to future shards."
+}
