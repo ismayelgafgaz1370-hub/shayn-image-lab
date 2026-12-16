@@ -1018,26 +1018,9 @@ function sendMessage(){
  return true;
 }
 
-const sendButton=form.querySelector("button");
-
-form.addEventListener("submit",e=>{
- e.preventDefault();
- sendMessage();
-});
-
-sendButton.addEventListener("click",e=>{
- e.preventDefault();
- sendMessage();
-});
-
-input.addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();
-  sendMessage();
- }
-});
-
 add("سلام! اینجا می‌توانی مستقیماً با نمونه اولیه هسته زبان هوشمند گفتگو کنی.","engine");
 input.focus();
 
 window.sendMessage=sendMessage;
+window.PowerfulEngineReady=true;
+
