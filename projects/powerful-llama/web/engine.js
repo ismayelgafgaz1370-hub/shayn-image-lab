@@ -75,11 +75,54 @@ const typoMap={
  "ثطری":"طوری","چطثری":"چطوری","چطوریی":"چطوری","چطوري":"چطوری",
  "چیکار":"چیکار","چکار":"چیکار","چیکارا":"چیکار",
  "میکنی":"می‌کنی","ميکنی":"می‌کنی","میکنم":"می‌کنم","میکنه":"می‌کنه",
- "خوبیی":"خوبی","خوبين":"خوبین","حالتچطوره":"حالت چطوره"
+ "میکنیی":"می‌کنی","میخوام":"می‌خوام","ميخوام":"می‌خوام","میخام":"می‌خوام",
+ "میخای":"می‌خوای","میخوای":"می‌خوای","میخواد":"می‌خواد",
+ "نمیدونم":"نمی‌دونم","نمیدونی":"نمی‌دونی","میتونم":"می‌تونم","میتونی":"می‌تونی",
+ "میتونه":"می‌تونه","میشه":"می‌شه","نمیشه":"نمی‌شه",
+ "چجوری":"چطوری","چجوریه":"چطوریه","چخبر":"چه خبر","کجاییی":"کجایی",
+ "خوبیی":"خوبی","خوبين":"خوبین","حالتچطوره":"حالت چطوره","داداشچطوری":"داداش چطوری"
 };
+const spellingWords=new Set([
+ ...vocabularySeeds,...colloquialVocabulary,...Object.keys(definitions),
+ "سلام","درود","چطوری","خوبی","کجایی","امروز","گذشت","داداش","خبر",
+ "چیکار","می‌کنی","می‌خوام","می‌خوای","می‌خواد","نمی‌دونم","می‌تونم",
+ "می‌تونی","می‌شه","نمی‌شه","چه","چی","چرا","چگونه","چطور","کی","کدام","چند"
+]);
+function editDistance(a,b){
+ const row=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  let prev=row[0];
+  row[0]=i;
+  for(let j=1;j<=b.length;j++){
+   const saved=row[j];
+   row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));
+   prev=saved;
+  }
+ }
+ return row[b.length];
+}
+function correctWord(word){
+ if(!word||word.length<4||spellingWords.has(word)) return word;
+ const max=word.length>=7?2:1;
+ let best=word,bestDistance=max+1;
+ for(const candidate of spellingWords){
+  if(Math.abs(candidate.length-word.length)>max) continue;
+  const d=editDistance(word,candidate);
+  if(d<bestDistance){
+   best=candidate; bestDistance=d;
+   if(d===1&&word.length<7) break;
+  }
+ }
+ return bestDistance<=max?best:word;
+}
 const normalize=s=>{
  let n=s.trim().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/ـ/g,"").replace(/\s+/g," ");
  for(const [a,b] of Object.entries(typoMap)) n=n.replaceAll(a,b);
+ n=n.replace(/(.)\1{2,}/gu,"$1$1");
+ n=n.split(/([\s،؛,.!?؟]+)/u).map(part=>{
+  if(/^[\p{L}\p{N}‌]+$/u.test(part)) return correctWord(part);
+  return part;
+ }).join("");
  return n;
 };
 const tokenize=s=>normalize(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
