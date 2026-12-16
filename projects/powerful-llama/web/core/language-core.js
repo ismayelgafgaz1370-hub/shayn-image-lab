@@ -1,0 +1,39 @@
+/* Powerful Language Engine — Unified Core */
+(function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
+"use strict";
+const VERSION="0.2.0";
+const F={"salam":"سلام","salamti":"سلامتی","khubi":"خوبی","khobi":"خوبی","chetori":"چطوری","kojayi":"کجایی","che khabar":"چه خبر","chikhabar":"چه خبر","chikar mikoni":"چیکار می‌کنی","man":"من","to":"تو","tu":"تو","ma":"ما","shoma":"شما","oon":"اون","on":"اون","in":"این","esmam":"اسمم","kiam":"کی‌ام","kim":"کیم","chi":"چی","che":"چه","chera":"چرا","chejuri":"چه‌جوری","chejori":"چه‌جوری","mitooni":"می‌تونی","mitoni":"می‌تونی","mikham":"می‌خوام","nemikham":"نمی‌خوام","merci":"مرسی","merc":"مرسی","mamnoon":"ممنون","ok":"اوکی","are":"آره","na":"نه","bale":"بله","lotfan":"لطفاً","farda":"فردا","emrooz":"امروز","alan":"الان","gheymat":"قیمت","dollar":"دلار","toman":"تومان","khobe":"خوبه","khoob":"خوب","chek":"چک","dorost":"درست","kon":"کن","mikonam":"می‌کنم","mikoni":"می‌کنی","mishe":"می‌شه","nemishe":"نمی‌شه","nemidoonam":"نمی‌دونم","fadat":"فدات","eshgh":"عشق"};
+function normalize(s){let x=String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ـ]/g,"");const d={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};for(const[a,b]of Object.entries(d))x=x.replaceAll(a,b);for(const[k,v]of Object.entries(F).sort((a,b)=>b[0].length-a[0].length)){const e=k.replace(/[.*+?^{}()|[\]\\]/g,"\\$&");x=x.replace(new RegExp("(^|\\s)"+e+"(?=\\s|$)","gi"),"$1"+v)}return x.replace(/[\u200c\u200f\u202a-\u202e]/g," ").replace(/\s+/g," ").replace(/ ?، ?/g,"، ").replace(/ ?([؟!?])/g,"$1").trim()}
+function clean(s){return normalize(s).replace(/[!؟?.,؛:]+$/g,"").trim()} function tokens(s){return clean(s).split(/[^\p{L}\p{N}_]+/u).filter(Boolean)}
+const knowledge=[
+{id:"iran",keys:["ایران","پایتخت","تهران"],answer:"پایتخت ایران تهران است."},
+{id:"water",keys:["آب","جوش","درجه","سلسیوس"],answer:"آب در فشار معمولی حدود ۱۰۰ درجهٔ سلسیوس به جوش می‌آید."},
+{id:"earth",keys:["زمین","خورشید","سال"],answer:"زمین به دور خورشید حرکت می‌کند و یک دور آن تقریباً یک سال طول می‌کشد."},
+{id:"sky",keys:["آسمان","آبی","رنگ","چرا"],answer:"آسمان در روز عمدتاً آبی دیده می‌شود چون نور خورشید در جو زمین پراکنده می‌شود و نور آبی بیشتر در جهات مختلف پخش می‌شود."}
+];
+function retrieve(n){const ts=tokens(n);let best=null,score=0;for(const k of knowledge){let s=0;for(const a of k.keys)for(const t of ts){if(t===a)s+=3;else if(t.includes(a)||a.includes(t))s++}if(s>score){score=s;best=k}}return best&&score>=3?best:null}
+function arithmetic(s){const n=normalize(s);let m=n.match(/([\d.]+)\s*(?:\+|جمع با|به علاوه)\s*([\d.]+)/);if(m)return +m[1]+ +m[2];m=n.match(/([\d.]+)\s*(?:-|منهای)\s*([\d.]+)/);if(m)return +m[1]- +m[2];m=n.match(/([\d.]+)\s*(?:\*|×|ضربدر|ضرب در)\s*([\d.]+)/);if(m)return +m[1]* +m[2];m=n.match(/([\d.]+)\s*(?:\/|÷|تقسیم بر|تقسیم)\s*([\d.]+)/);if(m&&+m[2]!==0)return +m[1]/+m[2];m=n.match(/([\d.]+)\s*(?:درصد|٪)\s*(?:از)?\s*([\d.]+)/);if(m)return +m[1]*+m[2]/100;return null}
+function facts(memory){const out=[];for(const e of memory||[]){if(e.role!=="user")continue;const n=clean(e.text);let m=n.match(/^(?:اسمم|نامم|اسم من|نام من)\s*(?:هست|است|:)?\s*(.+)$/);if(m)out.push({type:"name",value:m[1]});m=n.match(/^من\s+(.+?)\s+(?:زندگی می‌کنم|زندگی میکنم)$/);if(m)out.push({type:"location",value:m[1]})}return out}
+function intent(n){if(/^(سلام|درود|صبح بخیر|شب بخیر|سلامتی|خسته نباشی)/.test(n))return"greeting";if(/^(ممنون|مرسی|متشکرم|دمت گرم|فدات)/.test(n))return"thanks";if(/^(خوبی|چطوری|حالت چطوره)/.test(n))return"wellbeing";if(/^(چرا|به چه دلیل)/.test(n))return"why";if(/^(چطور|چه جوری|چجوری)/.test(n))return"how";if(/^(چی|چه چیزی|چیه|کدوم|کدام)/.test(n))return"what";if(/^(کجا|کجاست|کجایی)/.test(n))return"where";if(/^(کی|چه زمانی|چه موقع)/.test(n))return"when";if(/\?$/.test(n)||/^(آیا|میشه|می‌شه)/.test(n))return"question";if(/^(من|اسمم|نامم)/.test(n))return"self";return"statement"}
+function topic(n){const stop=new Set(["من","تو","ما","شما","این","اون","که","را","رو","به","از","در","برای","با","چی","چه","چرا","چطور","کجا","کی","آیا","است","هست","هستم","می","کنم"]);return tokens(n).filter(x=>!stop.has(x)).sort((a,b)=>b.length-a.length)[0]||null}
+function style(memory){const n=normalize((memory||[]).filter(x=>x.role==="user").map(x=>x.text).join(" "));return{register:/(داداش|داش|عشقم|نفسم|گلم|رفیق|دمت گرم|فدات)/.test(n)?"casual":"neutral",warmth:/(عشقم|نفسم|گلم|جونم|عزیزم|فدات|قربونت)/.test(n)?2:0}}
+function compose(a,st){if(st.register==="casual"){a=a.replace(/اگر/g,"اگه").replace(/می‌توانم/g,"می‌تونم").replace(/می‌توانیم/g,"می‌تونیم").replace(/درباره/g,"راجع به");if(st.warmth>=2&&!/[❤️😊😄]/.test(a))a+=" ❤️"}return a}
+function understand(message,memory){const n=clean(message),users=(memory||[]).filter(x=>x.role==="user"),last=users.at(-1);return{text:message,normalized:n,tokens:tokens(n),intent:intent(n),topic:topic(n),facts:facts(memory),style:style(memory),lastUser:last?.text||null,previousUser:users.length>1?users.at(-2).text:null}}
+function respond(message,memory=[]){const original=String(message??""),n=clean(original);if(!n)return{ok:false,reply:"پیام خالی است."};const frame=understand(original,memory);let a=null,source="core";const f=frame.facts.find(x=>x.type==="name");
+if(/^(?:من کیم|من کی هستم|اسمم چیه|اسم من چیه|نامم چیه|منو می‌شناسی)$/.test(n))a=f?"تو "+f.value+" هستی ❤️":"هنوز اسمت رو از خودت نگفتی؛ اگه بگی، توی همین گفت‌وگو یادت می‌مونه.";
+if(!a&&/[a-zA-Z]/.test(original)){const z=normalize(original);if(z!==original.toLowerCase().trim())a="منظورت رو این‌طور فهمیدم: «"+z+"»؛ ادامه بده داش."}
+if(!a&&/(حاصل|حساب کن|چقدر میشه|جمع|تفریق|ضرب|تقسیم|درصد)/.test(n)){const x=arithmetic(n);if(x!=null)a="حاصلش می‌شه: "+(Math.round(x*1e10)/1e10)}
+if(!a&&/^(?:اون|این|همون|همین|این موضوع|اون موضوع)\s*(?:چیه|چی بود|چطور|چطوره)?$/.test(n)&&frame.previousUser)a="اگه منظورت حرف قبلیه، به «"+frame.previousUser+"» برمی‌گردم؛ دقیقاً بگو کدوم بخشش رو می‌خوای.";
+if(!a&&/^(?:چرا|چطور|چه جوری|چجوری)\s+(?:این|اون|همین|اونطوری|اینطوری)/.test(n)&&frame.previousUser)a="این رو به حرف قبلیت وصل می‌کنم: «"+frame.previousUser+"». حالا علت یا روشش رو از همین زمینه بررسی می‌کنم.";
+if(!a&&/^نه\b/.test(n))a="باشه، پس گزاره قبلی رو رد کردی؛ حرف جدیدت رو مبنا می‌گیرم.";
+if(!a&&frame.intent==="greeting"){const g=["سلام داش 😄","سلام عشقم ❤️","سلام رفیق، خوبی؟","سلام داش، چه خبر؟"];a=g[(memory.filter(x=>x.role==="user"&&/^سلام/.test(clean(x.text))).length)%g.length]}
+if(!a&&frame.intent==="thanks")a="قربونت داش ❤️";if(!a&&frame.intent==="wellbeing")a="خوبم داش، مرسی که پرسیدی. تو چطوری؟";
+if(!a){const k=retrieve(n);if(k){a=k.answer;source="knowledge"}}
+if(!a&&frame.intent==="what")a="می‌فهمم درباره «"+(frame.topic||"این موضوع")+"» می‌پرسی؛ برای جواب دقیق باید دانش مرتبط با همون مفهوم رو داشته باشم.";
+if(!a&&frame.intent==="why")a="برای اینکه دقیق جواب بدم، موضوعی که می‌خوای علتش رو بررسی کنم مشخص کن.";
+if(!a&&frame.intent==="how")a="روش انجامش رو می‌تونم مرحله‌به‌مرحله بررسی کنم؛ دقیقاً چه کاری منظورت هست؟";
+if(!a&&frame.intent==="question")a="سؤالت رو گرفتم؛ برای جواب قطعی باید داده یا دانش مرتبطش رو از هسته پیدا کنم.";
+if(!a)a="منظورت رو گرفتم، ولی برای پاسخ دقیق هنوز داده کافی درباره این موضوع ندارم.";
+return{ok:true,reply:compose(a,frame.style),frame,source,engine:{name:"powerful-language-engine",version:VERSION}}}
+return{VERSION,normalize,understand,respond,knowledge};
+});
