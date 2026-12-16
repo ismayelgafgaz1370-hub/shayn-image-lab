@@ -124,12 +124,26 @@ function variedAnswer(item){
  return pool[Math.floor(Math.random()*pool.length)];
 }
 
+const semanticPatterns=[
+ {intent:"solitude",patterns:["دوست دارم تنها باشم","دوست دارم تنها بمونم","می‌خوام تنها باشم","میخوام تنها باشم","می‌خوام تنها بمونم","میخوام تنها بمونم","نیاز دارم تنها باشم"],answers:["می‌فهمم؛ گاهی آدم دلش می‌خواد کمی تنها باشه و با خودش خلوت کنه. اگر خواستی، من هم مزاحمت نمی‌شم و هر وقت آماده بودی اینجام.","باشه. اگر الان ترجیح می‌دی تنها باشی، بهت فضا می‌دم. هر وقت خواستی حرف بزنی، من اینجام."]},
+ {intent:"conversation_desire",patterns:["دوست دارم باهات حرف بزنم","دوست دارم باهات صحبت کنم","می‌خوام باهات حرف بزنم","میخوام باهات حرف بزنم"],answers:["حتماً، من اینجام. بگو دوست داری درباره چی حرف بزنیم.","حتماً، با کمال میل. از هر جا دوست داری شروع کن."]},
+ {intent:"activity_desire",patterns:["دوست دارم برم بیرون","دوست دارم سفر کنم","دوست دارم بخوابم","می‌خوام برم بیرون","میخوام برم بیرون"],answers:["فهمیدم؛ این جمله درباره یک خواسته و کاریه که دوست داری انجام بدی. اگر بخوای می‌تونیم بیشتر درباره‌اش حرف بزنیم."]}
+];
+function matchSemanticPattern(text){
+ const n=normalize(text).replace(/[؟?!.،]+/g,"");
+ for(const item of semanticPatterns){
+  if(item.patterns.some(p=>n===p||n.includes(p))) return item;
+ }
+ return null;
+}
 function findConversation(text){
  const n=normalize(text).replace(/[؟?!.،]+$/g,"");
  const phrase=matchIntentPhrase(n);
  if(phrase) return {answer:phrase.answer,intent:phrase.intent};
  const emotional=matchEmotionalState(n);
  if(emotional) return {answer:variedAnswer(emotional),intent:"emotion",state:emotional.state};
+ const semantic=matchSemanticPattern(n);
+ if(semantic) return {answer:variedAnswer(semantic),intent:semantic.intent};
  const item=conversationReplies.find(x=>x.patterns.some(p=>n===p||n.includes(p)));
  if(item) return {answer:variedAnswer(item),intent:"conversation"};
  return null;
@@ -170,7 +184,7 @@ function retrieve(frame){
 }
 
 function respond(text){
- const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),phrase=matchIntentPhrase(text);
+ const frame=understand(text),retrieved=retrieve(frame),conversation=findConversation(text),phrase=matchIntentPhrase(text),semantic=matchSemanticPattern(text);
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
  if(phrase) { answer=phrase.answer; frame.intent=phrase.intent; }
@@ -189,6 +203,7 @@ function respond(text){
  }
  else if(frame.intent==="farewell")answer="خداحافظ! هر وقت خواستی ادامه می‌دهیم.";
  else if(conversation)answer=conversation.answer;
+ else if(semantic)answer=variedAnswer(semantic);
  else if(definitionKey)answer=definitions[definitionKey];
  else if(retrieved.knowledgeHits[0])answer=retrieved.knowledgeHits[0].text;
  else if(frame.kind==="why")answer="برای پاسخ به «چرا» باید علت‌ها و روابط مرتبط با موضوع را بررسی کنم.";
