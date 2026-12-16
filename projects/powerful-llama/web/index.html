@@ -15,7 +15,7 @@
   <section id="chat" class="chat" aria-live="polite"></section>
   <form id="form" class="input">
     <input id="message" autocomplete="off" placeholder="پیامت را بنویس..." />
-    <button id="send" type="button">ارسال</button>
+    <button id="send" type="submit">ارسال</button>
   </form>
   <div id="status" class="status">آماده گفتگو</div>
 
@@ -24,25 +24,24 @@
 <script src="engine.js?v=5"></script>
 <script>
 (function(){
-  function boot(){
-    const form=document.getElementById("form"),input=document.getElementById("message"),button=document.getElementById("send"),status=document.getElementById("status");
-    if(!form||!input||!button)return;
-    const dispatch=function(e){
-      if(e)e.preventDefault();
-      if(typeof window.sendMessage==="function") window.sendMessage();
-      else if(status) status.textContent="هسته: موتور زبان بارگذاری نشد";
-    };
-    form.addEventListener("submit",dispatch);
-    button.addEventListener("click",dispatch);
-    input.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey)dispatch(e);});
-    if(window.PowerfulEngineReady&&status) status.textContent="هسته: آماده گفتگو";
-  }
+  const form=document.getElementById("form");
+  const input=document.getElementById("message");
+  const status=document.getElementById("status");
+  if(!form||!input)return;
+  form.onsubmit=function(e){
+    e.preventDefault();
+    if(typeof window.sendMessage==="function"){
+      window.sendMessage();
+    }else if(status){
+      status.textContent="هسته: موتور زبان بارگذاری نشد";
+    }
+    return false;
+  };
+  if(window.PowerfulEngineReady&&status) status.textContent="هسته: آماده گفتگو";
   window.addEventListener("error",function(e){
-    const s=document.getElementById("status");
-    if(s)s.textContent="هسته: خطای JavaScript";
+    if(status) status.textContent="هسته: خطای JavaScript";
     console.error(e.error||e.message);
   });
-  boot();
 })();
 </script>
 </body>
