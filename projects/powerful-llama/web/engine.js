@@ -919,7 +919,9 @@ function respond(text){
  const deepResult=(typeof PowerfulIntelligence!=="undefined"&&PowerfulIntelligence.run)?PowerfulIntelligence.run(text,frame,memory):null;
  const definitionKey=frame.tokens.find(x=>definitions[x]);
  let answer;
- if(frame.intent==="greeting"){
+ if(deepResult?.handled){
+  answer=deepResult.answer;
+ } else if(frame.intent==="greeting"){
   const addressTerms=["عشقم","داداش","داش","رفیق","عزیزم","آبجی","جانم"];
   const address=frame.tokens.filter(x=>addressTerms.includes(x));
   const warm=address.length>0;
