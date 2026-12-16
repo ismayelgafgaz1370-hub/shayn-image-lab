@@ -93,6 +93,19 @@ const conversationReplies=[
  {patterns:["مرسی","ممنون","دمت گرم"],answers:["خواهش می‌کنم.","قربانت، خوشحالم که کمک کردم.","خواهش می‌کنم رفیق."]}
 ];
 
+const healthPatterns=[
+ {state:"pain",patterns:[/دلم\\s+(?:خیلی\\s+|یکم\\s+|یه\\s+)?درد\\s*(?:می ?کنه|میکنه|می ?کرد|میکرد|کرده|داره)/,/درد\\s+(?:دارم|داره|داشت|داشتم)/,/(?:سرم|شکمم|دستم|پام|قلبم|گردنم|کمرم|گوشم|چشمم)\\s+(?:درد\\s*می ?کنه|درد\\s*میکنه|درد\\s*می ?کرد|درد\\s*داره|درد\\s*دارم)/],answer:"متوجه شدم که از درد بدنی حرف می‌زنی. اگر درد ادامه دارد یا شدید است، بهتر است آن را جدی بگیری؛ اگر خواستی بگو کجایت درد می‌کند و از کی شروع شده."},
+ {state:"sleep",patterns:[/خوابم\\s*(?:نمی ?بره|نمیبره)/,/خواب\\s+ندارم/],answer:"متوجه شدم که درباره خواب مشکل داری. اگر خواستی بگو از کی شروع شده و چه حالتی داری."}
+];
+
+function matchHealthState(text){
+ const n=cleanSemanticText(text);
+ for(const item of healthPatterns){
+  if(item.patterns.some(p=>p.test(n))) return item;
+ }
+ return null;
+}
+
 const emotionalPatterns=[
  {state:"sad",patterns:["ناراحتم","ناراحتی","ناراحنه","حالم بده","حالم بد است","حالم خوب نیست","خوشحال نیستم","غمگینم","دلم گرفته","دلم گرفته است"],answers:["متأسفم که حالت خوب نیست. اگر دوست داری بگو چی شده؛ گوش می‌دم.","می‌فهمم؛ ناراحتی سخته. اگه خواستی درباره‌اش حرف بزنیم، من گوش می‌دم.","متأسفم که امشب حالت خوب نیست. دوست داری بگی چی ناراحتت کرده؟"]},
  {state:"happy",patterns:["خوشحالم","خوشحالی","حالم خوبه","حالم خوب است","خیلی خوشحالم","راضی‌ام","راضی هستم"],answers:["چه خوب! خوشحالم که حالت خوبه. چی باعث شده خوشحال باشی؟","عالیه! 😄 چه اتفاق خوبی افتاده؟","چه خبر خوبی! دوست داری برام تعریف کنی چی خوشحالت کرده؟"]},
@@ -172,6 +185,15 @@ function extractSemanticFrame(text){
  const question=extractQuestionFrame(n);
  if(question)return question;
 
+ const health=matchHealthState(n);
+ if(health){
+  frame.intent="state";
+  frame.modality="statement";
+  frame.state=health.state;
+  frame.target=n;
+  return frame;
+ }
+
  const desireMatch=n.match(/^(?:من|من که)?\s*(دوست دارم|دلم می ?خواد|دلم می‌خواد|می ?خوام|می‌خوام|نیاز دارم|ترجیح می ?دم|ترجیح می‌دم)\s+(.+)$/);
  if(desireMatch){
   frame.intent="desire"; frame.modality=desireMatch[1]; frame.action=desireMatch[2].trim();
@@ -212,6 +234,13 @@ function semanticResponse(frame){
    "متوجه شدم؛ داری یک خواسته یا ترجیح شخصی رو بیان می‌کنی. اگر بخوای، درباره دلیل یا جزئیاتش هم حرف می‌زنیم.",
    "فهمیدم که این جمله بیان یک خواسته است. اگر دوست داری، بیشتر درباره‌اش بگو."
   ],
+  pain:[
+   "متوجه شدم که دلت درد می‌کنه. اگر خواستی بگو دقیقاً کجای بدنت درد می‌کنه و از کی شروع شده.",
+   "فهمیدم؛ الان از درد بدنی حرف می‌زنی. اگر درد شدیده یا ادامه‌داره، بهتره جدی گرفته بشه. می‌تونی بگی درد کجاست و از چه زمانی شروع شده؟"
+  ],
+  sleep:[
+   "متوجه شدم که خوابت مشکل پیدا کرده. اگر خواستی بگو از کی شروع شده و چه حالتی داری."
+  ],
   sad:["می‌فهمم که حالت خوب نیست. اگر دوست داری بگو چه چیزی باعث این حس شده؛ گوش می‌دم.","متأسفم که ناراحتی. اگر خواستی، می‌تونی درباره چیزی که اذیتت کرده با من حرف بزنی."],
   happy:["چه خوب که حالت خوبه! اگر دوست داری بگو چه چیزی خوشحالت کرده.","عالیه؛ خوشحالم که حس خوبی داری. دوست داری درباره دلیلش حرف بزنیم؟"],
   angry:["می‌فهمم که عصبانی یا کلافه‌ای. اگر بخوای، بگو چه اتفاقی افتاده تا با هم بررسیش کنیم.","به نظر می‌رسه چیزی حسابی اذیتت کرده. اگر دوست داری، از اول برام تعریف کن."],
@@ -226,7 +255,7 @@ function semanticResponse(frame){
 function findConversation(text){
  const n=cleanSemanticText(text);
  const semantic=extractSemanticFrame(n);
- if(semantic.intent==="desire"||semantic.intent==="emotion") return {answer:semanticResponse(semantic),intent:semantic.intent,state:semantic.state,semantic};
+ if(semantic.intent==="desire"||semantic.intent==="emotion"||semantic.intent==="state") return {answer:semanticResponse(semantic),intent:semantic.intent,state:semantic.state,semantic};
  const normalized=normalize(text).replace(/[؟?!.،]+$/g,"");
  const item=conversationReplies.find(x=>x.patterns.some(p=>normalized===p||normalized.includes(p)));
  if(item) return {answer:variedAnswer(item),intent:"conversation"};
@@ -291,12 +320,20 @@ function respond(text){
   else if(q.kind==="who") answer="سؤال تو درباره هویت یا شخص مربوط به موضوعه. موضوع رو مشخص کن تا دقیق‌تر پاسخ بدم.";
   else if(q.kind==="yes_no") answer="سؤال تو از نوع بله یا خیر است؛ برای پاسخ دقیق باید موضوعش را بررسی کنم.";
   else answer="سؤال تو را به‌عنوان یک درخواست اطلاعاتی فهمیدم. موضوعش را مشخص کن تا پاسخ دقیق‌تری بسازم.";
- } else if(semantic && (semantic.intent==="desire"||semantic.intent==="emotion")) answer=semanticResponse(semantic);
+ } else if(semantic && (semantic.intent==="desire"||semantic.intent==="emotion"||semantic.intent==="state")) answer=semanticResponse(semantic);
  else if(conversation) answer=conversation.answer;
  else if(definitionKey) answer=definitions[definitionKey];
- else if(retrieved.knowledgeHits[0]) answer=retrieved.knowledgeHits[0].text;
+ else if(frame.intent==="question" && retrieved.knowledgeHits[0]) answer=retrieved.knowledgeHits[0].text;
  else if(frame.intent==="command") answer="درخواستت را فهمیدم. مسیر مناسب برای اجرای آن باید در هسته انتخاب شود.";
- else if(frame.intent==="question") answer="سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
+ else if(frame.intent==="question"){
+  const recentState=memory.slice(-6).reverse().find(x=>x.role==="user" && x.frame && (x.frame.intent==="state"||x.frame.intent==="emotion"||x.frame.intent==="desire"));
+  if(semantic && semantic.kind==="what" && /^(?:چی شده|چی شد|چه شده|چه شد)$/.test(semantic.raw) && recentState){
+    if(recentState.frame.state==="pain") answer="از حرف قبلیت فهمیدم که دلت درد می‌کرد یا می‌کنه. اگر منظورت اینه که چه اتفاقی افتاده، بگو درد از کجا و از چه زمانی شروع شده تا بهتر متوجه بشم.";
+    else answer="اگر منظورت ادامه حرف قبلیته، بگو دقیقاً درباره کدوم بخشش می‌پرسی تا بر اساس زمینه گفتگو جواب بدم.";
+  } else {
+    answer="سؤالت را فهمیدم، اما هنوز دانش مرتبط با آن در این نسخه ثبت نشده است.";
+  }
+ }
  else if(frame.intent==="statement") answer="متوجه شدم. این پیام را در زمینه گفتگو نگه می‌دارم تا پاسخ‌های بعدی را بهتر با صحبتت هماهنگ کنم.";
  else answer="لطفاً پیامت را کمی دقیق‌تر بنوی.";
  memory.push({role:"user",text,frame},{role:"engine",text:answer});
