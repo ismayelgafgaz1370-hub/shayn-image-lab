@@ -1,0 +1,556 @@
+{"input":"سلام","target":"سلام! خوش اومدی.","intent":"greeting","topic":"conversation","notes":""}
+{"input":"سلام خوبی؟","target":"خوبم، ممنون که پرسیدی. تو چطوری؟","intent":"wellbeing_question","topic":"conversation","notes":""}
+{"input":"خوبی؟","target":"خوبم، ممنون. تو چطوری؟","intent":"wellbeing_question","topic":"conversation","notes":""}
+{"input":"چه خبر؟","target":"خبر خاصی نیست؛ آماده‌ام باهات حرف بزنم.","intent":"status_question","topic":"conversation","notes":""}
+{"input":"کجایی؟","target":"من یک نرم‌افزارم و مکان فیزیکی ندارم.","intent":"location_question","topic":"system","notes":""}
+{"input":"کی هستی؟","target":"من موتور زبان Powerful LLaMA هستم و برای فهم و تولید زبان طراحی شده‌ام.","intent":"identity_question","topic":"system","notes":""}
+{"input":"من کی هستم؟","target":"از روی همین گفت‌وگو فقط چیزهایی را می‌دانم که در اختیارم قرار گرفته؛ هویت واقعی تو را حدس نمی‌زنم.","intent":"identity_question","topic":"conversation","notes":""}
+{"input":"ممنون","target":"خواهش می‌کنم.","intent":"thanks","topic":"conversation","notes":""}
+{"input":"مرسی","target":"قربانت.","intent":"thanks","topic":"conversation","notes":""}
+{"input":"آره","target":"باشه، متوجه شدم.","intent":"affirmation","topic":"conversation","notes":""}
+{"input":"نه","target":"باشه، پس این مورد را در نظر نمی‌گیرم.","intent":"negation","topic":"conversation","notes":""}
+{"input":"امشب حوصله ندارم","target":"می‌فهمم؛ اگر حوصله نداری، می‌توانیم کوتاه و آرام پیش برویم.","intent":"emotion_state","topic":"conversation","notes":""}
+{"input":"می‌خوام تنها باشم","target":"باشه؛ به خواسته‌ات احترام می‌گذارم.","intent":"desire","topic":"conversation","notes":""}
+{"input":"خسته‌ام","target":"می‌فهمم؛ استراحت می‌تواند کمکت کند.","intent":"emotion_state","topic":"conversation","notes":""}
+{"input":"خوشحالم","target":"چه خوب؛ خوشحالم که حالت خوبه.","intent":"emotion_state","topic":"conversation","notes":""}
+{"input":"چرا آسمان آبی است؟","target":"چون نور خورشید در جو پراکنده می‌شود و نور آبی بیشتر از نورهای با طول موج بلند پراکنده می‌شود.","intent":"why_question","topic":"science","notes":""}
+{"input":"زمین به دور چه چیزی می‌چرخد؟","target":"زمین به دور خورشید می‌گردد و هم‌زمان به دور محور خودش می‌چرخد.","intent":"fact_question","topic":"science","notes":""}
+{"input":"پایتخت ایران کجاست؟","target":"تهران پایتخت ایران است.","intent":"fact_question","topic":"geography","notes":""}
+{"input":"آب در چه دمایی می‌جوشد؟","target":"در فشار استاندارد سطح دریا، آب در حدود ۱۰۰ درجهٔ سانتی‌گراد می‌جوشد.","intent":"fact_question","topic":"science","notes":""}
+{"input":"اگر باران بیاید زمین خیس می‌شود؟","target":"در حالت عادی بله؛ بارش باران سطح زمین را خیس می‌کند، مگر شرایطی مثل تبخیر بسیار سریع یا پوشش مناسب وجود داشته باشد.","intent":"reasoning","topic":"science","notes":""}
+{"input":"اگر امروز دوشنبه باشد فردا چه روزی است؟","target":"فردا سه‌شنبه است.","intent":"relative_day","topic":"time","notes":""}
+{"input":"دیروز چه روزی بود؟","target":"برای پاسخ دقیق باید بدانم امروز چه روزی است.","intent":"relative_day","topic":"time","notes":""}
+{"input":"این یعنی چی؟","target":"عبارت یا واژه را بفرست تا معنی و کاربردش را توضیح بدهم.","intent":"definition_request","topic":"language","notes":""}
+{"input":"چطور؟","target":"بستگی دارد دربارهٔ چه کاری صحبت می‌کنیم؛ موضوع یا کار را بگو.","intent":"how_question","topic":"conversation","notes":""}
+{"input":"چرا؟","target":"برای پاسخ به «چرا» باید بدانم دربارهٔ چه اتفاق یا ادعایی می‌پرسی.","intent":"why_question","topic":"conversation","notes":""}
+{"input":"کجا؟","target":"مکان موردنظر را باید از متن یا سؤال مشخص کنیم.","intent":"location_question","topic":"conversation","notes":""}
+{"input":"کی؟","target":"اگر منظورت زمان یک رویداد است، خود رویداد را بگو.","intent":"time_question","topic":"conversation","notes":""}
+{"input":"چه کسی؟","target":"اگر شخص یا نقش موردنظر را مشخص کنی، می‌توانم درباره‌اش پاسخ بدهم.","intent":"who_question","topic":"conversation","notes":""}
+{"input":"چه چیزی؟","target":"موضوع یا شیء موردنظر را مشخص کن تا دقیق‌تر پاسخ بدهم.","intent":"what_question","topic":"conversation","notes":""}
+{"input":"کمکم می‌کنی؟","target":"بله، بگو دقیقاً چه کاری می‌خواهی انجام شود.","intent":"help_request","topic":"conversation","notes":""}
+{"input":"من امروز خسته‌ام","target":"می‌فهمم؛ امروز انرژی کمتری داری.","intent":"self_state","topic":"conversation","notes":""}
+{"input":"من فردا می‌روم","target":"متوجه شدم؛ رفتن را برای فردا بیان کردی.","intent":"future_statement","topic":"time","notes":""}
+{"input":"دیروز به خانه رفتم","target":"متوجه شدم؛ رفتن به خانه را در گذشته گفتی.","intent":"past_statement","topic":"time","notes":""}
+{"input":"الان اینجا هستم","target":"متوجه شدم؛ دربارهٔ حضور فعلی خودت صحبت کردی.","intent":"present_statement","topic":"time","notes":""}
+{"input":"من این را نمی‌خواهم","target":"متوجه شدم؛ خواسته‌ات منفی است و این مورد را نمی‌خواهی.","intent":"negated_desire","topic":"conversation","notes":""}
+{"input":"این کار را انجام بده","target":"متوجه شدم؛ یک درخواست مستقیم برای انجام کار است.","intent":"command","topic":"conversation","notes":""}
+{"input":"این کار را انجام نده","target":"متوجه شدم؛ درخواستت این است که آن کار انجام نشود.","intent":"negative_command","topic":"conversation","notes":""}
+{"input":"من دیدم کتاب را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «کتاب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم کتاب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «کتاب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید کتاب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «کتاب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم کتاب را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «کتاب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم کتاب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «کتاب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت کتاب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «کتاب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم کتاب را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «کتاب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم کتاب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «کتاب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد کتاب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «کتاب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم کتاب را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «کتاب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم کتاب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «کتاب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت کتاب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «کتاب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم کتاب را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «کتاب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم کتاب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «کتاب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند کتاب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «کتاب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم کتاب را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «کتاب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم کتاب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «کتاب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت کتاب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «کتاب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم کتاب را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «کتاب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم کتاب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «کتاب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت کتاب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «کتاب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم کتاب را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «کتاب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم کتاب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «کتاب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت کتاب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «کتاب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم کتاب را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «کتاب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم کتاب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «کتاب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد کتاب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «کتاب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم کتاب را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «کتاب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم کتاب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «کتاب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست کتاب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «کتاب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم خانه را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «خانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم خانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «خانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید خانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «خانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم خانه را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «خانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم خانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «خانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت خانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «خانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم خانه را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «خانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم خانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «خانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد خانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «خانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم خانه را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «خانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم خانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «خانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت خانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «خانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم خانه را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «خانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم خانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «خانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند خانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «خانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم خانه را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «خانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم خانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «خانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت خانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «خانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم خانه را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «خانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم خانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «خانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت خانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «خانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم خانه را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «خانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم خانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «خانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت خانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «خانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم خانه را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «خانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم خانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «خانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد خانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «خانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم خانه را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «خانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم خانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «خانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست خانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «خانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم ماشین را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «ماشین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم ماشین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «ماشین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید ماشین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «ماشین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم ماشین را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «ماشین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم ماشین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «ماشین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت ماشین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «ماشین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم ماشین را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «ماشین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم ماشین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «ماشین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد ماشین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «ماشین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم ماشین را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «ماشین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم ماشین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «ماشین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت ماشین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «ماشین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم ماشین را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «ماشین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم ماشین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «ماشین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند ماشین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «ماشین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم ماشین را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «ماشین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم ماشین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «ماشین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت ماشین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «ماشین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم ماشین را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «ماشین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم ماشین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «ماشین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت ماشین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «ماشین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم ماشین را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «ماشین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم ماشین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «ماشین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت ماشین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «ماشین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم ماشین را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «ماشین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم ماشین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «ماشین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد ماشین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «ماشین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم ماشین را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «ماشین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم ماشین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «ماشین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست ماشین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «ماشین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم دوست را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «دوست» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم دوست را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «دوست» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید دوست را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «دوست» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم دوست را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «دوست» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم دوست را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «دوست» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت دوست را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «دوست» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم دوست را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «دوست» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم دوست را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «دوست» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد دوست را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «دوست» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم دوست را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «دوست» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم دوست را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «دوست» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت دوست را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «دوست» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم دوست را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «دوست» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم دوست را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «دوست» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند دوست را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «دوست» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم دوست را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «دوست» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم دوست را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «دوست» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت دوست را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «دوست» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم دوست را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «دوست» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم دوست را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «دوست» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت دوست را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «دوست» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم دوست را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «دوست» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم دوست را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «دوست» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت دوست را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «دوست» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم دوست را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «دوست» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم دوست را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «دوست» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد دوست را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «دوست» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم دوست را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «دوست» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم دوست را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «دوست» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست دوست را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «دوست» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم دانش را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «دانش» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم دانش را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «دانش» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید دانش را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «دانش» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم دانش را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «دانش» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم دانش را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «دانش» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت دانش را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «دانش» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم دانش را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «دانش» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم دانش را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «دانش» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد دانش را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «دانش» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم دانش را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «دانش» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم دانش را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «دانش» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت دانش را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «دانش» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم دانش را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «دانش» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم دانش را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «دانش» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند دانش را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «دانش» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم دانش را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «دانش» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم دانش را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «دانش» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت دانش را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «دانش» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم دانش را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «دانش» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم دانش را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «دانش» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت دانش را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «دانش» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم دانش را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «دانش» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم دانش را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «دانش» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت دانش را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «دانش» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم دانش را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «دانش» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم دانش را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «دانش» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد دانش را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «دانش» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم دانش را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «دانش» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم دانش را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «دانش» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست دانش را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «دانش» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم زمان را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «زمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم زمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «زمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید زمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «زمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم زمان را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «زمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم زمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «زمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت زمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «زمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم زمان را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «زمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم زمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «زمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد زمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «زمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم زمان را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «زمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم زمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «زمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت زمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «زمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم زمان را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «زمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم زمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «زمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند زمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «زمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم زمان را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «زمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم زمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «زمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت زمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «زمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم زمان را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «زمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم زمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «زمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت زمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «زمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم زمان را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «زمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم زمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «زمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت زمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «زمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم زمان را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «زمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم زمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «زمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد زمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «زمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم زمان را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «زمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم زمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «زمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست زمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «زمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم آب را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «آب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم آب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «آب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید آب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «آب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم آب را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «آب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم آب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «آب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت آب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «آب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم آب را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «آب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم آب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «آب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد آب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «آب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم آب را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «آب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم آب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «آب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت آب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «آب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم آب را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «آب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم آب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «آب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند آب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «آب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم آب را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «آب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم آب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «آب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت آب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «آب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم آب را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «آب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم آب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «آب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت آب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «آب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم آب را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «آب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم آب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «آب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت آب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «آب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم آب را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «آب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم آب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «آب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد آب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «آب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم آب را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «آب» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم آب را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «آب» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست آب را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «آب» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم هوا را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «هوا» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم هوا را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «هوا» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید هوا را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «هوا» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم هوا را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «هوا» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم هوا را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «هوا» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت هوا را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «هوا» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم هوا را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «هوا» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم هوا را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «هوا» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد هوا را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «هوا» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم هوا را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «هوا» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم هوا را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «هوا» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت هوا را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «هوا» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم هوا را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «هوا» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم هوا را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «هوا» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند هوا را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «هوا» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم هوا را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «هوا» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم هوا را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «هوا» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت هوا را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «هوا» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم هوا را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «هوا» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم هوا را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «هوا» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت هوا را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «هوا» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم هوا را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «هوا» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم هوا را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «هوا» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت هوا را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «هوا» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم هوا را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «هوا» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم هوا را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «هوا» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد هوا را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «هوا» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم هوا را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «هوا» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم هوا را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «هوا» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست هوا را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «هوا» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم زمین را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «زمین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم زمین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «زمین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید زمین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «زمین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم زمین را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «زمین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم زمین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «زمین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت زمین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «زمین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم زمین را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «زمین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم زمین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «زمین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد زمین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «زمین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم زمین را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «زمین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم زمین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «زمین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت زمین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «زمین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم زمین را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «زمین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم زمین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «زمین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند زمین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «زمین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم زمین را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «زمین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم زمین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «زمین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت زمین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «زمین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم زمین را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «زمین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم زمین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «زمین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت زمین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «زمین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم زمین را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «زمین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم زمین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «زمین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت زمین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «زمین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم زمین را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «زمین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم زمین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «زمین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد زمین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «زمین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم زمین را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «زمین» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم زمین را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «زمین» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست زمین را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «زمین» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم آسمان را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «آسمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم آسمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «آسمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید آسمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «آسمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم آسمان را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «آسمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم آسمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «آسمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت آسمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «آسمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم آسمان را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «آسمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم آسمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «آسمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد آسمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «آسمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم آسمان را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «آسمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم آسمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «آسمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت آسمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «آسمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم آسمان را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «آسمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم آسمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «آسمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند آسمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «آسمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم آسمان را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «آسمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم آسمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «آسمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت آسمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «آسمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم آسمان را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «آسمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم آسمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «آسمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت آسمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «آسمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم آسمان را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «آسمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم آسمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «آسمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت آسمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «آسمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم آسمان را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «آسمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم آسمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «آسمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد آسمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «آسمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم آسمان را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «آسمان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم آسمان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «آسمان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست آسمان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «آسمان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم گوشی را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «گوشی» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم گوشی را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «گوشی» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید گوشی را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «گوشی» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم گوشی را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «گوشی» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم گوشی را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «گوشی» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت گوشی را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «گوشی» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم گوشی را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «گوشی» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم گوشی را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «گوشی» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد گوشی را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «گوشی» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم گوشی را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «گوشی» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم گوشی را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «گوشی» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت گوشی را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «گوشی» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم گوشی را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «گوشی» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم گوشی را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «گوشی» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند گوشی را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «گوشی» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم گوشی را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «گوشی» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم گوشی را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «گوشی» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت گوشی را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «گوشی» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم گوشی را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «گوشی» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم گوشی را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «گوشی» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت گوشی را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «گوشی» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم گوشی را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «گوشی» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم گوشی را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «گوشی» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت گوشی را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «گوشی» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم گوشی را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «گوشی» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم گوشی را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «گوشی» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد گوشی را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «گوشی» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم گوشی را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «گوشی» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم گوشی را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «گوشی» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست گوشی را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «گوشی» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم رایانه را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «رایانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم رایانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «رایانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید رایانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «رایانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم رایانه را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «رایانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم رایانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «رایانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت رایانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «رایانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم رایانه را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «رایانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم رایانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «رایانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد رایانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «رایانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم رایانه را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «رایانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم رایانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «رایانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت رایانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «رایانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم رایانه را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «رایانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم رایانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «رایانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند رایانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «رایانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم رایانه را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «رایانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم رایانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «رایانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت رایانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «رایانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم رایانه را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «رایانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم رایانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «رایانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت رایانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «رایانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم رایانه را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «رایانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم رایانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «رایانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت رایانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «رایانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم رایانه را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «رایانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم رایانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «رایانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد رایانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «رایانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم رایانه را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «رایانه» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم رایانه را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «رایانه» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست رایانه را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «رایانه» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم زبان را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «زبان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم زبان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «زبان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید زبان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «زبان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم زبان را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «زبان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم زبان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «زبان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت زبان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «زبان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم زبان را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «زبان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم زبان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «زبان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد زبان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «زبان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم زبان را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «زبان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم زبان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «زبان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت زبان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «زبان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم زبان را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «زبان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم زبان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «زبان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند زبان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «زبان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم زبان را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «زبان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم زبان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «زبان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت زبان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «زبان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم زبان را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «زبان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم زبان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «زبان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت زبان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «زبان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم زبان را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «زبان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم زبان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «زبان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت زبان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «زبان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم زبان را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «زبان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم زبان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «زبان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد زبان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «زبان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم زبان را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «زبان» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم زبان را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «زبان» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست زبان را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «زبان» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم سؤال را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «سؤال» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم سؤال را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «سؤال» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید سؤال را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «سؤال» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم سؤال را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «سؤال» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم سؤال را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «سؤال» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت سؤال را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «سؤال» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم سؤال را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «سؤال» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم سؤال را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «سؤال» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد سؤال را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «سؤال» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم سؤال را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «سؤال» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم سؤال را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «سؤال» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت سؤال را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «سؤال» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم سؤال را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «سؤال» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم سؤال را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «سؤال» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند سؤال را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «سؤال» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم سؤال را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «سؤال» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم سؤال را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «سؤال» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت سؤال را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «سؤال» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم سؤال را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «سؤال» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم سؤال را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «سؤال» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت سؤال را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «سؤال» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم سؤال را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «سؤال» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم سؤال را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «سؤال» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت سؤال را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «سؤال» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم سؤال را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «سؤال» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم سؤال را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «سؤال» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد سؤال را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «سؤال» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم سؤال را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «سؤال» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم سؤال را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «سؤال» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست سؤال را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «سؤال» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من دیدم پاسخ را.","target":"جمله بیان می‌کند که گوینده در گذشته دیدنِ «پاسخ» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من می‌بینم پاسخ را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «پاسخ» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من خواهم دید پاسخ را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «پاسخ» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دیدن"}
+{"input":"من رفتم پاسخ را.","target":"جمله بیان می‌کند که گوینده در گذشته رفتنِ «پاسخ» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من می‌روم پاسخ را.","target":"جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «پاسخ» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من خواهم رفت پاسخ را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «پاسخ» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=رفتن"}
+{"input":"من آمدم پاسخ را.","target":"جمله بیان می‌کند که گوینده در گذشته آمدنِ «پاسخ» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من می‌آیم پاسخ را.","target":"جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «پاسخ» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من خواهم آمد پاسخ را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «پاسخ» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=آمدن"}
+{"input":"من گفتم پاسخ را.","target":"جمله بیان می‌کند که گوینده در گذشته گفتنِ «پاسخ» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من می‌گویم پاسخ را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «پاسخ» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواهم گفت پاسخ را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «پاسخ» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گفتن"}
+{"input":"من خواندم پاسخ را.","target":"جمله بیان می‌کند که گوینده در گذشته خواندنِ «پاسخ» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من می‌خوانم پاسخ را.","target":"جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «پاسخ» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من خواهم خواند پاسخ را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «پاسخ» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=خواندن"}
+{"input":"من نوشتم پاسخ را.","target":"جمله بیان می‌کند که گوینده در گذشته نوشتنِ «پاسخ» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من می‌نویسم پاسخ را.","target":"جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «پاسخ» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من خواهم نوشت پاسخ را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «پاسخ» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=نوشتن"}
+{"input":"من ساختم پاسخ را.","target":"جمله بیان می‌کند که گوینده در گذشته ساختنِ «پاسخ» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من می‌سازم پاسخ را.","target":"جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «پاسخ» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من خواهم ساخت پاسخ را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «پاسخ» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=ساختن"}
+{"input":"من گرفتم پاسخ را.","target":"جمله بیان می‌کند که گوینده در گذشته گرفتنِ «پاسخ» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من می‌گیرم پاسخ را.","target":"جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «پاسخ» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من خواهم گرفت پاسخ را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «پاسخ» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=گرفتن"}
+{"input":"من دادم پاسخ را.","target":"جمله بیان می‌کند که گوینده در گذشته دادنِ «پاسخ» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من می‌دهم پاسخ را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دادنِ «پاسخ» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من خواهم داد پاسخ را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «پاسخ» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دادن"}
+{"input":"من دانستم پاسخ را.","target":"جمله بیان می‌کند که گوینده در گذشته دانستنِ «پاسخ» را انجام داده است.","intent":"past_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من می‌دانم پاسخ را.","target":"جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «پاسخ» است.","intent":"present_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"من خواهم دانست پاسخ را.","target":"جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «پاسخ» را انجام دهد.","intent":"future_statement","topic":"grammar","notes":"subject=من;verb=دانستن"}
+{"input":"این خوب است.","target":"در این جمله «خوب» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.","intent":"semantic_analysis","topic":"grammar","notes":""}
+{"input":"این خوب نیست.","target":"در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «خوب بودن» را رد می‌کند.","intent":"negation_analysis","topic":"grammar","notes":""}
+{"input":"خوب یا بد؟","target":"این سؤال بین دو کیفیت متضاد، یعنی «خوب» و «بد»، انتخاب یا مقایسه ایجاد می‌کند.","intent":"comparison_question","topic":"grammar","notes":""}
+{"input":"این بزرگ است.","target":"در این جمله «بزرگ» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.","intent":"semantic_analysis","topic":"grammar","notes":""}
+{"input":"این بزرگ نیست.","target":"در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «بزرگ بودن» را رد می‌کند.","intent":"negation_analysis","topic":"grammar","notes":""}
+{"input":"بزرگ یا کوچک؟","target":"این سؤال بین دو کیفیت متضاد، یعنی «بزرگ» و «کوچک»، انتخاب یا مقایسه ایجاد می‌کند.","intent":"comparison_question","topic":"grammar","notes":""}
+{"input":"این گرم است.","target":"در این جمله «گرم» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.","intent":"semantic_analysis","topic":"grammar","notes":""}
+{"input":"این گرم نیست.","target":"در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «گرم بودن» را رد می‌کند.","intent":"negation_analysis","topic":"grammar","notes":""}
+{"input":"گرم یا سرد؟","target":"این سؤال بین دو کیفیت متضاد، یعنی «گرم» و «سرد»، انتخاب یا مقایسه ایجاد می‌کند.","intent":"comparison_question","topic":"grammar","notes":""}
+{"input":"این زیاد است.","target":"در این جمله «زیاد» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.","intent":"semantic_analysis","topic":"grammar","notes":""}
+{"input":"این زیاد نیست.","target":"در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «زیاد بودن» را رد می‌کند.","intent":"negation_analysis","topic":"grammar","notes":""}
+{"input":"زیاد یا کم؟","target":"این سؤال بین دو کیفیت متضاد، یعنی «زیاد» و «کم»، انتخاب یا مقایسه ایجاد می‌کند.","intent":"comparison_question","topic":"grammar","notes":""}
+{"input":"این سریع است.","target":"در این جمله «سریع» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.","intent":"semantic_analysis","topic":"grammar","notes":""}
+{"input":"این سریع نیست.","target":"در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «سریع بودن» را رد می‌کند.","intent":"negation_analysis","topic":"grammar","notes":""}
+{"input":"سریع یا کند؟","target":"این سؤال بین دو کیفیت متضاد، یعنی «سریع» و «کند»، انتخاب یا مقایسه ایجاد می‌کند.","intent":"comparison_question","topic":"grammar","notes":""}
+{"input":"این روشن است.","target":"در این جمله «روشن» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.","intent":"semantic_analysis","topic":"grammar","notes":""}
+{"input":"این روشن نیست.","target":"در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «روشن بودن» را رد می‌کند.","intent":"negation_analysis","topic":"grammar","notes":""}
+{"input":"روشن یا تاریک؟","target":"این سؤال بین دو کیفیت متضاد، یعنی «روشن» و «تاریک»، انتخاب یا مقایسه ایجاد می‌کند.","intent":"comparison_question","topic":"grammar","notes":""}
+{"input":"این نزدیک است.","target":"در این جمله «نزدیک» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.","intent":"semantic_analysis","topic":"grammar","notes":""}
+{"input":"این نزدیک نیست.","target":"در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «نزدیک بودن» را رد می‌کند.","intent":"negation_analysis","topic":"grammar","notes":""}
+{"input":"نزدیک یا دور؟","target":"این سؤال بین دو کیفیت متضاد، یعنی «نزدیک» و «دور»، انتخاب یا مقایسه ایجاد می‌کند.","intent":"comparison_question","topic":"grammar","notes":""}
+{"input":"این آسان است.","target":"در این جمله «آسان» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.","intent":"semantic_analysis","topic":"grammar","notes":""}
+{"input":"این آسان نیست.","target":"در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «آسان بودن» را رد می‌کند.","intent":"negation_analysis","topic":"grammar","notes":""}
+{"input":"آسان یا سخت؟","target":"این سؤال بین دو کیفیت متضاد، یعنی «آسان» و «سخت»، انتخاب یا مقایسه ایجاد می‌کند.","intent":"comparison_question","topic":"grammar","notes":""}
+{"input":"خثبی","target":"صورت رایج‌تر و درست‌تر این عبارت «خوبی» است؛ سپس باید معنای آن از روی بافت فهمیده شود.","intent":"normalization","topic":"language","notes":"typo=خثبی;normalized=خوبی"}
+{"input":"میخام","target":"صورت رایج‌تر و درست‌تر این عبارت «می‌خوام» است؛ سپس باید معنای آن از روی بافت فهمیده شود.","intent":"normalization","topic":"language","notes":"typo=میخام;normalized=می‌خوام"}
+{"input":"میخوام","target":"صورت رایج‌تر و درست‌تر این عبارت «می‌خوام» است؛ سپس باید معنای آن از روی بافت فهمیده شود.","intent":"normalization","topic":"language","notes":"typo=میخوام;normalized=می‌خوام"}
+{"input":"چخبر","target":"صورت رایج‌تر و درست‌تر این عبارت «چه خبر» است؛ سپس باید معنای آن از روی بافت فهمیده شود.","intent":"normalization","topic":"language","notes":"typo=چخبر;normalized=چه خبر"}
+{"input":"کجاییی","target":"صورت رایج‌تر و درست‌تر این عبارت «کجایی» است؛ سپس باید معنای آن از روی بافت فهمیده شود.","intent":"normalization","topic":"language","notes":"typo=کجاییی;normalized=کجایی"}
+{"input":"مرسیی","target":"صورت رایج‌تر و درست‌تر این عبارت «مرسی» است؛ سپس باید معنای آن از روی بافت فهمیده شود.","intent":"normalization","topic":"language","notes":"typo=مرسیی;normalized=مرسی"}
+{"input":"ممنونم","target":"صورت رایج‌تر و درست‌تر این عبارت «ممنون» است؛ سپس باید معنای آن از روی بافت فهمیده شود.","intent":"normalization","topic":"language","notes":"typo=ممنونم;normalized=ممنون"}
+{"input":"نمیدونم","target":"صورت رایج‌تر و درست‌تر این عبارت «نمی‌دونم» است؛ سپس باید معنای آن از روی بافت فهمیده شود.","intent":"normalization","topic":"language","notes":"typo=نمیدونم;normalized=نمی‌دونم"}
+{"input":"چجوری","target":"صورت رایج‌تر و درست‌تر این عبارت «چطور» است؛ سپس باید معنای آن از روی بافت فهمیده شود.","intent":"normalization","topic":"language","notes":"typo=چجوری;normalized=چطور"}
+{"input":"چطوری","target":"صورت رایج‌تر و درست‌تر این عبارت «چطور» است؛ سپس باید معنای آن از روی بافت فهمیده شود.","intent":"normalization","topic":"language","notes":"typo=چطوری;normalized=چطور"}
+{"input":"salam","target":"فینگلیش به «سلام» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=salam;target=سلام"}
+{"input":"khubi","target":"فینگلیش به «خوبی» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=khubi;target=خوبی"}
+{"input":"chetori","target":"فینگلیش به «چطوری» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=chetori;target=چطوری"}
+{"input":"che khabar","target":"فینگلیش به «چه خبر» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=che khabar;target=چه خبر"}
+{"input":"mamnoon","target":"فینگلیش به «ممنون» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=mamnoon;target=ممنون"}
+{"input":"merci","target":"فینگلیش به «مرسی» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=merci;target=مرسی"}
+{"input":"mikham","target":"فینگلیش به «می‌خوام» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=mikham;target=می‌خوام"}
+{"input":"nemikham","target":"فینگلیش به «نمی‌خوام» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=nemikham;target=نمی‌خوام"}
+{"input":"komakam mikoni","target":"فینگلیش به «کمکم می‌کنی» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=komakam mikoni;target=کمکم می‌کنی"}
+{"input":"kojaei","target":"فینگلیش به «کجایی» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=kojaei;target=کجایی"}
+{"input":"chera","target":"فینگلیش به «چرا» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=chera;target=چرا"}
+{"input":"chejuri","target":"فینگلیش به «چجوری» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=chejuri;target=چجوری"}
+{"input":"emrooz","target":"فینگلیش به «امروز» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=emrooz;target=امروز"}
+{"input":"farda","target":"فینگلیش به «فردا» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=farda;target=فردا"}
+{"input":"dirooz","target":"فینگلیش به «دیروز» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.","intent":"finglish_normalization","topic":"language","notes":"source=dirooz;target=دیروز"}
+{"input":"آب چیست؟","target":"آب یک ترکیب شیمیایی با فرمول H₂O است.","intent":"knowledge","topic":"science","notes":""}
+{"input":"خورشید چیست؟","target":"خورشید یک ستاره در مرکز منظومهٔ شمسی است.","intent":"knowledge","topic":"astronomy","notes":""}
+{"input":"ماه چیست؟","target":"ماه قمر طبیعی زمین است.","intent":"knowledge","topic":"astronomy","notes":""}
+{"input":"اکسیژن چیست؟","target":"اکسیژن یک عنصر شیمیایی با نماد O و عدد اتمی ۸ است.","intent":"knowledge","topic":"chemistry","notes":""}
+{"input":"کربن چیست؟","target":"کربن عنصری شیمیایی با نماد C و عدد اتمی ۶ است.","intent":"knowledge","topic":"chemistry","notes":""}
+{"input":"پاریس پایتخت کدام کشور است؟","target":"پاریس پایتخت فرانسه است.","intent":"knowledge","topic":"geography","notes":""}
+{"input":"آنکارا پایتخت کدام کشور است؟","target":"آنکارا پایتخت ترکیه است.","intent":"knowledge","topic":"geography","notes":""}
+{"input":"تهران پایتخت کدام کشور است؟","target":"تهران پایتخت ایران است.","intent":"knowledge","topic":"geography","notes":""}
+{"input":"ژاپن در کدام قاره است؟","target":"ژاپن در شرق آسیا قرار دارد.","intent":"knowledge","topic":"geography","notes":""}
+{"input":"مغز چه کاری انجام می‌دهد؟","target":"مغز مرکز اصلی پردازش اطلاعات و کنترل بسیاری از فعالیت‌های بدن است.","intent":"knowledge","topic":"biology","notes":""}
+{"input":"قلب چه کاری انجام می‌دهد؟","target":"قلب خون را در دستگاه گردش خون پمپاژ می‌کند.","intent":"knowledge","topic":"biology","notes":""}
+{"input":"اینترنت چیست؟","target":"اینترنت شبکه‌ای جهانی از شبکه‌های به‌هم‌پیوسته است که دستگاه‌ها و سامانه‌ها را به هم متصل می‌کند.","intent":"knowledge","topic":"computing","notes":""}
+{"input":"مرورگر چیست؟","target":"مرورگر نرم‌افزاری برای دسترسی و نمایش منابع وب است.","intent":"knowledge","topic":"computing","notes":""}
+{"input":"الگوریتم چیست؟","target":"الگوریتم مجموعه‌ای از مراحل مشخص برای حل یک مسئله یا انجام یک کار است.","intent":"knowledge","topic":"computing","notes":""}
+{"input":"داده چیست؟","target":"داده نمایش قابل پردازشِ اطلاعات، اندازه‌گیری‌ها یا واقعیت‌هاست.","intent":"knowledge","topic":"computing","notes":""}
+{"input":"مدل زبانی چیست؟","target":"مدل زبانی سامانه‌ای است که الگوهای زبان را یاد می‌گیرد و برای تحلیل یا تولید متن از آن‌ها استفاده می‌کند.","intent":"knowledge","topic":"ai","notes":""}
+{"input":"آموزش مدل یعنی چه؟","target":"آموزش مدل یعنی تنظیم پارامترهای آن با استفاده از داده و یک هدف یادگیری تا الگوهای موردنظر را بهتر بیاموزد.","intent":"knowledge","topic":"ai","notes":""}
+{"input":"Transformer چیست؟","target":"Transformer معماری شبکهٔ عصبی است که از سازوکار توجه برای پردازش وابستگی‌های بین توکن‌ها استفاده می‌کند.","intent":"knowledge","topic":"ai","notes":""}
+{"input":"توکن چیست؟","target":"توکن واحدی از متن است که مدل آن را به یک شناسهٔ قابل پردازش تبدیل می‌کند.","intent":"knowledge","topic":"ai","notes":""}
+{"input":"احتمال چیست؟","target":"احتمال عددی برای بیان میزان امکان رخ دادن یک رویداد است و معمولاً بین صفر و یک قرار می‌گیرد.","intent":"knowledge","topic":"math","notes":""}
