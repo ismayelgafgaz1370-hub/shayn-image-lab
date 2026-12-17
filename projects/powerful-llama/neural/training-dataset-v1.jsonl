@@ -1,0 +1,80 @@
+{"id":"fa-0001","text":"سلام","intent":"greeting","meaning":"احوالپرسی و آغاز گفتگو","response_goal":"پاسخ کوتاه و طبیعی به احوالپرسی"}
+{"id":"fa-0002","text":"سلام عشقم","intent":"greeting_affectionate","meaning":"احوالپرسی با لحن صمیمی و محبت‌آمیز","response_goal":"پاسخ صمیمی بدون تکرار ثابت"}
+{"id":"fa-0003","text":"خوبی؟","intent":"question_state","meaning":"پرسش درباره وضعیت مخاطب","subject":"مخاطب","predicate":"خوب بودن","speech_act":"question"}
+{"id":"fa-0004","text":"خوبم","intent":"state","meaning":"بیان وضعیت خوب گوینده","subject":"گوینده","predicate":"خوب بودن","speech_act":"statement"}
+{"id":"fa-0005","text":"چه خبر؟","intent":"social_question","meaning":"پرسش باز درباره وضعیت یا رویدادهای تازه","speech_act":"question"}
+{"id":"fa-0006","text":"کجایی؟","intent":"location_question","meaning":"پرسش درباره مکان مخاطب","speech_act":"question"}
+{"id":"fa-0007","text":"امشب حوصله ندارم","intent":"state","meaning":"بیان نداشتن انرژی یا میل برای فعالیت در زمان امشب","subject":"گوینده","time":"امشب","negation":true}
+{"id":"fa-0008","text":"می‌خوام تنها باشم","intent":"desire","meaning":"بیان خواستِ تنها بودن","subject":"گوینده","desired_state":"تنها بودن"}
+{"id":"fa-0009","text":"من خسته‌ام","intent":"state","meaning":"بیان خستگی گوینده","subject":"گوینده","predicate":"خسته بودن"}
+{"id":"fa-0010","text":"من خوشحالم","intent":"state","meaning":"بیان خوشحالی گوینده","subject":"گوینده","predicate":"خوشحال بودن"}
+{"id":"fa-0011","text":"من ناراحتم","intent":"state","meaning":"بیان ناراحتی گوینده","subject":"گوینده","predicate":"ناراحت بودن"}
+{"id":"fa-0012","text":"کمکم می‌کنی؟","intent":"request","meaning":"درخواست کمک از مخاطب","speech_act":"request"}
+{"id":"fa-0013","text":"لطفاً بررسی کن","intent":"request","meaning":"درخواست انجام بررسی","speech_act":"request","action":"بررسی کردن"}
+{"id":"fa-0014","text":"این یعنی چی؟","intent":"meaning_question","meaning":"پرسش درباره معنای یک واژه یا عبارت","speech_act":"question"}
+{"id":"fa-0015","text":"چرا آسمان آبی است؟","intent":"why_question","meaning":"پرسش درباره علت آبی دیده شدن آسمان","speech_act":"question","topic":"آسمان"}
+{"id":"fa-0016","text":"چطور این کار را انجام بدهم؟","intent":"how_question","meaning":"پرسش درباره روش انجام کار","speech_act":"question"}
+{"id":"fa-0017","text":"کی می‌آیی؟","intent":"when_question","meaning":"پرسش درباره زمان آمدن مخاطب","speech_act":"question"}
+{"id":"fa-0018","text":"کجا برم؟","intent":"where_question","meaning":"پرسش درباره مکان مناسب برای رفتن","speech_act":"question"}
+{"id":"fa-0019","text":"چند تا سیب دارم","intent":"count_statement","meaning":"بیان تعداد سیب‌های در اختیار گوینده","quantity":3,"object":"سیب"}
+{"id":"fa-0020","text":"سه تا سیب دارم","intent":"count_statement","meaning":"بیان داشتن سه سیب","quantity":3,"object":"سیب"}
+{"id":"fa-0021","text":"اگر باران بیاید، بیرون نمی‌روم","intent":"conditional","meaning":"شرط بارش باران و پیامد نرفتن به بیرون","condition":"باران آمدن","consequence":"بیرون نرفتن","negation":true}
+{"id":"fa-0022","text":"امروز هوا آفتابی است","intent":"observation","meaning":"بیان وضعیت هوای امروز","time":"امروز","topic":"هوا"}
+{"id":"fa-0023","text":"دیروز باران می‌آمد","intent":"past_observation","meaning":"گزارش بارش باران در گذشته","time":"دیروز","topic":"هوا"}
+{"id":"fa-0024","text":"فردا به خانه می‌روم","intent":"future_plan","meaning":"بیان برنامه رفتن به خانه در آینده","time":"فردا","action":"رفتن","destination":"خانه"}
+{"id":"fa-0025","text":"امروز چه روزی است؟","intent":"date_question","meaning":"پرسش درباره روز جاری","time":"امروز"}
+{"id":"fa-0026","text":"فردا چه روزی است؟","intent":"relative_date_question","meaning":"پرسش درباره روز بعد از امروز","time":"فردا"}
+{"id":"fa-0027","text":"دیروز چه روزی بود؟","intent":"relative_date_question","meaning":"پرسش درباره روز قبل از امروز","time":"دیروز"}
+{"id":"fa-0028","text":"من تهران زندگی می‌کنم","intent":"location_statement","meaning":"بیان محل زندگی گوینده","subject":"گوینده","location":"تهران"}
+{"id":"fa-0029","text":"تهران پایتخت ایران است","intent":"fact","meaning":"رابطه پایتختی میان تهران و ایران","subject":"تهران","relation":"capital_of","object":"ایران"}
+{"id":"fa-0030","text":"پایتخت فرانسه چیست؟","intent":"fact_question","meaning":"پرسش درباره پایتخت فرانسه","subject":"فرانسه","relation":"capital_of"}
+{"id":"fa-0031","text":"پاریس پایتخت فرانسه است","intent":"fact","meaning":"رابطه پایتختی میان پاریس و فرانسه","subject":"پاریس","relation":"capital_of","object":"فرانسه"}
+{"id":"fa-0032","text":"آب در فشار معمولی در صد درجه سانتی‌گراد می‌جوشد","intent":"science_fact","meaning":"بیان دمای جوش آب در فشار معمولی","topic":"آب"}
+{"id":"fa-0033","text":"زمین به دور خورشید می‌گردد","intent":"science_fact","meaning":"بیان حرکت مداری زمین پیرامون خورشید","subject":"زمین","relation":"orbits","object":"خورشید"}
+{"id":"fa-0034","text":"ماه به دور زمین می‌گردد","intent":"science_fact","meaning":"بیان حرکت مداری ماه پیرامون زمین","subject":"ماه","relation":"orbits","object":"زمین"}
+{"id":"fa-0035","text":"نور خورشید برای رسیدن به زمین به زمان نیاز دارد","intent":"science_fact","meaning":"بیان محدود بودن سرعت انتقال نور","topic":"نور"}
+{"id":"fa-0036","text":"چرا شب آسمان آبی نیست؟","intent":"why_question","meaning":"پرسش درباره تفاوت ظاهر آسمان در شب","topic":"آسمان"}
+{"id":"fa-0037","text":"نه، من این را نگفتم","intent":"correction","meaning":"رد نسبت دادن گفته‌ای به گوینده","negation":true}
+{"id":"fa-0038","text":"منظورم این نبود","intent":"correction","meaning":"اصلاح منظور قبلی گوینده","negation":true}
+{"id":"fa-0039","text":"نه، سؤال نپرسیدم","intent":"correction","meaning":"رد کردن فرض اینکه گوینده سؤال پرسیده است","negation":true}
+{"id":"fa-0040","text":"منظورم را فهمیدی؟","intent":"understanding_question","meaning":"پرسش درباره درک منظور گوینده"}
+{"id":"fa-0041","text":"آره، فهمیدم","intent":"confirmation","meaning":"تأیید فهمیدن"}
+{"id":"fa-0042","text":"نه، نفهمیدی","intent":"correction","meaning":"رد کردن ادعای فهم درست"}
+{"id":"fa-0043","text":"این بهتر از آن است","intent":"comparison","meaning":"مقایسه دو چیز و برتری اولی","relation":"better_than"}
+{"id":"fa-0044","text":"علی از رضا بزرگ‌تر است","intent":"comparison","meaning":"مقایسه سن یا اندازه علی و رضا","relation":"greater_than"}
+{"id":"fa-0045","text":"اگر وقت داشته باشم، مطالعه می‌کنم","intent":"conditional","meaning":"مطالعه به عنوان پیامد داشتن وقت","condition":"وقت داشتن","consequence":"مطالعه کردن"}
+{"id":"fa-0046","text":"چون خسته بودم، خوابیدم","intent":"causal","meaning":"خستگی به عنوان علت خوابیدن","cause":"خسته بودن","effect":"خوابیدن"}
+{"id":"fa-0047","text":"اما باران شروع شد","intent":"contrast_or_continuation","meaning":"ادامه یا تضاد با گفتار قبلی","connector":"اما"}
+{"id":"fa-0048","text":"پس باید صبر کنیم","intent":"inference","meaning":"نتیجه‌گیری از اطلاعات قبلی","connector":"پس","conclusion":"صبر کردن"}
+{"id":"fa-0049","text":"من امروز به بازار رفتم و نان خریدم","intent":"multi_action","meaning":"دو رویداد پیوسته در گذشته","actions":["رفتن","خریدن"]}
+{"id":"fa-0050","text":"اول غذا خوردم، بعد خوابیدم","intent":"sequence","meaning":"ترتیب زمانی دو رویداد","order":["غذا خوردن","خوابیدن"]}
+{"id":"fa-0051","text":"سلام، خوبی؟","intent":"greeting_plus_question","meaning":"آغاز گفتگو همراه با پرسش وضعیت مخاطب"}
+{"id":"fa-0052","text":"ممنون","intent":"thanks","meaning":"تشکر"}
+{"id":"fa-0053","text":"مرسی","intent":"thanks","meaning":"تشکر محاوره‌ای"}
+{"id":"fa-0054","text":"خواهش می‌کنم","intent":"politeness","meaning":"پاسخ به تشکر"}
+{"id":"fa-0055","text":"آره","intent":"affirmation","meaning":"تأیید"}
+{"id":"fa-0056","text":"بله","intent":"affirmation","meaning":"تأیید رسمی"}
+{"id":"fa-0057","text":"نه","intent":"negation","meaning":"رد یا نفی"}
+{"id":"fa-0058","text":"نمی‌دانم","intent":"uncertainty","meaning":"بیان ندانستن"}
+{"id":"fa-0059","text":"نمی‌توانم این کار را انجام بدهم","intent":"ability_negation","meaning":"بیان ناتوانی در انجام کار","negation":true}
+{"id":"fa-0060","text":"می‌توانم این کار را انجام بدهم","intent":"ability","meaning":"بیان توانایی انجام کار"}
+{"id":"fa-0061","text":"می‌خواهم یاد بگیرم","intent":"desire","meaning":"بیان میل به یادگیری"}
+{"id":"fa-0062","text":"دوستت دارم","intent":"affection","meaning":"بیان محبت به مخاطب"}
+{"id":"fa-0063","text":"از این کار متنفرم","intent":"negative_preference","meaning":"بیان بیزاری از یک کار"}
+{"id":"fa-0064","text":"این کتاب را خواندم","intent":"past_action","meaning":"بیان انجام خواندن کتاب در گذشته","action":"خواندن"}
+{"id":"fa-0065","text":"این کتاب را می‌خوانم","intent":"present_action","meaning":"بیان خواندن کتاب در زمان حال","action":"خواندن"}
+{"id":"fa-0066","text":"این کتاب را خواهم خواند","intent":"future_action","meaning":"بیان برنامه یا عمل خواندن کتاب در آینده","action":"خواندن"}
+{"id":"fa-0067","text":"کتاب را نخواندم","intent":"past_negation","meaning":"بیان انجام ندادن خواندن کتاب","action":"خواندن","negation":true}
+{"id":"fa-0068","text":"کتاب‌ها روی میز هستند","intent":"plural_state","meaning":"بیان وضعیت چند کتاب","number":"plural","location":"میز"}
+{"id":"fa-0069","text":"کتاب روی میز است","intent":"location_statement","meaning":"بیان مکان کتاب","location":"میز"}
+{"id":"fa-0070","text":"مرد خوب به دیگران کمک می‌کند","intent":"general_statement","meaning":"بیان یک گزاره درباره رفتار فرد خوب","subject":"مرد خوب","action":"کمک کردن"}
+{"id":"fa-0071","text":"کلمه «خوب» می‌تواند برای توصیف کیفیت یا حال استفاده شود","intent":"lexical_knowledge","meaning":"چندکاربردی بودن واژه خوب","word":"خوب"}
+{"id":"fa-0072","text":"سریع یعنی با سرعت زیاد","intent":"definition","meaning":"تعریف واژه سریع","word":"سریع"}
+{"id":"fa-0073","text":"مخالف گرم، سرد است","intent":"antonym","meaning":"رابطه متضاد میان گرم و سرد"}
+{"id":"fa-0074","text":"هم‌معنی شاد، خوشحال است","intent":"synonym","meaning":"رابطه هم‌معنایی میان شاد و خوشحال"}
+{"id":"fa-0075","text":"خونه شکل محاوره‌ای خانه است","intent":"colloquial_normalization","meaning":"نرمال‌سازی واژه محاوره‌ای خانه"}
+{"id":"fa-0076","text":"می‌خوام شکل محاوره‌ای می‌خواهم است","intent":"colloquial_normalization","meaning":"نرمال‌سازی فعل محاوره‌ای"}
+{"id":"fa-0077","text":"نمیدونم شکل استاندارد نمی‌دانم است","intent":"typo_normalization","meaning":"اصلاح فاصله و شکل نوشتاری"}
+{"id":"fa-0078","text":"khubi؟","intent":"finglish","meaning":"شکل لاتین‌نویس فارسی برای «خوبی؟»","normalized":"خوبی؟"}
+{"id":"fa-0079","text":"chetori","intent":"finglish","meaning":"شکل لاتین‌نویس فارسی برای «چطوری»","normalized":"چطوری"}
+{"id":"fa-0080","text":"chek kon","intent":"finglish","meaning":"شکل لاتین‌نویس فارسی برای «چک کن»","normalized":"چک کن"}
