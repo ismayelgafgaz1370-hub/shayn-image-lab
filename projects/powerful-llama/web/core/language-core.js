@@ -1,7 +1,7 @@
 /* Powerful Language Engine — Unified Core */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const VERSION="0.5.1";
+const VERSION="0.5.2";
 const F={"salam":"سلام","salamti":"سلامتی","khubi":"خوبی","khobi":"خوبی","chetori":"چطوری","kojayi":"کجایی","che khabar":"چه خبر","chikhabar":"چه خبر","chikar mikoni":"چیکار می‌کنی","man":"من","to":"تو","tu":"تو","ma":"ما","shoma":"شما","oon":"اون","on":"اون","in":"این","esmam":"اسمم","kiam":"کی‌ام","kim":"کیم","chi":"چی","che":"چه","chera":"چرا","chejuri":"چه‌جوری","chejori":"چه‌جوری","mitooni":"می‌تونی","mitoni":"می‌تونی","mikham":"می‌خوام","nemikham":"نمی‌خوام","merci":"مرسی","merc":"مرسی","mamnoon":"ممنون","ok":"اوکی","are":"آره","na":"نه","bale":"بله","lotfan":"لطفاً","farda":"فردا","emrooz":"امروز","alan":"الان","gheymat":"قیمت","dollar":"دلار","toman":"تومان","khobe":"خوبه","khoob":"خوب","chek":"چک","dorost":"درست","kon":"کن","mikonam":"می‌کنم","mikoni":"می‌کنی","mishe":"می‌شه","nemishe":"نمی‌شه","nemidoonam":"نمی‌دونم","fadat":"فدات","eshgh":"عشق"};
 function normalize(s){let x=String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ـ]/g,"");const d={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};for(const[a,b]of Object.entries(d))x=x.replaceAll(a,b);for(const[k,v]of Object.entries(F).sort((a,b)=>b[0].length-a[0].length)){const e=k.replace(/[.*+?^{}()|[\]\\]/g,"\\$&");x=x.replace(new RegExp("(^|\\s)"+e+"(?=\\s|$)","gi"),"$1"+v)}return x.replace(/[\u200c\u200f\u202a-\u202e]/g," ").replace(/\s+/g," ").replace(/ ?، ?/g,"، ").replace(/ ?([؟!?])/g,"$1").trim()}
 function clean(s){return normalize(s).replace(/[!؟?.,؛:]+$/g,"").trim()} function tokens(s){return clean(s).split(/[^\p{L}\p{N}_]+/u).filter(Boolean)}
@@ -43,8 +43,8 @@ function compose(a,st){if(st.register==="casual"){a=a.replace(/اگر/g,"اگه"
 function wordCompose(intent,st,memory){
 const pool={
 wellbeing:{open:["خوبم","خوبم که","فعلاً خوبم"],address:["رفیق","عزیزم"],middle:["مرسی که پرسیدی","ممنون که پرسیدی","دمت گرم که پرسیدی"],close:["تو چطوری؟","تو خوبی؟","خودت چطوری؟"]},
-greeting:{open:["سلام","سلام و علیک","درود"],address:["داش","رفیق","عزیزم"],middle:["خوش اومدی","چه خبر","خوبی"],close:["تو چطوری؟","چه خبر ازت؟",""]},
-thanks:{open:["خواهش می‌کنم","قربونت","فدات"],address:["داش","رفیق","عزیزم"],middle:["مرسی که گفتی","در خدمتم","چیزی نیست"],close:["❤️","😄",""]}
+greeting:{open:["سلام","سلام و علیک","درود"],address:["رفیق","عزیزم"],middle:["خوش اومدی","چه خبر","خوبی"],close:["تو چطوری؟","چه خبر ازت؟",""]},
+thanks:{open:["خواهش می‌کنم","قربونت","فدات"],address:["رفیق","عزیزم"],middle:["مرسی که گفتی","در خدمتم","چیزی نیست"],close:["❤️","😄",""]}
 };
 const p=pool[intent];if(!p)return null;
 const used=(memory||[]).filter(x=>x.role==="assistant").map(x=>clean(x.text));
