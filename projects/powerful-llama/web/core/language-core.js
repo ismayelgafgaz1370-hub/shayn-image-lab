@@ -1,7 +1,7 @@
 /* Powerful Language Engine — Unified Core */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const VERSION="1.1.0";
+const VERSION="1.2.0";
 const PersianLexicon=(typeof globalThis!=="undefined"&&globalThis.PowerfulPersianLexicon)?globalThis.PowerfulPersianLexicon:null;
 function lexicalEntry(w){if(!PersianLexicon)return null;const q=clean(w);return PersianLexicon.entries.find(e=>e.word===q)||PersianLexicon.entries.find(e=>e.synonyms&&e.synonyms.includes(q))||null}
 function morphologicalAnalysis(w){const q=clean(w),m=PersianLexicon&&PersianLexicon.morphology;if(!m)return{surface:q,base:q,prefixes:[],suffixes:[],features:[]};let base=q,prefixes=[],suffixes=[];for(const p of [...m.prefixes].sort((a,b)=>b.length-a.length))if(base.startsWith(p)&&base.length>p.length+1){prefixes.push(p);base=base.slice(p.length);break}for(const s of [...m.suffixes].sort((a,b)=>b.length-a.length))if(base.endsWith(s)&&base.length>s.length+1){suffixes.push(s);base=base.slice(0,-s.length);break}const e=lexicalEntry(base)||lexicalEntry(q);return{surface:q,base:e?e.word:base,prefixes,suffixes,features:[...(prefixes.some(x=>m.verbPrefixes.includes(x))?["verb-prefix"]:[]),...(suffixes.some(x=>m.plural.includes(x))?["plural"]:[]),...(suffixes.some(x=>m.comparative.includes(x))?["comparison"]:[])]}}
@@ -71,6 +71,7 @@ return{
  desire:["می‌خوام","میخوام","می‌خواهم","میخواهم","می‌خوام که"],
  solitude:["تنها","تنهایی","تنها باشم","تنها بودن"],
  thanks:["مرسی","ممنون","متشکرم","دمت گرم","فدات"],
+ affectionStatement:["دوست دارم","دوستت دارم","عاشقتم","عاشق توام","عاشق تو هستم","خیلی دوستت دارم"],
  greeting:["سلام","درود","صبح بخیر","شب بخیر"]
 };
 }
@@ -87,6 +88,7 @@ const denialAct=/^(?:نه|نخیر|اصلاً|ابداً)\\b/.test(n);
 const meaning={tokens:lex,speechAct:wellbeing?"wellbeing":has("question")?"question":has("greeting")?"greeting":has("thanks")?"thanks":has("address")?"address":"statement",address:has("address"),affection:has("affection"),mood:has("mood")||has("lowMood")||has("positiveMood"),moodPolarity:has("lowMood")?"negative":has("positiveMood")?"positive":"unknown",negation:has("negative"),time:ts.find(x=>semanticLexicon().temporal.includes(x))||null,challenge,correction,denialAct};
 if(challenge||correction)meaning.speechAct="correction";
 if(meaning.address&&ts.length<=3)meaning.speechAct="address";
+if(has("affectionStatement")){meaning.speechAct="affection_statement";meaning.affection=true;meaning.target="you";}
 if(has("desire"))meaning.speechAct="desire";
 if(has("solitude")&&has("desire"))meaning.speechAct="desire_solitude";
 if(meaning.mood&&meaning.speechAct==="statement")meaning.speechAct="mood_statement";
@@ -101,13 +103,15 @@ mood_positive:[["خوبه","خوشحالم حالت خوبه."],["چه خوب","
 greeting:[["سلام","خوش اومدی."],["سلام","چه خبر؟"],["درود","خوشحالم می‌بینمت."]],
 thanks:[["خواهش می‌کنم","قربونت."],["خواهش می‌کنم","در خدمتم."]],
 desire_solitude:[["باشه عزیزم","اگه می‌خوای تنها باشی، بهت فضا می‌دم."],["باشه","اگه الان تنهایی می‌خوای، مزاحمت نمی‌شم؛ هر وقت خواستی من اینجام."]],
-desire:[["باشه","بگو دقیقاً چی می‌خوای تا با هم پیش بریم."],["حتماً","بذار منظورت رو از همین حرفت دربیارم."]]
+desire:[["باشه","بگو دقیقاً چی می‌خوای تا با هم پیش بریم."],["حتماً","بذار منظورت رو از همین حرفت دربیارم."]],
+affection_statement:[["منم","از شنیدن این حرفت خوشحال شدم."],["می‌فهمم","حست رو گرفتم؛ محبتت برام ارزشمنده."],["چه خوب","منم از این صمیمیت خوشحال می‌شم."]]
 };
 let key=meaning.speechAct;
 if(key==="address"||meaning.affection)key="address";
 else if(key==="mood_statement")key=meaning.moodPolarity==="negative"?"mood_negative":"mood_positive";
 else if(key==="desire_solitude")key="desire_solitude";
 else if(key==="desire")key="desire";
+else if(key==="affection_statement")key="affection_statement";
 const candidates=(pools[key]||[]).map(parts=>compose(parts.join("، "),style)).filter(x=>!used.has(clean(x)));
 return candidates.length?candidates[(memory||[]).length%candidates.length]:null;
 }
@@ -176,7 +180,7 @@ if(!a){const pk=previousKnowledge(original,memory);if(pk){a=pk.answer;source="co
 if(!a&&/^(?:اون|این|همون|همین|این موضوع|اون موضوع)\s*(?:چیه|چی بود|چطور|چطوره)?$/.test(n)&&frame.previousUser)a="اگه منظورت حرف قبلیه، به «"+frame.previousUser+"» برمی‌گردم؛ دقیقاً بگو کدوم بخشش رو می‌خوای.";
 if(!a&&/^(?:چرا|چطور|چه جوری|چجوری)\s+(?:این|اون|همین|اونطوری|اینطوری)/.test(n)&&frame.previousUser)a="این رو به حرف قبلیت وصل می‌کنم: «"+frame.previousUser+"». حالا علت یا روشش رو از همین زمینه بررسی می‌کنم.";
 if(!a&&/^نه\b/.test(n))a="باشه، پس گزاره قبلی رو رد کردی؛ حرف جدیدت رو مبنا می‌گیرم.";
-if(!a){const sm=semanticMeaning(n);if(sm.speechAct==="address"||sm.affection||sm.speechAct==="mood_statement"||sm.speechAct==="desire"||sm.speechAct==="desire_solitude"){const generated=semanticCompose(sm,frame.style,memory);if(generated)a=generated;}}
+if(!a){const sm=semanticMeaning(n);if(sm.speechAct==="address"||sm.affection||sm.speechAct==="mood_statement"||sm.speechAct==="affection_statement"||sm.speechAct==="desire"||sm.speechAct==="desire_solitude"){const generated=semanticCompose(sm,frame.style,memory);if(generated)a=generated;}}
 if(!a && frame.previousAssistant && frame.semantic.speechAct==="question" && frame.semantic.denialAct){
  a="باشه، سؤال قبلی رو کنار می‌ذارم و به حرف اصلی خودت توجه می‌کنم.";
 }
