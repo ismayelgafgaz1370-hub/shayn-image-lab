@@ -45,7 +45,15 @@ for(const e of memory||[]){
 }
 return out;
 }
-function intent(n){if(/^(سلام|درود|صبح بخیر|شب بخیر|سلامتی|خسته نباشی)/.test(n))return"greeting";if(/^(ممنون|مرسی|متشکرم|دمت گرم|فدات)/.test(n))return"thanks";if(/(?:^|\s)(?:خوبی|چطوری|چه طوری|حالت چطوره|اوضاعت چطوره|اوضاعت خوبه|حال و احوالت چطوره|چه خبر ازت)(?:\s|[؟?!]|$)/.test(n)||/^(?:حالت|اوضاعت|حال و احوالت)\s+(?:چطوره|چطوری|خوبه|خوب هست|چه طوره)/.test(n))return"wellbeing";if(/^(عشق|عزیزم|نفسم|گلم|جونم|رفیق|داداش|داش)$/.test(n))return"affection";if(/^(چرا|به چه دلیل)/.test(n))return"why";if(/^(چطور|چه جوری|چجوری)/.test(n))return"how";if(/^(چی|چه چیزی|چیه|کدوم|کدام)/.test(n))return"what";if(/^(کجا|کجاست|کجایی)/.test(n))return"where";if(/^(کی|چه زمانی|چه موقع)/.test(n))return"when";if(/\?$/.test(n)||/^(آیا|میشه|می‌شه)/.test(n))return"question";if(/^(من|اسمم|نامم)/.test(n))return"self";return"statement"}
+function wellbeingQuestion(n){
+ const ts=tokens(n);
+ const status=new Set(["حال","حالت","اوضاع","وضع","وضعیت","احوال","احوالت","شرایط"]);
+ const ask=new Set(["چطوره","چطوری","چه‌طوری","چه‌جوری","چه‌طور","چه‌طوره","خوبه","خوبی","خوب هستی","خوب هست"]);
+ const hasStatus=ts.some(x=>status.has(x)||x.startsWith("حال")||x.startsWith("اوضاع")||x.startsWith("احوال"));
+ const hasAsk=ts.some(x=>ask.has(x)||x.startsWith("چطور")||x.startsWith("چه‌طور")||x.startsWith("چه‌جور")||x==="خوبی");
+ return (hasStatus&&hasAsk)||ts.includes("خوبی")||ts.includes("چطوری")||ts.includes("چه‌طوری")||ts.includes("چه‌جوری");
+}
+function intent(n){if(/^(سلام|درود|صبح بخیر|شب بخیر|سلامتی|خسته نباشی)/.test(n))return"greeting";if(/^(ممنون|مرسی|متشکرم|دمت گرم|فدات)/.test(n))return"thanks";if(wellbeingQuestion(n))return"wellbeing";if(/^(عشق|عزیزم|نفسم|گلم|جونم|رفیق|داداش|داش)$/.test(n))return"affection";if(/^(چرا|به چه دلیل)/.test(n))return"why";if(/^(چطور|چه جوری|چجوری)/.test(n))return"how";if(/^(چی|چه چیزی|چیه|کدوم|کدام)/.test(n))return"what";if(/^(کجا|کجاست|کجایی)/.test(n))return"where";if(/^(کی|چه زمانی|چه موقع)/.test(n))return"when";if(/\?$/.test(n)||/^(آیا|میشه|می‌شه)/.test(n))return"question";if(/^(من|اسمم|نامم)/.test(n))return"self";return"statement"}
 function topic(n){const stop=new Set(["من","تو","ما","شما","این","اون","که","را","رو","به","از","در","برای","با","چی","چه","چرا","چطور","کجا","کی","آیا","است","هست","هستم","می","کنم"]);return tokens(n).filter(x=>!stop.has(x)).sort((a,b)=>b.length-a.length)[0]||null}
 function style(memory){const n=normalize((memory||[]).filter(x=>x.role==="user").map(x=>x.text).join(" "));return{register:/(داداش|داش|عشقم|نفسم|گلم|رفیق|دمت گرم|فدات)/.test(n)?"casual":"neutral",warmth:/(عشقم|نفسم|گلم|جونم|عزیزم|فدات|قربونت)/.test(n)?2:0}}
 function compose(a,st){if(st.register==="casual"){a=a.replace(/اگر/g,"اگه").replace(/می‌توانم/g,"می‌تونم").replace(/می‌توانیم/g,"می‌تونیم").replace(/درباره/g,"راجع به");if(st.warmth>=2&&!/[❤️😊😄]/.test(a))a+=" ❤️"}return a}
@@ -72,11 +80,11 @@ for(const [role,items] of Object.entries(L))if(items.some(x=>x===w||w.includes(x
 return{word:w,roles};
 }
 function semanticMeaning(n){
-const ts=tokens(n),lex=ts.map(lexeme),rich=lexicalAnalysis(n),has=r=>lex.some(x=>x.roles.includes(r));
+const ts=tokens(n),lex=ts.map(lexeme),rich=lexicalAnalysis(n),has=r=>lex.some(x=>x.roles.includes(r)),wellbeing=wellbeingQuestion(n);
 const challenge=/^(?:مگه|مگر)\b/.test(n)||/\b(?:من)\s+(?:پرسیدم|گفتم|خواستم|نگفتم|نپرسیدم)\b/.test(n);
 const correction=/\b(?:اشتباه|غلط|درست نیست|منظورم این نبود|نپرسیدم|نگفتم|نخواستم)\b/.test(n);
 const denialAct=/^(?:نه|نخیر|اصلاً|ابداً)\\b/.test(n);
-const meaning={tokens:lex,speechAct:has("question")?"question":has("greeting")?"greeting":has("thanks")?"thanks":has("address")?"address":"statement",address:has("address"),affection:has("affection"),mood:has("mood")||has("lowMood")||has("positiveMood"),moodPolarity:has("lowMood")?"negative":has("positiveMood")?"positive":"unknown",negation:has("negative"),time:ts.find(x=>semanticLexicon().temporal.includes(x))||null,challenge,correction,denialAct};
+const meaning={tokens:lex,speechAct:wellbeing?"wellbeing":has("question")?"question":has("greeting")?"greeting":has("thanks")?"thanks":has("address")?"address":"statement",address:has("address"),affection:has("affection"),mood:has("mood")||has("lowMood")||has("positiveMood"),moodPolarity:has("lowMood")?"negative":has("positiveMood")?"positive":"unknown",negation:has("negative"),time:ts.find(x=>semanticLexicon().temporal.includes(x))||null,challenge,correction,denialAct};
 if(challenge||correction)meaning.speechAct="correction";
 if(meaning.address&&ts.length<=3)meaning.speechAct="address";
 if(has("desire"))meaning.speechAct="desire";
