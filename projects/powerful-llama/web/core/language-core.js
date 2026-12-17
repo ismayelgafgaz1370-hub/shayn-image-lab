@@ -1,7 +1,7 @@
 /* Powerful Language Engine — Unified Core */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const VERSION="0.7.0";
+const VERSION="0.7.1";
 const F={"salam":"سلام","salamti":"سلامتی","khubi":"خوبی","khobi":"خوبی","chetori":"چطوری","kojayi":"کجایی","che khabar":"چه خبر","chikhabar":"چه خبر","chikar mikoni":"چیکار می‌کنی","man":"من","to":"تو","tu":"تو","ma":"ما","shoma":"شما","oon":"اون","on":"اون","in":"این","esmam":"اسمم","kiam":"کی‌ام","kim":"کیم","chi":"چی","che":"چه","chera":"چرا","chejuri":"چه‌جوری","chejori":"چه‌جوری","mitooni":"می‌تونی","mitoni":"می‌تونی","mikham":"می‌خوام","nemikham":"نمی‌خوام","merci":"مرسی","merc":"مرسی","mamnoon":"ممنون","ok":"اوکی","are":"آره","na":"نه","bale":"بله","lotfan":"لطفاً","farda":"فردا","emrooz":"امروز","alan":"الان","gheymat":"قیمت","dollar":"دلار","toman":"تومان","khobe":"خوبه","khoob":"خوب","chek":"چک","dorost":"درست","kon":"کن","mikonam":"می‌کنم","mikoni":"می‌کنی","mishe":"می‌شه","nemishe":"نمی‌شه","nemidoonam":"نمی‌دونم","fadat":"فدات","eshgh":"عشق"};
 function normalize(s){let x=String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ـ]/g,"");const d={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};for(const[a,b]of Object.entries(d))x=x.replaceAll(a,b);for(const[k,v]of Object.entries(F).sort((a,b)=>b[0].length-a[0].length)){const e=k.replace(/[.*+?^{}()|[\]\\]/g,"\\$&");x=x.replace(new RegExp("(^|\\s)"+e+"(?=\\s|$)","gi"),"$1"+v)}return fuzzyNormalize(x.replace(/[\u200c\u200f\u202a-\u202e]/g," ").replace(/\s+/g," ").replace(/ ?، ?/g,"، ").replace(/ ?([؟!?])/g,"$1").trim())}
 function editDistance(a,b){const x=String(a),y=String(b);if(Math.abs(x.length-y.length)>2)return 99;const d=Array.from({length:x.length+1},(_,i)=>{const r=new Array(y.length+1);r[0]=i;return r});for(let j=1;j<=y.length;j++)d[0][j]=j;for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));return d[x.length][y.length]}
@@ -53,6 +53,8 @@ return{
  temporal:["امروز","امشب","دیشب","دیروز","الان","فردا","صبح","شب"],
  self:["من","اسمم","نامم"],
  question:["چی","چیه","چرا","چطور","کجا","کی","کدوم","آیا"],
+ desire:["می‌خوام","میخوام","می‌خواهم","میخواهم","می‌خوام که"],
+ solitude:["تنها","تنهایی","تنها باشم","تنها بودن"],
  thanks:["مرسی","ممنون","متشکرم","دمت گرم","فدات"],
  greeting:["سلام","درود","صبح بخیر","شب بخیر"]
 };
@@ -66,6 +68,8 @@ function semanticMeaning(n){
 const ts=tokens(n),lex=ts.map(lexeme),has=r=>lex.some(x=>x.roles.includes(r));
 const meaning={tokens:lex,speechAct:has("question")?"question":has("greeting")?"greeting":has("thanks")?"thanks":has("address")?"address":"statement",address:has("address"),affection:has("affection"),mood:has("mood")||has("lowMood")||has("positiveMood"),moodPolarity:has("lowMood")?"negative":has("positiveMood")?"positive":"unknown",negation:has("negative"),time:ts.find(x=>semanticLexicon().temporal.includes(x))||null};
 if(meaning.address&&ts.length<=3)meaning.speechAct="address";
+if(has("desire"))meaning.speechAct="desire";
+if(has("solitude")&&has("desire"))meaning.speechAct="desire_solitude";
 if(meaning.mood&&meaning.speechAct==="statement")meaning.speechAct="mood_statement";
 return meaning;
 }
@@ -76,11 +80,15 @@ address:[["جانم","بگو."],["جانم","در خدمتم."],["آره عزی�
 mood_negative:[["می‌فهمم","گاهی آدم واقعاً حوصله نداره."],["می‌فهمم","به نظر میاد امروز حال و حوصله‌ات کم بوده."],["آره","این حس گاهی پیش میاد؛ اگه خواستی بگو چی شده."]],
 mood_positive:[["خوبه","خوشحالم حالت خوبه."],["چه خوب","خوشحالم که حالت خوبه."]],
 greeting:[["سلام","خوش اومدی."],["سلام","چه خبر؟"],["درود","خوشحالم می‌بینمت."]],
-thanks:[["خواهش می‌کنم","قربونت."],["خواهش می‌کنم","در خدمتم."]]
+thanks:[["خواهش می‌کنم","قربونت."],["خواهش می‌کنم","در خدمتم."]],
+desire_solitude:[["باشه عزیزم","اگه می‌خوای تنها باشی، بهت فضا می‌دم."],["باشه","اگه الان تنهایی می‌خوای، مزاحمت نمی‌شم؛ هر وقت خواستی من اینجام."]],
+desire:[["باشه","بگو دقیقاً چی می‌خوای تا با هم پیش بریم."],["حتماً","بذار منظورت رو از همین حرفت دربیارم."]]
 };
 let key=meaning.speechAct;
 if(key==="address"||meaning.affection)key="address";
 else if(key==="mood_statement")key=meaning.moodPolarity==="negative"?"mood_negative":"mood_positive";
+else if(key==="desire_solitude")key="desire_solitude";
+else if(key==="desire")key="desire";
 const candidates=(pools[key]||[]).map(parts=>compose(parts.join("، "),style)).filter(x=>!used.has(clean(x)));
 return candidates.length?candidates[(memory||[]).length%candidates.length]:null;
 }
@@ -135,7 +143,7 @@ if(!a){const pk=previousKnowledge(original,memory);if(pk){a=pk.answer;source="co
 if(!a&&/^(?:اون|این|همون|همین|این موضوع|اون موضوع)\s*(?:چیه|چی بود|چطور|چطوره)?$/.test(n)&&frame.previousUser)a="اگه منظورت حرف قبلیه، به «"+frame.previousUser+"» برمی‌گردم؛ دقیقاً بگو کدوم بخشش رو می‌خوای.";
 if(!a&&/^(?:چرا|چطور|چه جوری|چجوری)\s+(?:این|اون|همین|اونطوری|اینطوری)/.test(n)&&frame.previousUser)a="این رو به حرف قبلیت وصل می‌کنم: «"+frame.previousUser+"». حالا علت یا روشش رو از همین زمینه بررسی می‌کنم.";
 if(!a&&/^نه\b/.test(n))a="باشه، پس گزاره قبلی رو رد کردی؛ حرف جدیدت رو مبنا می‌گیرم.";
-if(!a){const sm=semanticMeaning(n);if(sm.speechAct==="address"||sm.affection||sm.speechAct==="mood_statement"){const generated=semanticCompose(sm,frame.style,memory);if(generated)a=generated;}}
+if(!a){const sm=semanticMeaning(n);if(sm.speechAct==="question"&&sm.tokens.some(x=>x.roles.includes("greeting"))){a="نه، تا قبل از این پیام ازت سلامی نشنیده بودم؛ این پیام رو به‌عنوان سؤال در نظر گرفتم.";}else if(sm.speechAct==="address"||sm.affection||sm.speechAct==="mood_statement"||sm.speechAct==="desire"||sm.speechAct==="desire_solitude"){const generated=semanticCompose(sm,frame.style,memory);if(generated)a=generated;}}
 if(!a&&frame.intent==="greeting")a=wordCompose("greeting",frame.style,memory)||"سلام 😄";
 if(!a&&frame.intent==="thanks")a=wordCompose("thanks",frame.style,memory)||"قربونت ❤️";if(!a&&frame.intent==="wellbeing")a=wordCompose("wellbeing",frame.style,memory)||"خوبم، مرسی که پرسیدی. تو چطوری؟";if(!a){const k=retrieve(n);if(k){a=k.answer;source="knowledge"}}
 if(!a&&frame.intent==="what")a="می‌فهمم درباره «"+(frame.topic||"این موضوع")+"» می‌پرسی؛ برای جواب دقیق باید دانش مرتبط با همون مفهوم رو داشته باشم.";
