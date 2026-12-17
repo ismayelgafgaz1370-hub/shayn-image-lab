@@ -67,16 +67,16 @@ def export_model(model, vocab, context, steps, loss):
     blocks=[]
     for b in model.blocks:
         blocks.append({
-            "Wq": export_linear(b["Wq"].weight),
-            "Wk": export_linear(b["Wk"].weight),
-            "Wv": export_linear(b["Wv"].weight),
-            "Wo": export_linear(b["Wo"].weight),
-            "g1": b["g1"].detach().cpu().tolist(),
-            "b1": b["b1"].detach().cpu().tolist(),
-            "W1": export_linear(b["W1"].weight),
-            "W2": export_linear(b["W2"].weight),
-            "g2": b["g2"].detach().cpu().tolist(),
-            "b2": b["b2"].detach().cpu().tolist(),
+            "Wq": export_linear(b.Wq.weight),
+            "Wk": export_linear(b.Wk.weight),
+            "Wv": export_linear(b.Wv.weight),
+            "Wo": export_linear(b.Wo.weight),
+            "g1": b.g1.detach().cpu().tolist(),
+            "b1": b.b1.detach().cpu().tolist(),
+            "W1": export_linear(b.W1.weight),
+            "W2": export_linear(b.W2.weight),
+            "g2": b.g2.detach().cpu().tolist(),
+            "b2": b.b2.detach().cpu().tolist(),
             "heads": model.heads,
         })
     return {
