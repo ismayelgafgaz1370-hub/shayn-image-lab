@@ -50,7 +50,7 @@ class TinyCausalTransformer(nn.Module):
         x = self.emb[ids] + self.pos[:ids.shape[1]]
         mask = torch.triu(torch.ones(ids.shape[1], ids.shape[1], device=ids.device), diagonal=1).bool()
         for b in self.blocks:
-            q = b["Wq"](x); k = b["Wk"](x); v = b["Wv"](x)
+            q = b.Wq(x); k = b.Wk(x); v = b.Wv(x)
             B,T,D = q.shape; hd = D // self.heads
             q = q.view(B,T,self.heads,hd).transpose(1,2)
             k = k.view(B,T,self.heads,hd).transpose(1,2)
@@ -59,8 +59,8 @@ class TinyCausalTransformer(nn.Module):
             a = a.masked_fill(mask, -1e9)
             a = torch.softmax(a, dim=-1)
             y = (a @ v).transpose(1,2).contiguous().view(B,T,D)
-            x = self.norm(x + b["Wo"](y), b["g1"], b["b1"])
-            x = self.norm(x + b["W2"](F.relu(b["W1"](x))), b["g2"], b["b2"])
+            x = self.norm(x + b.Wo(y), b.g1, b.b1)
+            x = self.norm(x + b.W2(F.relu(b.W1(x))), b.g2, b.b2)
         return x @ self.lm_head.t()
 
 def export_model(model, vocab, context, steps, loss):
