@@ -101,7 +101,7 @@ function normalizeAffectionVocative(n){
  return n;
 }
 function semanticMeaning(n){
-const ts=tokens(n),lex=ts.map(lexeme),rich=lexicalAnalysis(n),has=r=>lex.some(x=>x.roles.includes(r)),wellbeing=wellbeingQuestion(n);
+const ts=tokens(n),lex=ts.map(lexeme),rich=lexicalAnalysis(n),has=r=>lex.some(x=>x.roles.includes(r)),wellbeing=wellbeingQuestion(n),affectionStmt=affectionStatement(n);
 const challenge=/^(?:مگه|مگر)\b/.test(n)||/\b(?:من)\s+(?:پرسیدم|گفتم|خواستم|نگفتم|نپرسیدم)\b/.test(n);
 const correction=/\b(?:اشتباه|غلط|درست نیست|منظورم این نبود|نپرسیدم|نگفتم|نخواستم)\b/.test(n);
 const denialAct=/^(?:نه|نخیر|اصلاً|ابداً)\\b/.test(n);
