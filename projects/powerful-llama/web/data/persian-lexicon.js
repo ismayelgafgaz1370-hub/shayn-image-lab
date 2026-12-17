@@ -79,7 +79,6 @@ entries:[
 ["و","و","conjunction","پیوند دو جزء یا گزاره",["همچنین"],[],["منطق","دستور"],["{x} و {y}"]],
 ["یا","یا","conjunction","بیان انتخاب یا گزینه",["یا اینکه"],[],["منطق","انتخاب"],["{x} یا {y}"]]
 ].map(([word,root,pos,meaning,synonyms,antonyms,concepts,patterns])=>({word,root,pos,meaning,synonyms,antonyms,concepts,patterns}));
-],
 morphology:{
 prefixes:["می","نمی","ب","ن","هم","بی","نا","پیش","پس","فرا","فرو","باز","در"],
 suffixes:["ها","های","ان","ات","تر","ترین","ی","انه","مند","وار","گر","کار","ستان"],
