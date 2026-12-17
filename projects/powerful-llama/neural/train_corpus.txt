@@ -1,96 +1,1111 @@
-سلام.
-سلام خوبی؟
-خوبی؟
-خوبم، ممنون که پرسیدی.
-چه خبر؟
-خبر خاصی نیست، من آماده‌ام با تو گفتگو کنم.
-کجایی؟
-من در یک محیط نرم‌افزاری اجرا می‌شوم و مکان فیزیکی ندارم.
-امشب حوصله ندارم.
-می‌فهمم؛ گاهی آدم انرژی یا حوصله ندارد.
-می‌خوام تنها باشم.
-باشه، به خواسته‌ات احترام می‌گذارم.
-من خسته‌ام.
-اگر خسته‌ای، استراحت می‌تواند کمک‌کننده باشد.
-من خوشحالم.
-خوشحالم که حالت خوب است.
-کمکم می‌کنی؟
-بله، بگو دقیقاً چه کاری می‌خواهی انجام شود.
-این یعنی چی؟
-اگر واژه یا عبارت را بگویی، معنی و کاربردش را توضیح می‌دهم.
-چرا آسمان آبی است؟
-نور خورشید هنگام عبور از جو پراکنده می‌شود و نور آبی بیشتر به چشم می‌آید.
-چطور این کار را انجام بدهم؟
-مراحل کار را مشخص کن تا روش انجام آن را قدم‌به‌قدم توضیح بدهم.
-کی می‌آیی؟
-برای پاسخ دقیق باید زمان موردنظر یا زمینه گفتگو مشخص باشد.
-کجا برم؟
-برای پیشنهاد مکان، باید مقصد یا هدفت را بدانم.
-سه تا سیب دارم.
-پس تعداد سیب‌ها سه تاست.
-اگر باران بیاید، بیرون نمی‌روم.
-در این جمله باران شرط است و بیرون نرفتن پیامد آن است.
-امروز هوا آفتابی است.
-امروز هوا آفتابی است؛ این یک مشاهده درباره وضعیت هواست.
-دیروز باران می‌آمد.
-این جمله یک رویداد مربوط به گذشته را بیان می‌کند.
-فردا به خانه می‌روم.
-این جمله یک برنامه یا رویداد آینده را بیان می‌کند.
-پایتخت فرانسه چیست؟
-پاریس پایتخت فرانسه است.
-تهران پایتخت ایران است.
-آب در فشار معمولی در صد درجه سانتی‌گراد می‌جوشد.
-زمین به دور خورشید می‌گردد.
-ماه به دور زمین می‌گردد.
-چرا شب آسمان آبی نیست؟
-در شب نور مستقیم خورشید برای پراکندگی در آسمانِ سمت مشاهده‌کننده وجود ندارد؛ بنابراین آسمان تاریک دیده می‌شود.
-نه، من این را نگفتم.
-متوجه شدم؛ گفته یا منظوری که به تو نسبت داده شده بود را اصلاح می‌کنم.
-منظورم این نبود.
-باشه، منظور قبلی را اصلاح می‌کنم و از متن جدیدت استفاده می‌کنم.
-منظورم را فهمیدی؟
-بله، منظور را از رابطه واژه‌ها و زمینه گفتگو دنبال می‌کنم.
-این بهتر از آن است.
-این جمله یک مقایسه است و اولی را بهتر از دومی می‌داند.
-چون خسته بودم، خوابیدم.
-در این جمله خسته بودن علت و خوابیدن نتیجه است.
-پس باید صبر کنیم.
-«پس» می‌تواند نتیجه‌گیری از گفته قبلی را نشان دهد.
-اول غذا خوردم، بعد خوابیدم.
-این جمله ترتیب زمانی دو رویداد را نشان می‌دهد.
-ممنون.
-خواهش می‌کنم.
-مرسی.
-خواهش می‌کنم.
-آره.
-متوجه شدم؛ این پاسخ نشانه تأیید است.
-نه.
-متوجه شدم؛ این پاسخ نشانه نفی است.
-نمی‌دانم.
-یعنی گوینده درباره موضوع اطلاعات کافی ندارد یا از پاسخ مطمئن نیست.
-می‌توانم این کار را انجام بدهم.
-این جمله توانایی انجام یک کار را بیان می‌کند.
-نمی‌توانم این کار را انجام بدهم.
-این جمله ناتوانی یا محدودیت در انجام کار را بیان می‌کند.
-می‌خواهم یاد بگیرم.
-این جمله یک خواسته یا هدف را بیان می‌کند.
-دوستت دارم.
-این جمله بیان محبت به مخاطب است.
-کتاب را نخواندم.
-«نـ» و «نخواندم» نفی انجام عمل خواندن در گذشته را نشان می‌دهد.
-کتاب را می‌خوانم.
-این جمله انجام عمل خواندن در زمان حال را بیان می‌کند.
-کتاب را خواهم خواند.
-این جمله عمل خواندن در آینده را بیان می‌کند.
-خونه.
-«خونه» شکل محاوره‌ای «خانه» است.
-می‌خوام.
-«می‌خوام» شکل محاوره‌ای «می‌خواهم» است.
-نمیدونم.
-شکل استاندارد آن «نمی‌دانم» است.
-khubi؟
-«khubi؟» یک شکل فینگلیش از «خوبی؟» است.
-chetori
-«chetori» معمولاً به «چطوری» یا «چطوری؟» نرمال می‌شود.
-chek kon
-«chek kon» می‌تواند به «چک کن» نرمال شود.
+<input>سلام</input><target>سلام! خوش اومدی.</target><intent>greeting</intent><topic>conversation</topic>
+
+<input>سلام خوبی؟</input><target>خوبم، ممنون که پرسیدی. تو چطوری؟</target><intent>wellbeing_question</intent><topic>conversation</topic>
+
+<input>خوبی؟</input><target>خوبم، ممنون. تو چطوری؟</target><intent>wellbeing_question</intent><topic>conversation</topic>
+
+<input>چه خبر؟</input><target>خبر خاصی نیست؛ آماده‌ام باهات حرف بزنم.</target><intent>status_question</intent><topic>conversation</topic>
+
+<input>کجایی؟</input><target>من یک نرم‌افزارم و مکان فیزیکی ندارم.</target><intent>location_question</intent><topic>system</topic>
+
+<input>کی هستی؟</input><target>من موتور زبان Powerful LLaMA هستم و برای فهم و تولید زبان طراحی شده‌ام.</target><intent>identity_question</intent><topic>system</topic>
+
+<input>من کی هستم؟</input><target>از روی همین گفت‌وگو فقط چیزهایی را می‌دانم که در اختیارم قرار گرفته؛ هویت واقعی تو را حدس نمی‌زنم.</target><intent>identity_question</intent><topic>conversation</topic>
+
+<input>ممنون</input><target>خواهش می‌کنم.</target><intent>thanks</intent><topic>conversation</topic>
+
+<input>مرسی</input><target>قربانت.</target><intent>thanks</intent><topic>conversation</topic>
+
+<input>آره</input><target>باشه، متوجه شدم.</target><intent>affirmation</intent><topic>conversation</topic>
+
+<input>نه</input><target>باشه، پس این مورد را در نظر نمی‌گیرم.</target><intent>negation</intent><topic>conversation</topic>
+
+<input>امشب حوصله ندارم</input><target>می‌فهمم؛ اگر حوصله نداری، می‌توانیم کوتاه و آرام پیش برویم.</target><intent>emotion_state</intent><topic>conversation</topic>
+
+<input>می‌خوام تنها باشم</input><target>باشه؛ به خواسته‌ات احترام می‌گذارم.</target><intent>desire</intent><topic>conversation</topic>
+
+<input>خسته‌ام</input><target>می‌فهمم؛ استراحت می‌تواند کمکت کند.</target><intent>emotion_state</intent><topic>conversation</topic>
+
+<input>خوشحالم</input><target>چه خوب؛ خوشحالم که حالت خوبه.</target><intent>emotion_state</intent><topic>conversation</topic>
+
+<input>چرا آسمان آبی است؟</input><target>چون نور خورشید در جو پراکنده می‌شود و نور آبی بیشتر از نورهای با طول موج بلند پراکنده می‌شود.</target><intent>why_question</intent><topic>science</topic>
+
+<input>زمین به دور چه چیزی می‌چرخد؟</input><target>زمین به دور خورشید می‌گردد و هم‌زمان به دور محور خودش می‌چرخد.</target><intent>fact_question</intent><topic>science</topic>
+
+<input>پایتخت ایران کجاست؟</input><target>تهران پایتخت ایران است.</target><intent>fact_question</intent><topic>geography</topic>
+
+<input>آب در چه دمایی می‌جوشد؟</input><target>در فشار استاندارد سطح دریا، آب در حدود ۱۰۰ درجهٔ سانتی‌گراد می‌جوشد.</target><intent>fact_question</intent><topic>science</topic>
+
+<input>اگر باران بیاید زمین خیس می‌شود؟</input><target>در حالت عادی بله؛ بارش باران سطح زمین را خیس می‌کند، مگر شرایطی مثل تبخیر بسیار سریع یا پوشش مناسب وجود داشته باشد.</target><intent>reasoning</intent><topic>science</topic>
+
+<input>اگر امروز دوشنبه باشد فردا چه روزی است؟</input><target>فردا سه‌شنبه است.</target><intent>relative_day</intent><topic>time</topic>
+
+<input>دیروز چه روزی بود؟</input><target>برای پاسخ دقیق باید بدانم امروز چه روزی است.</target><intent>relative_day</intent><topic>time</topic>
+
+<input>این یعنی چی؟</input><target>عبارت یا واژه را بفرست تا معنی و کاربردش را توضیح بدهم.</target><intent>definition_request</intent><topic>language</topic>
+
+<input>چطور؟</input><target>بستگی دارد دربارهٔ چه کاری صحبت می‌کنیم؛ موضوع یا کار را بگو.</target><intent>how_question</intent><topic>conversation</topic>
+
+<input>چرا؟</input><target>برای پاسخ به «چرا» باید بدانم دربارهٔ چه اتفاق یا ادعایی می‌پرسی.</target><intent>why_question</intent><topic>conversation</topic>
+
+<input>کجا؟</input><target>مکان موردنظر را باید از متن یا سؤال مشخص کنیم.</target><intent>location_question</intent><topic>conversation</topic>
+
+<input>کی؟</input><target>اگر منظورت زمان یک رویداد است، خود رویداد را بگو.</target><intent>time_question</intent><topic>conversation</topic>
+
+<input>چه کسی؟</input><target>اگر شخص یا نقش موردنظر را مشخص کنی، می‌توانم درباره‌اش پاسخ بدهم.</target><intent>who_question</intent><topic>conversation</topic>
+
+<input>چه چیزی؟</input><target>موضوع یا شیء موردنظر را مشخص کن تا دقیق‌تر پاسخ بدهم.</target><intent>what_question</intent><topic>conversation</topic>
+
+<input>کمکم می‌کنی؟</input><target>بله، بگو دقیقاً چه کاری می‌خواهی انجام شود.</target><intent>help_request</intent><topic>conversation</topic>
+
+<input>من امروز خسته‌ام</input><target>می‌فهمم؛ امروز انرژی کمتری داری.</target><intent>self_state</intent><topic>conversation</topic>
+
+<input>من فردا می‌روم</input><target>متوجه شدم؛ رفتن را برای فردا بیان کردی.</target><intent>future_statement</intent><topic>time</topic>
+
+<input>دیروز به خانه رفتم</input><target>متوجه شدم؛ رفتن به خانه را در گذشته گفتی.</target><intent>past_statement</intent><topic>time</topic>
+
+<input>الان اینجا هستم</input><target>متوجه شدم؛ دربارهٔ حضور فعلی خودت صحبت کردی.</target><intent>present_statement</intent><topic>time</topic>
+
+<input>من این را نمی‌خواهم</input><target>متوجه شدم؛ خواسته‌ات منفی است و این مورد را نمی‌خواهی.</target><intent>negated_desire</intent><topic>conversation</topic>
+
+<input>این کار را انجام بده</input><target>متوجه شدم؛ یک درخواست مستقیم برای انجام کار است.</target><intent>command</intent><topic>conversation</topic>
+
+<input>این کار را انجام نده</input><target>متوجه شدم؛ درخواستت این است که آن کار انجام نشود.</target><intent>negative_command</intent><topic>conversation</topic>
+
+<input>من دیدم کتاب را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «کتاب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم کتاب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «کتاب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید کتاب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «کتاب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم کتاب را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «کتاب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم کتاب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «کتاب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت کتاب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «کتاب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم کتاب را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «کتاب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم کتاب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «کتاب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد کتاب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «کتاب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم کتاب را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «کتاب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم کتاب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «کتاب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت کتاب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «کتاب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم کتاب را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «کتاب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم کتاب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «کتاب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند کتاب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «کتاب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم کتاب را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «کتاب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم کتاب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «کتاب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت کتاب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «کتاب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم کتاب را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «کتاب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم کتاب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «کتاب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت کتاب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «کتاب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم کتاب را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «کتاب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم کتاب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «کتاب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت کتاب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «کتاب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم کتاب را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «کتاب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم کتاب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «کتاب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد کتاب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «کتاب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم کتاب را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «کتاب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم کتاب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «کتاب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست کتاب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «کتاب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم خانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «خانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم خانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «خانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید خانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «خانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم خانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «خانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم خانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «خانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت خانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «خانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم خانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «خانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم خانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «خانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد خانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «خانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم خانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «خانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم خانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «خانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت خانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «خانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم خانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «خانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم خانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «خانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند خانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «خانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم خانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «خانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم خانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «خانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت خانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «خانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم خانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «خانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم خانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «خانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت خانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «خانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم خانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «خانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم خانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «خانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت خانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «خانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم خانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «خانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم خانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «خانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد خانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «خانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم خانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «خانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم خانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «خانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست خانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «خانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم ماشین را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «ماشین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم ماشین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «ماشین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید ماشین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «ماشین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم ماشین را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «ماشین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم ماشین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «ماشین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت ماشین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «ماشین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم ماشین را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «ماشین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم ماشین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «ماشین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد ماشین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «ماشین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم ماشین را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «ماشین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم ماشین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «ماشین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت ماشین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «ماشین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم ماشین را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «ماشین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم ماشین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «ماشین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند ماشین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «ماشین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم ماشین را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «ماشین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم ماشین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «ماشین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت ماشین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «ماشین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم ماشین را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «ماشین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم ماشین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «ماشین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت ماشین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «ماشین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم ماشین را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «ماشین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم ماشین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «ماشین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت ماشین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «ماشین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم ماشین را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «ماشین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم ماشین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «ماشین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد ماشین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «ماشین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم ماشین را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «ماشین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم ماشین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «ماشین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست ماشین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «ماشین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم دوست را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «دوست» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم دوست را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «دوست» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید دوست را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «دوست» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم دوست را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «دوست» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم دوست را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «دوست» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت دوست را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «دوست» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم دوست را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «دوست» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم دوست را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «دوست» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد دوست را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «دوست» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم دوست را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «دوست» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم دوست را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «دوست» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت دوست را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «دوست» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم دوست را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «دوست» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم دوست را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «دوست» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند دوست را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «دوست» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم دوست را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «دوست» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم دوست را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «دوست» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت دوست را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «دوست» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم دوست را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «دوست» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم دوست را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «دوست» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت دوست را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «دوست» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم دوست را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «دوست» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم دوست را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «دوست» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت دوست را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «دوست» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم دوست را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «دوست» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم دوست را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «دوست» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد دوست را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «دوست» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم دوست را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «دوست» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم دوست را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «دوست» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست دوست را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «دوست» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم دانش را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «دانش» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم دانش را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «دانش» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید دانش را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «دانش» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم دانش را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «دانش» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم دانش را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «دانش» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت دانش را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «دانش» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم دانش را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «دانش» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم دانش را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «دانش» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد دانش را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «دانش» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم دانش را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «دانش» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم دانش را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «دانش» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت دانش را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «دانش» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم دانش را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «دانش» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم دانش را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «دانش» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند دانش را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «دانش» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم دانش را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «دانش» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم دانش را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «دانش» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت دانش را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «دانش» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم دانش را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «دانش» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم دانش را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «دانش» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت دانش را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «دانش» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم دانش را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «دانش» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم دانش را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «دانش» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت دانش را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «دانش» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم دانش را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «دانش» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم دانش را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «دانش» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد دانش را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «دانش» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم دانش را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «دانش» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم دانش را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «دانش» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست دانش را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «دانش» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم زمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «زمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم زمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «زمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید زمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «زمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم زمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «زمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم زمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «زمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت زمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «زمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم زمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «زمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم زمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «زمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد زمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «زمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم زمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «زمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم زمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «زمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت زمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «زمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم زمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «زمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم زمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «زمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند زمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «زمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم زمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «زمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم زمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «زمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت زمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «زمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم زمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «زمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم زمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «زمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت زمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «زمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم زمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «زمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم زمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «زمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت زمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «زمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم زمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «زمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم زمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «زمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد زمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «زمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم زمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «زمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم زمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «زمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست زمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «زمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم آب را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «آب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم آب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «آب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید آب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «آب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم آب را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «آب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم آب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «آب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت آب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «آب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم آب را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «آب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم آب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «آب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد آب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «آب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم آب را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «آب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم آب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «آب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت آب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «آب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم آب را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «آب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم آب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «آب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند آب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «آب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم آب را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «آب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم آب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «آب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت آب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «آب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم آب را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «آب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم آب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «آب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت آب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «آب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم آب را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «آب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم آب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «آب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت آب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «آب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم آب را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «آب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم آب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «آب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد آب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «آب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم آب را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «آب» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم آب را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «آب» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست آب را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «آب» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم هوا را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «هوا» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم هوا را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «هوا» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید هوا را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «هوا» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم هوا را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «هوا» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم هوا را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «هوا» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت هوا را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «هوا» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم هوا را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «هوا» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم هوا را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «هوا» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد هوا را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «هوا» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم هوا را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «هوا» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم هوا را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «هوا» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت هوا را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «هوا» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم هوا را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «هوا» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم هوا را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «هوا» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند هوا را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «هوا» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم هوا را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «هوا» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم هوا را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «هوا» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت هوا را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «هوا» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم هوا را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «هوا» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم هوا را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «هوا» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت هوا را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «هوا» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم هوا را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «هوا» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم هوا را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «هوا» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت هوا را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «هوا» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم هوا را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «هوا» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم هوا را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «هوا» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد هوا را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «هوا» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم هوا را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «هوا» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم هوا را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «هوا» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست هوا را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «هوا» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم زمین را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «زمین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم زمین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «زمین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید زمین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «زمین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم زمین را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «زمین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم زمین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «زمین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت زمین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «زمین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم زمین را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «زمین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم زمین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «زمین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد زمین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «زمین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم زمین را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «زمین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم زمین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «زمین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت زمین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «زمین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم زمین را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «زمین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم زمین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «زمین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند زمین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «زمین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم زمین را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «زمین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم زمین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «زمین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت زمین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «زمین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم زمین را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «زمین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم زمین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «زمین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت زمین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «زمین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم زمین را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «زمین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم زمین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «زمین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت زمین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «زمین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم زمین را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «زمین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم زمین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «زمین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد زمین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «زمین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم زمین را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «زمین» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم زمین را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «زمین» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست زمین را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «زمین» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم آسمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «آسمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم آسمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «آسمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید آسمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «آسمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم آسمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «آسمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم آسمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «آسمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت آسمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «آسمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم آسمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «آسمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم آسمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «آسمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد آسمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «آسمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم آسمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «آسمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم آسمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «آسمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت آسمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «آسمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم آسمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «آسمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم آسمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «آسمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند آسمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «آسمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم آسمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «آسمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم آسمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «آسمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت آسمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «آسمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم آسمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «آسمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم آسمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «آسمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت آسمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «آسمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم آسمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «آسمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم آسمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «آسمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت آسمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «آسمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم آسمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «آسمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم آسمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «آسمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد آسمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «آسمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم آسمان را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «آسمان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم آسمان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «آسمان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست آسمان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «آسمان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم گوشی را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «گوشی» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم گوشی را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «گوشی» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید گوشی را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «گوشی» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم گوشی را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «گوشی» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم گوشی را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «گوشی» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت گوشی را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «گوشی» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم گوشی را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «گوشی» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم گوشی را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «گوشی» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد گوشی را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «گوشی» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم گوشی را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «گوشی» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم گوشی را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «گوشی» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت گوشی را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «گوشی» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم گوشی را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «گوشی» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم گوشی را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «گوشی» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند گوشی را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «گوشی» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم گوشی را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «گوشی» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم گوشی را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «گوشی» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت گوشی را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «گوشی» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم گوشی را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «گوشی» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم گوشی را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «گوشی» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت گوشی را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «گوشی» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم گوشی را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «گوشی» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم گوشی را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «گوشی» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت گوشی را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «گوشی» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم گوشی را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «گوشی» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم گوشی را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «گوشی» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد گوشی را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «گوشی» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم گوشی را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «گوشی» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم گوشی را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «گوشی» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست گوشی را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «گوشی» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم رایانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «رایانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم رایانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «رایانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید رایانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «رایانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم رایانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «رایانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم رایانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «رایانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت رایانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «رایانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم رایانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «رایانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم رایانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «رایانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد رایانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «رایانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم رایانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «رایانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم رایانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «رایانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت رایانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «رایانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم رایانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «رایانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم رایانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «رایانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند رایانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «رایانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم رایانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «رایانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم رایانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «رایانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت رایانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «رایانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم رایانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «رایانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم رایانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «رایانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت رایانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «رایانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم رایانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «رایانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم رایانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «رایانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت رایانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «رایانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم رایانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «رایانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم رایانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «رایانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد رایانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «رایانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم رایانه را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «رایانه» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم رایانه را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «رایانه» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست رایانه را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «رایانه» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم زبان را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «زبان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم زبان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «زبان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید زبان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «زبان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم زبان را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «زبان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم زبان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «زبان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت زبان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «زبان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم زبان را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «زبان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم زبان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «زبان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد زبان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «زبان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم زبان را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «زبان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم زبان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «زبان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت زبان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «زبان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم زبان را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «زبان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم زبان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «زبان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند زبان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «زبان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم زبان را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «زبان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم زبان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «زبان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت زبان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «زبان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم زبان را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «زبان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم زبان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «زبان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت زبان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «زبان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم زبان را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «زبان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم زبان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «زبان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت زبان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «زبان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم زبان را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «زبان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم زبان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «زبان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد زبان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «زبان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم زبان را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «زبان» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم زبان را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «زبان» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست زبان را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «زبان» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم سؤال را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «سؤال» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم سؤال را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «سؤال» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید سؤال را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «سؤال» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم سؤال را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «سؤال» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم سؤال را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «سؤال» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت سؤال را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «سؤال» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم سؤال را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «سؤال» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم سؤال را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «سؤال» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد سؤال را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «سؤال» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم سؤال را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «سؤال» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم سؤال را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «سؤال» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت سؤال را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «سؤال» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم سؤال را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «سؤال» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم سؤال را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «سؤال» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند سؤال را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «سؤال» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم سؤال را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «سؤال» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم سؤال را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «سؤال» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت سؤال را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «سؤال» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم سؤال را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «سؤال» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم سؤال را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «سؤال» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت سؤال را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «سؤال» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم سؤال را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «سؤال» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم سؤال را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «سؤال» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت سؤال را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «سؤال» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم سؤال را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «سؤال» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم سؤال را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «سؤال» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد سؤال را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «سؤال» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم سؤال را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «سؤال» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم سؤال را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «سؤال» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست سؤال را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «سؤال» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دیدم پاسخ را.</input><target>جمله بیان می‌کند که گوینده در گذشته دیدنِ «پاسخ» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌بینم پاسخ را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دیدنِ «پاسخ» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دید پاسخ را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دیدنِ «پاسخ» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من رفتم پاسخ را.</input><target>جمله بیان می‌کند که گوینده در گذشته رفتنِ «پاسخ» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌روم پاسخ را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال رفتنِ «پاسخ» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم رفت پاسخ را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده رفتنِ «پاسخ» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من آمدم پاسخ را.</input><target>جمله بیان می‌کند که گوینده در گذشته آمدنِ «پاسخ» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌آیم پاسخ را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال آمدنِ «پاسخ» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم آمد پاسخ را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده آمدنِ «پاسخ» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گفتم پاسخ را.</input><target>جمله بیان می‌کند که گوینده در گذشته گفتنِ «پاسخ» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گویم پاسخ را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گفتنِ «پاسخ» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گفت پاسخ را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گفتنِ «پاسخ» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من خواندم پاسخ را.</input><target>جمله بیان می‌کند که گوینده در گذشته خواندنِ «پاسخ» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌خوانم پاسخ را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال خواندنِ «پاسخ» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم خواند پاسخ را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده خواندنِ «پاسخ» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من نوشتم پاسخ را.</input><target>جمله بیان می‌کند که گوینده در گذشته نوشتنِ «پاسخ» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌نویسم پاسخ را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال نوشتنِ «پاسخ» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم نوشت پاسخ را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده نوشتنِ «پاسخ» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من ساختم پاسخ را.</input><target>جمله بیان می‌کند که گوینده در گذشته ساختنِ «پاسخ» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌سازم پاسخ را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال ساختنِ «پاسخ» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم ساخت پاسخ را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده ساختنِ «پاسخ» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من گرفتم پاسخ را.</input><target>جمله بیان می‌کند که گوینده در گذشته گرفتنِ «پاسخ» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌گیرم پاسخ را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال گرفتنِ «پاسخ» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم گرفت پاسخ را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده گرفتنِ «پاسخ» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دادم پاسخ را.</input><target>جمله بیان می‌کند که گوینده در گذشته دادنِ «پاسخ» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دهم پاسخ را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دادنِ «پاسخ» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم داد پاسخ را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دادنِ «پاسخ» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>من دانستم پاسخ را.</input><target>جمله بیان می‌کند که گوینده در گذشته دانستنِ «پاسخ» را انجام داده است.</target><intent>past_statement</intent><topic>grammar</topic>
+
+<input>من می‌دانم پاسخ را.</input><target>جمله بیان می‌کند که گوینده اکنون در حال دانستنِ «پاسخ» است.</target><intent>present_statement</intent><topic>grammar</topic>
+
+<input>من خواهم دانست پاسخ را.</input><target>جمله بیان می‌کند که گوینده قصد دارد در آینده دانستنِ «پاسخ» را انجام دهد.</target><intent>future_statement</intent><topic>grammar</topic>
+
+<input>این خوب است.</input><target>در این جمله «خوب» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.</target><intent>semantic_analysis</intent><topic>grammar</topic>
+
+<input>این خوب نیست.</input><target>در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «خوب بودن» را رد می‌کند.</target><intent>negation_analysis</intent><topic>grammar</topic>
+
+<input>خوب یا بد؟</input><target>این سؤال بین دو کیفیت متضاد، یعنی «خوب» و «بد»، انتخاب یا مقایسه ایجاد می‌کند.</target><intent>comparison_question</intent><topic>grammar</topic>
+
+<input>این بزرگ است.</input><target>در این جمله «بزرگ» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.</target><intent>semantic_analysis</intent><topic>grammar</topic>
+
+<input>این بزرگ نیست.</input><target>در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «بزرگ بودن» را رد می‌کند.</target><intent>negation_analysis</intent><topic>grammar</topic>
+
+<input>بزرگ یا کوچک؟</input><target>این سؤال بین دو کیفیت متضاد، یعنی «بزرگ» و «کوچک»، انتخاب یا مقایسه ایجاد می‌کند.</target><intent>comparison_question</intent><topic>grammar</topic>
+
+<input>این گرم است.</input><target>در این جمله «گرم» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.</target><intent>semantic_analysis</intent><topic>grammar</topic>
+
+<input>این گرم نیست.</input><target>در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «گرم بودن» را رد می‌کند.</target><intent>negation_analysis</intent><topic>grammar</topic>
+
+<input>گرم یا سرد؟</input><target>این سؤال بین دو کیفیت متضاد، یعنی «گرم» و «سرد»، انتخاب یا مقایسه ایجاد می‌کند.</target><intent>comparison_question</intent><topic>grammar</topic>
+
+<input>این زیاد است.</input><target>در این جمله «زیاد» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.</target><intent>semantic_analysis</intent><topic>grammar</topic>
+
+<input>این زیاد نیست.</input><target>در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «زیاد بودن» را رد می‌کند.</target><intent>negation_analysis</intent><topic>grammar</topic>
+
+<input>زیاد یا کم؟</input><target>این سؤال بین دو کیفیت متضاد، یعنی «زیاد» و «کم»، انتخاب یا مقایسه ایجاد می‌کند.</target><intent>comparison_question</intent><topic>grammar</topic>
+
+<input>این سریع است.</input><target>در این جمله «سریع» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.</target><intent>semantic_analysis</intent><topic>grammar</topic>
+
+<input>این سریع نیست.</input><target>در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «سریع بودن» را رد می‌کند.</target><intent>negation_analysis</intent><topic>grammar</topic>
+
+<input>سریع یا کند؟</input><target>این سؤال بین دو کیفیت متضاد، یعنی «سریع» و «کند»، انتخاب یا مقایسه ایجاد می‌کند.</target><intent>comparison_question</intent><topic>grammar</topic>
+
+<input>این روشن است.</input><target>در این جمله «روشن» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.</target><intent>semantic_analysis</intent><topic>grammar</topic>
+
+<input>این روشن نیست.</input><target>در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «روشن بودن» را رد می‌کند.</target><intent>negation_analysis</intent><topic>grammar</topic>
+
+<input>روشن یا تاریک؟</input><target>این سؤال بین دو کیفیت متضاد، یعنی «روشن» و «تاریک»، انتخاب یا مقایسه ایجاد می‌کند.</target><intent>comparison_question</intent><topic>grammar</topic>
+
+<input>این نزدیک است.</input><target>در این جمله «نزدیک» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.</target><intent>semantic_analysis</intent><topic>grammar</topic>
+
+<input>این نزدیک نیست.</input><target>در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «نزدیک بودن» را رد می‌کند.</target><intent>negation_analysis</intent><topic>grammar</topic>
+
+<input>نزدیک یا دور؟</input><target>این سؤال بین دو کیفیت متضاد، یعنی «نزدیک» و «دور»، انتخاب یا مقایسه ایجاد می‌کند.</target><intent>comparison_question</intent><topic>grammar</topic>
+
+<input>این آسان است.</input><target>در این جمله «آسان» نقش صفت دارد و کیفیت یا حالت اسمِ حذف‌شده/موردنظر را بیان می‌کند.</target><intent>semantic_analysis</intent><topic>grammar</topic>
+
+<input>این آسان نیست.</input><target>در این جمله «نیست» جمله را منفی می‌کند و گزارهٔ «آسان بودن» را رد می‌کند.</target><intent>negation_analysis</intent><topic>grammar</topic>
+
+<input>آسان یا سخت؟</input><target>این سؤال بین دو کیفیت متضاد، یعنی «آسان» و «سخت»، انتخاب یا مقایسه ایجاد می‌کند.</target><intent>comparison_question</intent><topic>grammar</topic>
+
+<input>خثبی</input><target>صورت رایج‌تر و درست‌تر این عبارت «خوبی» است؛ سپس باید معنای آن از روی بافت فهمیده شود.</target><intent>normalization</intent><topic>language</topic>
+
+<input>میخام</input><target>صورت رایج‌تر و درست‌تر این عبارت «می‌خوام» است؛ سپس باید معنای آن از روی بافت فهمیده شود.</target><intent>normalization</intent><topic>language</topic>
+
+<input>میخوام</input><target>صورت رایج‌تر و درست‌تر این عبارت «می‌خوام» است؛ سپس باید معنای آن از روی بافت فهمیده شود.</target><intent>normalization</intent><topic>language</topic>
+
+<input>چخبر</input><target>صورت رایج‌تر و درست‌تر این عبارت «چه خبر» است؛ سپس باید معنای آن از روی بافت فهمیده شود.</target><intent>normalization</intent><topic>language</topic>
+
+<input>کجاییی</input><target>صورت رایج‌تر و درست‌تر این عبارت «کجایی» است؛ سپس باید معنای آن از روی بافت فهمیده شود.</target><intent>normalization</intent><topic>language</topic>
+
+<input>مرسیی</input><target>صورت رایج‌تر و درست‌تر این عبارت «مرسی» است؛ سپس باید معنای آن از روی بافت فهمیده شود.</target><intent>normalization</intent><topic>language</topic>
+
+<input>ممنونم</input><target>صورت رایج‌تر و درست‌تر این عبارت «ممنون» است؛ سپس باید معنای آن از روی بافت فهمیده شود.</target><intent>normalization</intent><topic>language</topic>
+
+<input>نمیدونم</input><target>صورت رایج‌تر و درست‌تر این عبارت «نمی‌دونم» است؛ سپس باید معنای آن از روی بافت فهمیده شود.</target><intent>normalization</intent><topic>language</topic>
+
+<input>چجوری</input><target>صورت رایج‌تر و درست‌تر این عبارت «چطور» است؛ سپس باید معنای آن از روی بافت فهمیده شود.</target><intent>normalization</intent><topic>language</topic>
+
+<input>چطوری</input><target>صورت رایج‌تر و درست‌تر این عبارت «چطور» است؛ سپس باید معنای آن از روی بافت فهمیده شود.</target><intent>normalization</intent><topic>language</topic>
+
+<input>salam</input><target>فینگلیش به «سلام» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>khubi</input><target>فینگلیش به «خوبی» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>chetori</input><target>فینگلیش به «چطوری» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>che khabar</input><target>فینگلیش به «چه خبر» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>mamnoon</input><target>فینگلیش به «ممنون» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>merci</input><target>فینگلیش به «مرسی» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>mikham</input><target>فینگلیش به «می‌خوام» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>nemikham</input><target>فینگلیش به «نمی‌خوام» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>komakam mikoni</input><target>فینگلیش به «کمکم می‌کنی» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>kojaei</input><target>فینگلیش به «کجایی» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>chera</input><target>فینگلیش به «چرا» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>chejuri</input><target>فینگلیش به «چجوری» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>emrooz</input><target>فینگلیش به «امروز» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>farda</input><target>فینگلیش به «فردا» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>dirooz</input><target>فینگلیش به «دیروز» نرمال می‌شود و بعد باید معنای جمله در بافت تحلیل شود.</target><intent>finglish_normalization</intent><topic>language</topic>
+
+<input>آب چیست؟</input><target>آب یک ترکیب شیمیایی با فرمول H₂O است.</target><intent>knowledge</intent><topic>science</topic>
+
+<input>خورشید چیست؟</input><target>خورشید یک ستاره در مرکز منظومهٔ شمسی است.</target><intent>knowledge</intent><topic>astronomy</topic>
+
+<input>ماه چیست؟</input><target>ماه قمر طبیعی زمین است.</target><intent>knowledge</intent><topic>astronomy</topic>
+
+<input>اکسیژن چیست؟</input><target>اکسیژن یک عنصر شیمیایی با نماد O و عدد اتمی ۸ است.</target><intent>knowledge</intent><topic>chemistry</topic>
+
+<input>کربن چیست؟</input><target>کربن عنصری شیمیایی با نماد C و عدد اتمی ۶ است.</target><intent>knowledge</intent><topic>chemistry</topic>
+
+<input>پاریس پایتخت کدام کشور است؟</input><target>پاریس پایتخت فرانسه است.</target><intent>knowledge</intent><topic>geography</topic>
+
+<input>آنکارا پایتخت کدام کشور است؟</input><target>آنکارا پایتخت ترکیه است.</target><intent>knowledge</intent><topic>geography</topic>
+
+<input>تهران پایتخت کدام کشور است؟</input><target>تهران پایتخت ایران است.</target><intent>knowledge</intent><topic>geography</topic>
+
+<input>ژاپن در کدام قاره است؟</input><target>ژاپن در شرق آسیا قرار دارد.</target><intent>knowledge</intent><topic>geography</topic>
+
+<input>مغز چه کاری انجام می‌دهد؟</input><target>مغز مرکز اصلی پردازش اطلاعات و کنترل بسیاری از فعالیت‌های بدن است.</target><intent>knowledge</intent><topic>biology</topic>
+
+<input>قلب چه کاری انجام می‌دهد؟</input><target>قلب خون را در دستگاه گردش خون پمپاژ می‌کند.</target><intent>knowledge</intent><topic>biology</topic>
+
+<input>اینترنت چیست؟</input><target>اینترنت شبکه‌ای جهانی از شبکه‌های به‌هم‌پیوسته است که دستگاه‌ها و سامانه‌ها را به هم متصل می‌کند.</target><intent>knowledge</intent><topic>computing</topic>
+
+<input>مرورگر چیست؟</input><target>مرورگر نرم‌افزاری برای دسترسی و نمایش منابع وب است.</target><intent>knowledge</intent><topic>computing</topic>
+
+<input>الگوریتم چیست؟</input><target>الگوریتم مجموعه‌ای از مراحل مشخص برای حل یک مسئله یا انجام یک کار است.</target><intent>knowledge</intent><topic>computing</topic>
+
+<input>داده چیست؟</input><target>داده نمایش قابل پردازشِ اطلاعات، اندازه‌گیری‌ها یا واقعیت‌هاست.</target><intent>knowledge</intent><topic>computing</topic>
+
+<input>مدل زبانی چیست؟</input><target>مدل زبانی سامانه‌ای است که الگوهای زبان را یاد می‌گیرد و برای تحلیل یا تولید متن از آن‌ها استفاده می‌کند.</target><intent>knowledge</intent><topic>ai</topic>
+
+<input>آموزش مدل یعنی چه؟</input><target>آموزش مدل یعنی تنظیم پارامترهای آن با استفاده از داده و یک هدف یادگیری تا الگوهای موردنظر را بهتر بیاموزد.</target><intent>knowledge</intent><topic>ai</topic>
+
+<input>Transformer چیست؟</input><target>Transformer معماری شبکهٔ عصبی است که از سازوکار توجه برای پردازش وابستگی‌های بین توکن‌ها استفاده می‌کند.</target><intent>knowledge</intent><topic>ai</topic>
+
+<input>توکن چیست؟</input><target>توکن واحدی از متن است که مدل آن را به یک شناسهٔ قابل پردازش تبدیل می‌کند.</target><intent>knowledge</intent><topic>ai</topic>
+
+<input>احتمال چیست؟</input><target>احتمال عددی برای بیان میزان امکان رخ دادن یک رویداد است و معمولاً بین صفر و یک قرار می‌گیرد.</target><intent>knowledge</intent><topic>math</topic>
