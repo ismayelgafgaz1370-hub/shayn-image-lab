@@ -5,6 +5,7 @@ on:
     paths:
       - 'projects/powerful-llama/web/**'
       - 'projects/powerful-llama/remote-engine/**'
+      - 'projects/powerful-llama/neural/**'
       - '.github/workflows/language-engine-pages.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +25,7 @@ jobs:
           node --check projects/powerful-llama/web/core/language-core.js
           node --check projects/powerful-llama/web/engine.js
           node --check projects/powerful-llama/remote-engine/engine.js
+          node --check projects/powerful-llama/neural/transformer.js
       - name: Core behavior test
         run: node projects/powerful-llama/remote-engine/core.test.js
   deploy:
