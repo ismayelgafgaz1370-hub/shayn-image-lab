@@ -1,7 +1,14 @@
 /* Powerful Language Engine — Unified Core */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const VERSION="0.7.1";
+const VERSION="0.8.0";
+const PersianLexicon=(typeof globalThis!=="undefined"&&globalThis.PowerfulPersianLexicon)?globalThis.PowerfulPersianLexicon:null;
+function lexicalEntry(w){if(!PersianLexicon)return null;const q=clean(w);return PersianLexicon.entries.find(e=>e.word===q)||PersianLexicon.entries.find(e=>e.synonyms&&e.synonyms.includes(q))||null}
+function morphologicalAnalysis(w){const q=clean(w),m=PersianLexicon&&PersianLexicon.morphology;if(!m)return{surface:q,base:q,prefixes:[],suffixes:[],features:[]};let base=q,prefixes=[],suffixes=[];for(const p of [...m.prefixes].sort((a,b)=>b.length-a.length))if(base.startsWith(p)&&base.length>p.length+1){prefixes.push(p);base=base.slice(p.length);break}for(const s of [...m.suffixes].sort((a,b)=>b.length-a.length))if(base.endsWith(s)&&base.length>s.length+1){suffixes.push(s);base=base.slice(0,-s.length);break}const e=lexicalEntry(base)||lexicalEntry(q);return{surface:q,base:e?e.word:base,prefixes,suffixes,features:[...(prefixes.some(x=>m.verbPrefixes.includes(x))?["verb-prefix"]:[]),...(suffixes.some(x=>m.plural.includes(x))?["plural"]:[]),...(suffixes.some(x=>m.comparative.includes(x))?["comparison"]:[])]}}
+function lexicalAnalysis(n){const ts=tokens(n);return ts.map(w=>{const e=lexicalEntry(w),m=morphologicalAnalysis(w);return{word:w,base:m.base,pos:e?.pos||((/^می|^نمی|^ب/.test(w))?"verb":"unknown"),meaning:e?.meaning||null,root:e?.root||m.base,synonyms:e?.synonyms||[],antonyms:e?.antonyms||[],concepts:e?.concepts||[],morphology:m}})}
+function semanticRelations(words){const out=[];for(const x of words){if(x.synonyms.length||x.antonyms.length||x.concepts.length)out.push({word:x.word,synonyms:x.synonyms,antonyms:x.antonyms,concepts:x.concepts})}return out}
+function grammarFrame(n,lex){const ts=tokens(n),g=PersianLexicon?.grammar;let neg=!!(g&&g.negation.some(x=>ts.includes(x)||n.includes(x)));let question=!!(g&&g.question.some(x=>ts.includes(x)))||/[؟?]$/.test(n);let condition=ts.includes("اگر");let time=ts.find(x=>["امروز","فردا","دیروز","امشب","دیشب","الان","صبح","شب"].includes(x))||null;let place=ts.find(x=>["کجا","تهران","ایران","مکان","جا"].includes(x))||null;return{wordOrder:g?.wordOrder||["subject","object","verb"],negation,question,condition,time,place,roles:lex.map(x=>x.pos)}}
+
 const F={"salam":"سلام","salamti":"سلامتی","khubi":"خوبی","khobi":"خوبی","chetori":"چطوری","kojayi":"کجایی","che khabar":"چه خبر","chikhabar":"چه خبر","chikar mikoni":"چیکار می‌کنی","man":"من","to":"تو","tu":"تو","ma":"ما","shoma":"شما","oon":"اون","on":"اون","in":"این","esmam":"اسمم","kiam":"کی‌ام","kim":"کیم","chi":"چی","che":"چه","chera":"چرا","chejuri":"چه‌جوری","chejori":"چه‌جوری","mitooni":"می‌تونی","mitoni":"می‌تونی","mikham":"می‌خوام","nemikham":"نمی‌خوام","merci":"مرسی","merc":"مرسی","mamnoon":"ممنون","ok":"اوکی","are":"آره","na":"نه","bale":"بله","lotfan":"لطفاً","farda":"فردا","emrooz":"امروز","alan":"الان","gheymat":"قیمت","dollar":"دلار","toman":"تومان","khobe":"خوبه","khoob":"خوب","chek":"چک","dorost":"درست","kon":"کن","mikonam":"می‌کنم","mikoni":"می‌کنی","mishe":"می‌شه","nemishe":"نمی‌شه","nemidoonam":"نمی‌دونم","fadat":"فدات","eshgh":"عشق"};
 function normalize(s){let x=String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ـ]/g,"");const d={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};for(const[a,b]of Object.entries(d))x=x.replaceAll(a,b);for(const[k,v]of Object.entries(F).sort((a,b)=>b[0].length-a[0].length)){const e=k.replace(/[.*+?^{}()|[\]\\]/g,"\\$&");x=x.replace(new RegExp("(^|\\s)"+e+"(?=\\s|$)","gi"),"$1"+v)}return fuzzyNormalize(x.replace(/[\u200c\u200f\u202a-\u202e]/g," ").replace(/\s+/g," ").replace(/ ?، ?/g,"، ").replace(/ ?([؟!?])/g,"$1").trim())}
 function editDistance(a,b){const x=String(a),y=String(b);if(Math.abs(x.length-y.length)>2)return 99;const d=Array.from({length:x.length+1},(_,i)=>{const r=new Array(y.length+1);r[0]=i;return r});for(let j=1;j<=y.length;j++)d[0][j]=j;for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));return d[x.length][y.length]}
@@ -65,7 +72,7 @@ for(const [role,items] of Object.entries(L))if(items.some(x=>x===w||w.includes(x
 return{word:w,roles};
 }
 function semanticMeaning(n){
-const ts=tokens(n),lex=ts.map(lexeme),has=r=>lex.some(x=>x.roles.includes(r));
+const ts=tokens(n),lex=ts.map(lexeme),rich=lexicalAnalysis(n),has=r=>lex.some(x=>x.roles.includes(r));
 const meaning={tokens:lex,speechAct:has("question")?"question":has("greeting")?"greeting":has("thanks")?"thanks":has("address")?"address":"statement",address:has("address"),affection:has("affection"),mood:has("mood")||has("lowMood")||has("positiveMood"),moodPolarity:has("lowMood")?"negative":has("positiveMood")?"positive":"unknown",negation:has("negative"),time:ts.find(x=>semanticLexicon().temporal.includes(x))||null};
 if(meaning.address&&ts.length<=3)meaning.speechAct="address";
 if(has("desire"))meaning.speechAct="desire";
@@ -152,5 +159,5 @@ if(!a&&frame.intent==="how")a="روش انجامش رو می‌تونم مرحل
 if(!a&&frame.intent==="question")a="سؤالت رو گرفتم؛ برای جواب قطعی باید داده یا دانش مرتبطش رو از هسته پیدا کنم.";
 if(!a)a="منظورت رو گرفتم، ولی برای پاسخ دقیق هنوز داده کافی درباره این موضوع ندارم.";
 return{ok:true,reply:compose(a,frame.style),frame,source,engine:{name:"powerful-language-engine",version:VERSION}}}
-return{VERSION,normalize,understand,respond,knowledge,semanticMeaning,semanticCompose,lexeme};
+return{VERSION,normalize,understand,respond,knowledge,semanticMeaning,semanticCompose,lexeme,lexicalAnalysis,morphologicalAnalysis,semanticRelations,grammarFrame};
 });
