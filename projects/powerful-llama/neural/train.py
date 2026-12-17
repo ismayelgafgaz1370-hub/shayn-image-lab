@@ -21,6 +21,15 @@ def build_vocab(text):
 def export_linear(weight):
     return weight.detach().cpu().tolist()
 
+class TransformerBlock(nn.Module):
+    def __init__(self, dim):
+        super().__init__()
+        self.Wq=nn.Linear(dim,dim,bias=False); self.Wk=nn.Linear(dim,dim,bias=False)
+        self.Wv=nn.Linear(dim,dim,bias=False); self.Wo=nn.Linear(dim,dim,bias=False)
+        self.g1=nn.Parameter(torch.ones(dim)); self.b1=nn.Parameter(torch.zeros(dim))
+        self.W1=nn.Linear(dim,dim,bias=False); self.W2=nn.Linear(dim,dim,bias=False)
+        self.g2=nn.Parameter(torch.ones(dim)); self.b2=nn.Parameter(torch.zeros(dim))
+
 class TinyCausalTransformer(nn.Module):
     def __init__(self, vocab_size, dim, heads, layers, context):
         super().__init__()
@@ -31,19 +40,7 @@ class TinyCausalTransformer(nn.Module):
         self.pos = nn.Parameter(torch.randn(context, dim) * 0.02)
         self.blocks = nn.ModuleList()
         for _ in range(layers):
-            b = nn.ModuleDict({
-                "Wq": nn.Linear(dim, dim, bias=False),
-                "Wk": nn.Linear(dim, dim, bias=False),
-                "Wv": nn.Linear(dim, dim, bias=False),
-                "Wo": nn.Linear(dim, dim, bias=False),
-                "g1": nn.Parameter(torch.ones(dim)),
-                "b1": nn.Parameter(torch.zeros(dim)),
-                "W1": nn.Linear(dim, dim, bias=False),
-                "W2": nn.Linear(dim, dim, bias=False),
-                "g2": nn.Parameter(torch.ones(dim)),
-                "b2": nn.Parameter(torch.zeros(dim)),
-            })
-            self.blocks.append(b)
+            self.blocks.append(TransformerBlock(dim))
         self.lm_head = nn.Parameter(torch.randn(vocab_size, dim) * 0.02)
 
     def norm(self, x, g, b):
