@@ -15,10 +15,13 @@ Constraints:
 
 Important: adding a Transformer implementation does **not** magically create a capable LLM. A model needs trained parameters. The current repository still contains the deterministic language engine for fallback/testing. The neural path must not be presented as a trained LLaMA until real training has produced model weights.
 
+Training is now real: `train.py` performs gradient-based next-token training from random initialization and exports weights in the same parameter layout consumed by `neural/transformer.js`. PyTorch is used only as the numerical training framework; there are no pretrained model weights.
+
+The repository CI runs a tiny two-step smoke training to prove that the full train/export path works. That smoke model is intentionally not presented as a capable LLM.
+
 Next milestones:
-1. Build a real gradient-training implementation.
-2. Assemble a large, licensed Persian corpus.
-3. Train tokenizer/vocabulary and model.
-4. Export trained weights.
-5. Add neural inference tests.
-6. Make the web/remote engine use the trained model when available.
+1. Assemble a large, licensed Persian corpus.
+2. Train tokenizer/vocabulary and model at useful scale.
+3. Export and version trained weights.
+4. Add neural inference tests using the exported weights.
+5. Make the web/remote engine use the trained model when available.
