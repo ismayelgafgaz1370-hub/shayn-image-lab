@@ -1,7 +1,7 @@
 /* Powerful Language Engine — Unified Core */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const VERSION="1.4.0";
+const VERSION="1.5.0";
 const PersianLexicon=(typeof globalThis!=="undefined"&&globalThis.PowerfulPersianLexicon)?globalThis.PowerfulPersianLexicon:null;
 function lexicalEntry(w){if(!PersianLexicon)return null;const q=clean(w);return PersianLexicon.entries.find(e=>e.word===q)||PersianLexicon.entries.find(e=>e.synonyms&&e.synonyms.includes(q))||null}
 function morphologicalAnalysis(w){const q=clean(w),m=PersianLexicon&&PersianLexicon.morphology;if(!m)return{surface:q,base:q,prefixes:[],suffixes:[],features:[]};let base=q,prefixes=[],suffixes=[];for(const p of [...m.prefixes].sort((a,b)=>b.length-a.length))if(base.startsWith(p)&&base.length>p.length+1){prefixes.push(p);base=base.slice(p.length);break}for(const s of [...m.suffixes].sort((a,b)=>b.length-a.length))if(base.endsWith(s)&&base.length>s.length+1){suffixes.push(s);base=base.slice(0,-s.length);break}const e=lexicalEntry(base)||lexicalEntry(q);return{surface:q,base:e?e.word:base,prefixes,suffixes,features:[...(prefixes.some(x=>m.verbPrefixes.includes(x))?["verb-prefix"]:[]),...(suffixes.some(x=>m.plural.includes(x))?["plural"]:[]),...(suffixes.some(x=>m.comparative.includes(x))?["comparison"]:[])]}}
@@ -102,8 +102,8 @@ function normalizeAffectionVocative(n){
 }
 function semanticMeaning(n){
 const ts=tokens(n),lex=ts.map(lexeme),rich=lexicalAnalysis(n),has=r=>lex.some(x=>x.roles.includes(r)),wellbeing=wellbeingQuestion(n),affectionStmt=affectionStatement(n);
-const possession= /^(?:من|ما|او|اون|تو|شما)\\s+(?:یک|یه|دو|سه|چند|یک‌|یه‌)?[^،؟!?]+\\s+(?:دارم|داری|داره|داریم|دارید|دارند|داشت|داشتم|داشتی|داشتیم|داشتید|داشتند)$/.test(n);
-const friendPossession=/\\b(?:یک|یه|دو|سه|چند)\\s+(?:دوست|رفیق|آشنا|همکار|برادر|خواهر|کتاب|ماشین|خانه|پول|سؤال|مسئله)\\b/.test(n);
+const possession= /^(?:من|ما|او|اون|تو|شما)\s+(?:یک|یه|دو|سه|چند|یک‌|یه‌)?[^،؟!?]+\s+(?:دارم|داری|داره|داریم|دارید|دارند|داشت|داشتم|داشتی|داشتیم|داشتید|داشتند)$/.test(n);
+const friendPossession=/\b(?:یک|یه|دو|سه|چند)\s+(?:دوست|رفیق|آشنا|همکار|برادر|خواهر|کتاب|ماشین|خانه|پول|سؤال|مسئله)\b/.test(n);
 const challenge=/^(?:مگه|مگر)\b/.test(n)||/\b(?:من)\s+(?:پرسیدم|گفتم|خواستم|نگفتم|نپرسیدم)\b/.test(n);
 const correction=/\b(?:اشتباه|غلط|درست نیست|منظورم این نبود|نپرسیدم|نگفتم|نخواستم)\b/.test(n);
 const denialAct=/^(?:نه|نخیر|اصلاً|ابداً)\\b/.test(n);
@@ -155,11 +155,49 @@ for(const o of p.open)for(const d of p.address)for(const m of p.middle)for(const
 if(!candidates.length)return null;
 let idx=(memory||[]).length%candidates.length;return candidates[idx];
 }
+function extractEntities(n){
+ const out=[];
+ const relation=/^(?:من|ما|او|اون|تو|شما)\s+(?:یک|یه|دو|سه|چند)?\s*([^،؟!?]+?)\s+(?:دارم|داری|داره|داریم|دارید|دارند|داشت|داشتم|داشتی|داشتیم|داشتید|داشتند)$/;
+ const m=n.match(relation);
+ if(m)out.push({kind:"possession",value:m[1].trim()});
+ const name=n.match(/^(?:من\s+)?(?:اسمم|نامم|اسم من|نام من)\s*(?:هست|است|می‌باشد|میشه|:)\s*(.+)$/);
+ if(name)out.push({kind:"name",value:name[1].trim()});
+ return out;
+}
+function resolveReference(n,memory){
+ const users=(memory||[]).filter(x=>x.role==="user");
+ const previous=users.at(-2)?.text||"";
+ const prev=clean(previous);
+ const referents=[];
+ const pronouns=["اون","او","این","همون","همین","اون رو","این رو","همونو","اینو"];
+ if(pronouns.some(p=>tokens(n).includes(p))||/\b(?:اون|او|این|همون|همین)\b/.test(n)){
+   const entities=extractEntities(prev);
+   if(entities.length)referents.push(...entities);
+   else {
+     const t=tokens(prev).filter(x=>!["من","تو","ما","شما","را","رو","به","از","در","برای","با","است","هست","بود","شد"].includes(x));
+     if(t.length)referents.push({kind:"topic",value:t.sort((a,b)=>b.length-a.length)[0]});
+   }
+ }
+ return referents;
+}
+function semanticMemory(memory){
+ const out={facts:[],entities:[],topics:[]};
+ for(const m of memory||[]){
+   if(m.role!=="user")continue;
+   const n=clean(m.text);
+   out.facts.push(...facts([m]));
+   out.entities.push(...extractEntities(n));
+   const t=topic(n); if(t)out.topics.push(t);
+ }
+ return out;
+}
 function understand(message,memory){
 const n=clean(message),users=(memory||[]).filter(x=>x.role==="user"),assistants=(memory||[]).filter(x=>x.role==="assistant"),last=users.at(-1);
 const previousAssistant=assistants.at(-1)?.text||null;
+const semanticMem=semanticMemory(memory);
+const references=resolveReference(message,memory);
 const repeatedUser=users.slice(0,-1).some(x=>clean(x.text)===n);
-return{text:message,normalized:n,tokens:tokens(n),intent:intent(n),topic:topic(n),facts:facts(memory),style:style(memory),semantic:semanticMeaning(n),lastUser:last?.text||null,previousUser:users.length>1?users.at(-2).text:null,previousAssistant,repeatedUser}
+return{text:message,normalized:n,tokens:tokens(n),intent:intent(n),topic:topic(n),facts:facts(memory),style:style(memory),semantic:semanticMeaning(n),lastUser:last?.text||null,previousUser:users.length>1?users.at(-2).text:null,previousAssistant,repeatedUser,semanticMemory:semanticMem,references}
 }
 function previousKnowledge(message,memory){
 const users=(memory||[]).filter(x=>x.role==="user");
@@ -201,6 +239,14 @@ if(!a&&/[a-zA-Z]/.test(original)){const z=normalize(original);if(z!==original.to
 if(!a){const x=arithmetic(n);if(x!=null)a="حاصلش می‌شه: "+(Math.round(x*1e10)/1e10)}
 if(!a){const l=logicAnswer(n);if(l)a=l}
 if(!a){const rd=relativeDay(n);if(rd)a=rd}
+if(!a&&frame.references.length&&/^(?:اون|او|این|همون|همین|اون رو|این رو|همونو|اینو)/.test(n)){
+ const ref=frame.references[0].value;
+ if(/(?:چیه|چیست|کیه|کیست|کجاست|کجایی|چطوره|چطوری)/.test(n))
+   a="اگر منظورت «"+ref+"» است، سؤال را به همان مورد وصل کردم؛ دقیق‌تر بگو درباره‌اش چه می‌خواهی بدانم.";
+ else
+   a="منظورت را به «"+ref+"» وصل کردم و از همان زمینه ادامه می‌دهم.";
+ source="semantic-context";
+}
 if(!a){const pk=previousKnowledge(original,memory);if(pk){a=pk.answer;source="context-knowledge"}}
 if(!a&&/^(?:اون|این|همون|همین|این موضوع|اون موضوع)\s*(?:چیه|چی بود|چطور|چطوره)?$/.test(n)&&frame.previousUser)a="اگه منظورت حرف قبلیه، به «"+frame.previousUser+"» برمی‌گردم؛ دقیقاً بگو کدوم بخشش رو می‌خوای.";
 if(!a&&/^(?:چرا|چطور|چه جوری|چجوری)\s+(?:این|اون|همین|اونطوری|اینطوری)/.test(n)&&frame.previousUser)a="این رو به حرف قبلیت وصل می‌کنم: «"+frame.previousUser+"». حالا علت یا روشش رو از همین زمینه بررسی می‌کنم.";
@@ -229,5 +275,5 @@ if(!a&&frame.intent==="how")a="روش انجامش رو می‌تونم مرحل
 if(!a&&frame.intent==="question")a="سؤالت رو گرفتم؛ برای جواب قطعی باید داده یا دانش مرتبطش رو از هسته پیدا کنم.";
 if(!a)a="منظورت رو گرفتم، ولی برای پاسخ دقیق هنوز داده کافی درباره این موضوع ندارم.";
 return{ok:true,reply:compose(a,frame.style),frame,source,engine:{name:"powerful-language-engine",version:VERSION}}}
-return{VERSION,normalize,understand,respond,knowledge,semanticMeaning,semanticCompose,lexeme,lexicalAnalysis,morphologicalAnalysis,semanticRelations,grammarFrame};
+return{VERSION,normalize,understand,respond,knowledge,semanticMeaning,semanticCompose,lexeme,lexicalAnalysis,morphologicalAnalysis,semanticRelations,grammarFrame,semanticMemory,resolveReference,extractEntities};
 });
