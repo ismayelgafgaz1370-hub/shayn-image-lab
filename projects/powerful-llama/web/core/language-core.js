@@ -1,7 +1,7 @@
 /* Powerful Language Engine — Unified Core */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const VERSION="1.0.0";
+const VERSION="1.1.0";
 const PersianLexicon=(typeof globalThis!=="undefined"&&globalThis.PowerfulPersianLexicon)?globalThis.PowerfulPersianLexicon:null;
 function lexicalEntry(w){if(!PersianLexicon)return null;const q=clean(w);return PersianLexicon.entries.find(e=>e.word===q)||PersianLexicon.entries.find(e=>e.synonyms&&e.synonyms.includes(q))||null}
 function morphologicalAnalysis(w){const q=clean(w),m=PersianLexicon&&PersianLexicon.morphology;if(!m)return{surface:q,base:q,prefixes:[],suffixes:[],features:[]};let base=q,prefixes=[],suffixes=[];for(const p of [...m.prefixes].sort((a,b)=>b.length-a.length))if(base.startsWith(p)&&base.length>p.length+1){prefixes.push(p);base=base.slice(p.length);break}for(const s of [...m.suffixes].sort((a,b)=>b.length-a.length))if(base.endsWith(s)&&base.length>s.length+1){suffixes.push(s);base=base.slice(0,-s.length);break}const e=lexicalEntry(base)||lexicalEntry(q);return{surface:q,base:e?e.word:base,prefixes,suffixes,features:[...(prefixes.some(x=>m.verbPrefixes.includes(x))?["verb-prefix"]:[]),...(suffixes.some(x=>m.plural.includes(x))?["plural"]:[]),...(suffixes.some(x=>m.comparative.includes(x))?["comparison"]:[])]}}
@@ -45,7 +45,7 @@ for(const e of memory||[]){
 }
 return out;
 }
-function intent(n){if(/^(سلام|درود|صبح بخیر|شب بخیر|سلامتی|خسته نباشی)/.test(n))return"greeting";if(/^(ممنون|مرسی|متشکرم|دمت گرم|فدات)/.test(n))return"thanks";if(/^(خوبی|چطوری|حالت چطوره)/.test(n))return"wellbeing";if(/^(عشق|عزیزم|نفسم|گلم|جونم|رفیق|داداش|داش)$/.test(n))return"affection";if(/^(چرا|به چه دلیل)/.test(n))return"why";if(/^(چطور|چه جوری|چجوری)/.test(n))return"how";if(/^(چی|چه چیزی|چیه|کدوم|کدام)/.test(n))return"what";if(/^(کجا|کجاست|کجایی)/.test(n))return"where";if(/^(کی|چه زمانی|چه موقع)/.test(n))return"when";if(/\?$/.test(n)||/^(آیا|میشه|می‌شه)/.test(n))return"question";if(/^(من|اسمم|نامم)/.test(n))return"self";return"statement"}
+function intent(n){if(/^(سلام|درود|صبح بخیر|شب بخیر|سلامتی|خسته نباشی)/.test(n))return"greeting";if(/^(ممنون|مرسی|متشکرم|دمت گرم|فدات)/.test(n))return"thanks";if(/(?:^|\s)(?:خوبی|چطوری|چه طوری|حالت چطوره|اوضاعت چطوره|اوضاعت خوبه|حال و احوالت چطوره|چه خبر ازت)(?:\s|[؟?!]|$)/.test(n)||/^(?:حالت|اوضاعت|حال و احوالت)\s+(?:چطوره|چطوری|خوبه|خوب هست|چه طوره)/.test(n))return"wellbeing";if(/^(عشق|عزیزم|نفسم|گلم|جونم|رفیق|داداش|داش)$/.test(n))return"affection";if(/^(چرا|به چه دلیل)/.test(n))return"why";if(/^(چطور|چه جوری|چجوری)/.test(n))return"how";if(/^(چی|چه چیزی|چیه|کدوم|کدام)/.test(n))return"what";if(/^(کجا|کجاست|کجایی)/.test(n))return"where";if(/^(کی|چه زمانی|چه موقع)/.test(n))return"when";if(/\?$/.test(n)||/^(آیا|میشه|می‌شه)/.test(n))return"question";if(/^(من|اسمم|نامم)/.test(n))return"self";return"statement"}
 function topic(n){const stop=new Set(["من","تو","ما","شما","این","اون","که","را","رو","به","از","در","برای","با","چی","چه","چرا","چطور","کجا","کی","آیا","است","هست","هستم","می","کنم"]);return tokens(n).filter(x=>!stop.has(x)).sort((a,b)=>b.length-a.length)[0]||null}
 function style(memory){const n=normalize((memory||[]).filter(x=>x.role==="user").map(x=>x.text).join(" "));return{register:/(داداش|داش|عشقم|نفسم|گلم|رفیق|دمت گرم|فدات)/.test(n)?"casual":"neutral",warmth:/(عشقم|نفسم|گلم|جونم|عزیزم|فدات|قربونت)/.test(n)?2:0}}
 function compose(a,st){if(st.register==="casual"){a=a.replace(/اگر/g,"اگه").replace(/می‌توانم/g,"می‌تونم").replace(/می‌توانیم/g,"می‌تونیم").replace(/درباره/g,"راجع به");if(st.warmth>=2&&!/[❤️😊😄]/.test(a))a+=" ❤️"}return a}
@@ -73,8 +73,8 @@ return{word:w,roles};
 }
 function semanticMeaning(n){
 const ts=tokens(n),lex=ts.map(lexeme),rich=lexicalAnalysis(n),has=r=>lex.some(x=>x.roles.includes(r));
-const challenge=/^(?:مگه|مگر)\\b/.test(n)||/\\b(?:من)\\s+(?:پرسیدم|گفتم|خواستم|نگفتم|نپرسیدم)\\b/.test(n);
-const correction=/\\b(?:اشتباه|غلط|درست نیست|منظورم این نبود|نپرسیدم|نگفتم|نخواستم)\\b/.test(n);
+const challenge=/^(?:مگه|مگر)\b/.test(n)||/\b(?:من)\s+(?:پرسیدم|گفتم|خواستم|نگفتم|نپرسیدم)\b/.test(n);
+const correction=/\b(?:اشتباه|غلط|درست نیست|منظورم این نبود|نپرسیدم|نگفتم|نخواستم)\b/.test(n);
 const denialAct=/^(?:نه|نخیر|اصلاً|ابداً)\\b/.test(n);
 const meaning={tokens:lex,speechAct:has("question")?"question":has("greeting")?"greeting":has("thanks")?"thanks":has("address")?"address":"statement",address:has("address"),affection:has("affection"),mood:has("mood")||has("lowMood")||has("positiveMood"),moodPolarity:has("lowMood")?"negative":has("positiveMood")?"positive":"unknown",negation:has("negative"),time:ts.find(x=>semanticLexicon().temporal.includes(x))||null,challenge,correction,denialAct};
 if(challenge||correction)meaning.speechAct="correction";
