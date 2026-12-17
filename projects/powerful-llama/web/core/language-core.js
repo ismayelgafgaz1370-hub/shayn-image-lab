@@ -1,7 +1,7 @@
 /* Powerful Language Engine — Unified Core */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const VERSION="1.2.0";
+const VERSION="1.3.0";
 const PersianLexicon=(typeof globalThis!=="undefined"&&globalThis.PowerfulPersianLexicon)?globalThis.PowerfulPersianLexicon:null;
 function lexicalEntry(w){if(!PersianLexicon)return null;const q=clean(w);return PersianLexicon.entries.find(e=>e.word===q)||PersianLexicon.entries.find(e=>e.synonyms&&e.synonyms.includes(q))||null}
 function morphologicalAnalysis(w){const q=clean(w),m=PersianLexicon&&PersianLexicon.morphology;if(!m)return{surface:q,base:q,prefixes:[],suffixes:[],features:[]};let base=q,prefixes=[],suffixes=[];for(const p of [...m.prefixes].sort((a,b)=>b.length-a.length))if(base.startsWith(p)&&base.length>p.length+1){prefixes.push(p);base=base.slice(p.length);break}for(const s of [...m.suffixes].sort((a,b)=>b.length-a.length))if(base.endsWith(s)&&base.length>s.length+1){suffixes.push(s);base=base.slice(0,-s.length);break}const e=lexicalEntry(base)||lexicalEntry(q);return{surface:q,base:e?e.word:base,prefixes,suffixes,features:[...(prefixes.some(x=>m.verbPrefixes.includes(x))?["verb-prefix"]:[]),...(suffixes.some(x=>m.plural.includes(x))?["plural"]:[]),...(suffixes.some(x=>m.comparative.includes(x))?["comparison"]:[])]}}
@@ -59,7 +59,8 @@ function style(memory){const n=normalize((memory||[]).filter(x=>x.role==="user")
 function compose(a,st){if(st.register==="casual"){a=a.replace(/اگر/g,"اگه").replace(/می‌توانم/g,"می‌تونم").replace(/می‌توانیم/g,"می‌تونیم").replace(/درباره/g,"راجع به");if(st.warmth>=2&&!/[❤️😊😄]/.test(a))a+=" ❤️"}return a}
 function semanticLexicon(){
 return{
- address:["عشقم","نفسم","گلم","جونم","عزیزم","رفیق","دوست"],
+ address:["عشقم","نفسم","گلم","جونم","عزیزم","رفیق","عزیز","نفسمی","گلمی","جونمی","عشقم"],
+
  affection:["عشق","عشقم","نفسم","گلم","جونم","عزیزم","فدات","قربونت"],
  mood:["حوصله","حال","احساس","خوشحال","ناراحت","خسته","خوب"],
  lowMood:["ندارم","نداشتم","نداشتی","نداشت","بی‌حوصله","حوصله ندارم","حوصله نداشتم","حال ندارم","حال نداشتم"],
@@ -80,6 +81,25 @@ const w=clean(word),L=semanticLexicon(),roles=[];
 for(const [role,items] of Object.entries(L))if(items.some(x=>x===w||w.includes(x)||x.includes(w)))roles.push(role);
 return{word:w,roles};
 }
+function affectionStatement(n){
+ const ts=tokens(n);
+ const joined=ts.join(" ");
+ const direct=["عاشقتم","عاشق توام","عاشق تو هستم","دوستت دارم","خیلی دوستت دارم"];
+ if(direct.some(x=>joined===x||n===x))return true;
+ const hasLove=ts.some(x=>x==="دوست"||x==="عاشق");
+ const hasTarget=ts.some(x=>["ت","تو","تورو","تو رو"].includes(x))||/دوستت|عاشقتم|عاشقتم/.test(n);
+ const hasVerb=ts.some(x=>["دارم","داریم","هستم","هست"].includes(x));
+ return (hasLove&&hasVerb)||hasTarget&&hasLove;
+}
+function normalizeAffectionVocative(n){
+ const ts=tokens(n);
+ if(ts.length===1){
+   const w=ts[0];
+   const forms={نفسمی:"نفسم",گلمی:"گلم",جونمی:"جونم",عشقم:"عشقم"};
+   if(forms[w])return forms[w];
+ }
+ return n;
+}
 function semanticMeaning(n){
 const ts=tokens(n),lex=ts.map(lexeme),rich=lexicalAnalysis(n),has=r=>lex.some(x=>x.roles.includes(r)),wellbeing=wellbeingQuestion(n);
 const challenge=/^(?:مگه|مگر)\b/.test(n)||/\b(?:من)\s+(?:پرسیدم|گفتم|خواستم|نگفتم|نپرسیدم)\b/.test(n);
@@ -88,7 +108,7 @@ const denialAct=/^(?:نه|نخیر|اصلاً|ابداً)\\b/.test(n);
 const meaning={tokens:lex,speechAct:wellbeing?"wellbeing":has("question")?"question":has("greeting")?"greeting":has("thanks")?"thanks":has("address")?"address":"statement",address:has("address"),affection:has("affection"),mood:has("mood")||has("lowMood")||has("positiveMood"),moodPolarity:has("lowMood")?"negative":has("positiveMood")?"positive":"unknown",negation:has("negative"),time:ts.find(x=>semanticLexicon().temporal.includes(x))||null,challenge,correction,denialAct};
 if(challenge||correction)meaning.speechAct="correction";
 if(meaning.address&&ts.length<=3)meaning.speechAct="address";
-if(has("affectionStatement")){meaning.speechAct="affection_statement";meaning.affection=true;meaning.target="you";}
+if(affectionStmt){meaning.speechAct="affection_statement";meaning.affection=true;meaning.target="you";}
 if(has("desire"))meaning.speechAct="desire";
 if(has("solitude")&&has("desire"))meaning.speechAct="desire_solitude";
 if(meaning.mood&&meaning.speechAct==="statement")meaning.speechAct="mood_statement";
@@ -158,7 +178,7 @@ if(!/فردا/.test(n))return null;
 const days=["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"];
 const d=new Date();d.setDate(d.getDate()+1);return "فردا "+days[d.getDay()]+" است.";
 }
-function respond(message,memory=[]){const original=String(message??""),n=clean(original);if(!n)return{ok:false,reply:"پیام خالی است."};const frame=understand(original,memory);let a=null,source="core";const f=frame.facts.find(x=>x.type==="name");
+function respond(message,memory=[]){const original=String(message??""),n=normalizeAffectionVocative(clean(original));if(!n)return{ok:false,reply:"پیام خالی است."};const frame=understand(original,memory);let a=null,source="core";const f=frame.facts.find(x=>x.type==="name");
 if(frame.semantic.speechAct==="correction" || (frame.semantic.denialAct && frame.previousAssistant)){
  const prev=clean(frame.previousAssistant||"");
  const prevAsked=prev && /[؟?]$/.test(prev);
