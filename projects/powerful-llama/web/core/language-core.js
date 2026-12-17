@@ -1,7 +1,7 @@
 /* Powerful Language Engine — Unified Core */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const VERSION="0.5.0";
+const VERSION="0.5.1";
 const F={"salam":"سلام","salamti":"سلامتی","khubi":"خوبی","khobi":"خوبی","chetori":"چطوری","kojayi":"کجایی","che khabar":"چه خبر","chikhabar":"چه خبر","chikar mikoni":"چیکار می‌کنی","man":"من","to":"تو","tu":"تو","ma":"ما","shoma":"شما","oon":"اون","on":"اون","in":"این","esmam":"اسمم","kiam":"کی‌ام","kim":"کیم","chi":"چی","che":"چه","chera":"چرا","chejuri":"چه‌جوری","chejori":"چه‌جوری","mitooni":"می‌تونی","mitoni":"می‌تونی","mikham":"می‌خوام","nemikham":"نمی‌خوام","merci":"مرسی","merc":"مرسی","mamnoon":"ممنون","ok":"اوکی","are":"آره","na":"نه","bale":"بله","lotfan":"لطفاً","farda":"فردا","emrooz":"امروز","alan":"الان","gheymat":"قیمت","dollar":"دلار","toman":"تومان","khobe":"خوبه","khoob":"خوب","chek":"چک","dorost":"درست","kon":"کن","mikonam":"می‌کنم","mikoni":"می‌کنی","mishe":"می‌شه","nemishe":"نمی‌شه","nemidoonam":"نمی‌دونم","fadat":"فدات","eshgh":"عشق"};
 function normalize(s){let x=String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ـ]/g,"");const d={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};for(const[a,b]of Object.entries(d))x=x.replaceAll(a,b);for(const[k,v]of Object.entries(F).sort((a,b)=>b[0].length-a[0].length)){const e=k.replace(/[.*+?^{}()|[\]\\]/g,"\\$&");x=x.replace(new RegExp("(^|\\s)"+e+"(?=\\s|$)","gi"),"$1"+v)}return x.replace(/[\u200c\u200f\u202a-\u202e]/g," ").replace(/\s+/g," ").replace(/ ?، ?/g,"، ").replace(/ ?([؟!?])/g,"$1").trim()}
 function clean(s){return normalize(s).replace(/[!؟?.,؛:]+$/g,"").trim()} function tokens(s){return clean(s).split(/[^\p{L}\p{N}_]+/u).filter(Boolean)}
@@ -42,8 +42,8 @@ function style(memory){const n=normalize((memory||[]).filter(x=>x.role==="user")
 function compose(a,st){if(st.register==="casual"){a=a.replace(/اگر/g,"اگه").replace(/می‌توانم/g,"می‌تونم").replace(/می‌توانیم/g,"می‌تونیم").replace(/درباره/g,"راجع به");if(st.warmth>=2&&!/[❤️😊😄]/.test(a))a+=" ❤️"}return a}
 function wordCompose(intent,st,memory){
 const pool={
-wellbeing:{open:["خوبم","خوبم که","فعلاً خوبم"],address:["داش","رفیق","عزیزم"],middle:["مرسی که پرسیدی","ممنون که پرسیدی","دمت گرم که پرسیدی"],close:["تو چطوری؟","تو خوبی؟","خودت چطوری؟"]},
-greeting:{open:["سلام","سلام و علیک","سلام داش"],address:["داش","رفیق","عزیزم"],middle:["خوش اومدی","چه خبر","خوبی"],close:["تو چطوری؟","چه خبر ازت؟",""]},
+wellbeing:{open:["خوبم","خوبم که","فعلاً خوبم"],address:["رفیق","عزیزم"],middle:["مرسی که پرسیدی","ممنون که پرسیدی","دمت گرم که پرسیدی"],close:["تو چطوری؟","تو خوبی؟","خودت چطوری؟"]},
+greeting:{open:["سلام","سلام و علیک","درود"],address:["داش","رفیق","عزیزم"],middle:["خوش اومدی","چه خبر","خوبی"],close:["تو چطوری؟","چه خبر ازت؟",""]},
 thanks:{open:["خواهش می‌کنم","قربونت","فدات"],address:["داش","رفیق","عزیزم"],middle:["مرسی که گفتی","در خدمتم","چیزی نیست"],close:["❤️","😄",""]}
 };
 const p=pool[intent];if(!p)return null;
@@ -83,7 +83,7 @@ const d=new Date();d.setDate(d.getDate()+1);return "فردا "+days[d.getDay()]+
 }
 function respond(message,memory=[]){const original=String(message??""),n=clean(original);if(!n)return{ok:false,reply:"پیام خالی است."};const frame=understand(original,memory);let a=null,source="core";const f=frame.facts.find(x=>x.type==="name");
 if(/^(?:من کیم|من کی هستم|اسمم چیه|اسم من چیه|نامم چیه|منو می‌شناسی)$/.test(n))a=f?"تو "+f.value+" هستی ❤️":"هنوز اسمت رو از خودت نگفتی؛ اگه بگی، توی همین گفت‌وگو یادت می‌مونه.";
-if(!a&&/[a-zA-Z]/.test(original)){const z=normalize(original);if(z!==original.toLowerCase().trim())a="منظورت رو این‌طور فهمیدم: «"+z+"»؛ ادامه بده داش."}
+if(!a&&/[a-zA-Z]/.test(original)){const z=normalize(original);if(z!==original.toLowerCase().trim())a="منظورت رو این‌طور فهمیدم: «"+z+"»؛ ادامه بده."}
 if(!a){const x=arithmetic(n);if(x!=null)a="حاصلش می‌شه: "+(Math.round(x*1e10)/1e10)}
 if(!a){const l=logicAnswer(n);if(l)a=l}
 if(!a){const rd=relativeDay(n);if(rd)a=rd}
@@ -91,8 +91,8 @@ if(!a){const pk=previousKnowledge(original,memory);if(pk){a=pk.answer;source="co
 if(!a&&/^(?:اون|این|همون|همین|این موضوع|اون موضوع)\s*(?:چیه|چی بود|چطور|چطوره)?$/.test(n)&&frame.previousUser)a="اگه منظورت حرف قبلیه، به «"+frame.previousUser+"» برمی‌گردم؛ دقیقاً بگو کدوم بخشش رو می‌خوای.";
 if(!a&&/^(?:چرا|چطور|چه جوری|چجوری)\s+(?:این|اون|همین|اونطوری|اینطوری)/.test(n)&&frame.previousUser)a="این رو به حرف قبلیت وصل می‌کنم: «"+frame.previousUser+"». حالا علت یا روشش رو از همین زمینه بررسی می‌کنم.";
 if(!a&&/^نه\b/.test(n))a="باشه، پس گزاره قبلی رو رد کردی؛ حرف جدیدت رو مبنا می‌گیرم.";
-if(!a&&frame.intent==="greeting")a=wordCompose("greeting",frame.style,memory)||"سلام داش 😄";
-if(!a&&frame.intent==="thanks")a=wordCompose("thanks",frame.style,memory)||"قربونت داش ❤️";if(!a&&frame.intent==="wellbeing")a=wordCompose("wellbeing",frame.style,memory)||"خوبم داش، مرسی که پرسیدی. تو چطوری؟";
+if(!a&&frame.intent==="greeting")a=wordCompose("greeting",frame.style,memory)||"سلام 😄";
+if(!a&&frame.intent==="thanks")a=wordCompose("thanks",frame.style,memory)||"قربونت ❤️";if(!a&&frame.intent==="wellbeing")a=wordCompose("wellbeing",frame.style,memory)||"خوبم، مرسی که پرسیدی. تو چطوری؟";
 if(!a){const k=retrieve(n);if(k){a=k.answer;source="knowledge"}}
 if(!a&&frame.intent==="what")a="می‌فهمم درباره «"+(frame.topic||"این موضوع")+"» می‌پرسی؛ برای جواب دقیق باید دانش مرتبط با همون مفهوم رو داشته باشم.";
 if(!a&&frame.intent==="why")a="برای اینکه دقیق جواب بدم، موضوعی که می‌خوای علتش رو بررسی کنم مشخص کن.";
