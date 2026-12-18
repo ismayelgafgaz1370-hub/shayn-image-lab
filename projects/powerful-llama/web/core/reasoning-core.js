@@ -2,7 +2,7 @@
 (function(root){
 "use strict";
 const VERSION="0.4.0";
-function norm(s){return String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[؟?!.،؛:]+$/g,"").replace(/\s+/g," ").trim()}
+function norm(s){return String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/\b(بزرگتر|بزرگ‌تر)ه\b/g,"بزرگتر است").replace(/\b(کوچکتر|کوچک‌تر|کوچیکتر|کوچیک‌تر)ه\b/g,"کوچکتر است").replace(/\b(?:مساویه)\b/g,"مساوی است").replace(/[؟?!.،؛:]+$/g,"").replace(/\s+/g," ").trim()}
 function strip(x){return norm(x).replace(/^(?:یک|یه|این|اون|همین|همون)\s+/,"").replace(/\s+(?:است|هست|بود|شد|شود|می‌شود|میباشد|می‌باشد)$/,"").trim()}
 function arithmetic(q){
  const s=norm(q).replace(/جمع\s+با/g,"+").replace(/به\s+علاوه/g,"+").replace(/منهای/g,"-").replace(/ضرب\s+در/g,"*").replace(/ضرب\s*در/g,"*").replace(/تقسیم\s+بر/g,"/").replace(/تقسیم\s*در/g,"/");
@@ -48,6 +48,7 @@ function parseStatement(s){
  const q=norm(s).replace(/^آیا\s+/,"");let m;
  m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"gt",m[2],true);
  m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"lt",m[2],true);
+ m=q.match(/^(.+?)\s+با\s+(.+?)\s+(?:برابر|مساوی)(?:\s+(?:است|هست|بود|شد))?$/);if(m)return fact(m[1],"eq",m[2]);
  m=q.match(/^(.+?)\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"property",m[2],true);
  m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);if(m)return fact(m[1],"gt",m[2]);
  m=q.match(/^(.+?)\s+از\s+(.+?)\s+(?:بزرگتر|بزرگ‌تر)(?:\s+(?:است|هست))?$/);if(m)return fact(m[1],"gt",m[2]);
@@ -93,7 +94,8 @@ function relationQuery(q){
   [/^(.+?)\s+از\s+(.+?)\s+(کوچکتر|کوچک‌تر)(?:\s+(?:است|هست))?$/,"lt"],
   [/^(.+?)\s+(باعث|سبب)\s+(.+)$/,"cause"],
   [/^(.+?)\s+(بخشی از|جزو|عضوی از)\s+(.+)$/,"part_of"],
-  [/^(.+?)\s+(داخل|در)\s+(.+?)(?:\s+(?:است|هست))?$/,"inside"],
+  [/^(.+?)\s+(داخل|داخلِ|در)\s+(.+?)(?:\s+(?:است|هست))?$/,"inside"],
+  [/^(.+?)\s+با\s+(.+?)\s+(?:برابر|مساوی)(?:\s+(?:است|هست))?$/,"eq"],
   [/^(.+?)\s+قبل از\s+(.+?)(?:\s+(?:است|هست))?$/,"before"],
   [/^(.+?)\s+بعد از\s+(.+?)(?:\s+(?:است|هست))?$/,"after"],
   [/^(.+?)\s+(دوست|دشمن)\s+(.+)$/,"relation"]
@@ -142,6 +144,7 @@ function universalAnswer(q,facts){
 }
 function conditionalAnswer(q,facts,knowledge,memory){
  const s=norm(q);
+ const premiseKey=x=>norm(x).replace(/^اگر\s+/,"").replace(/\bمی‌/g,"").replace(/\bمی/g,"").replace(/\bب(?=\S{2,})/g,"").replace(/د\b/g,"").trim();
  const c0=conditional(s);
  if(c0){
   const ifn=strip(c0.if), direct=facts.find(f=>!f.negated&&(f.subject===ifn||strip(f.subject)===ifn));
@@ -151,7 +154,7 @@ function conditionalAnswer(q,facts,knowledge,memory){
  const ifn=strip(c.if), premise=facts.find(f=>!f.negated&&(f.subject===ifn||ifn.includes(f.subject)));
  if(premise)return {answer:"با برقرار بودن شرط «"+c.if+"»، نتیجهٔ منطقی «"+c.then+"» به دست می‌آید.",confidence:.92,mode:"modus-ponens"};
  const raw=(memory||[]).filter(e=>e.role==="user").map(e=>strip(e.text));
- if(raw.some(x=>x===ifn||x.includes(ifn)||ifn.includes(x)))return {answer:"شرط در اطلاعات گفتگو برقرار است؛ نتیجهٔ منطقی آن «"+c.then+"» است.",confidence:.94,mode:"modus-ponens"};
+ if(raw.some(x=>x===ifn||x.includes(ifn)||ifn.includes(x)||premiseKey(x)===premiseKey(ifn)))return {answer:"شرط در اطلاعات گفتگو برقرار است؛ نتیجهٔ منطقی آن «"+c.then+"» است.",confidence:.94,mode:"modus-ponens"};
  const k=knowledge?.find?.(x=>(x.keys||[]).some(y=>strip(y)===ifn));
  if(k)return {answer:"با فرض «"+c.if+"»، دانش مرتبط می‌گوید: "+k.answer,confidence:.84,mode:"conditional-knowledge"};
  return null;
