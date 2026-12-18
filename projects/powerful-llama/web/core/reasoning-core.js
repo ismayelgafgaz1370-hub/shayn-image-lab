@@ -2,7 +2,7 @@
 (function(root){
 "use strict";
 const VERSION="0.4.0";
-function norm(s){return String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/\b(بزرگتر|بزرگ‌تر)ه\b/g,"بزرگتر است").replace(/\b(کوچکتر|کوچک‌تر|کوچیکتر|کوچیک‌تر)ه\b/g,"کوچکتر است").replace(/\b(?:مساویه)\b/g,"مساوی است").replace(/[؟?!.،؛:]+$/g,"").replace(/\s+/g," ").trim()}
+function norm(s){return String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/(بزرگتر|بزرگ‌تر)ه/g,"بزرگتر است").replace(/(کوچکتر|کوچک‌تر|کوچیکتر|کوچیک‌تر)ه/g,"کوچکتر است").replace(/\b(?:مساویه)\b/g,"مساوی است").replace(/[؟?!.،؛:]+$/g,"").replace(/\s+/g," ").trim()}
 function strip(x){return norm(x).replace(/^(?:یک|یه|این|اون|همین|همون)\s+/,"").replace(/\s+(?:است|هست|بود|شد|شود|می‌شود|میباشد|می‌باشد)$/,"").trim()}
 function arithmetic(q){
  const s=norm(q).replace(/جمع\s+با/g,"+").replace(/به\s+علاوه/g,"+").replace(/منهای/g,"-").replace(/ضرب\s+در/g,"*").replace(/ضرب\s*در/g,"*").replace(/تقسیم\s+بر/g,"/").replace(/تقسیم\s*در/g,"/");
@@ -144,7 +144,7 @@ function universalAnswer(q,facts){
 }
 function conditionalAnswer(q,facts,knowledge,memory){
  const s=norm(q);
- const premiseKey=x=>norm(x).replace(/^اگر\s+/,"").replace(/\bمی‌/g,"").replace(/\bمی/g,"").replace(/\bب(?=\S{2,})/g,"").replace(/د\b/g,"").trim();
+ const premiseKey=x=>norm(x).replace(/^اگر\s+/,"").split(/\s+/).map(t=>t.replace(/^(?:می‌|می|ب)/,"").replace(/د$/,"")).join(" ").trim();
  const c0=conditional(s);
  if(c0){
   const ifn=strip(c0.if), direct=facts.find(f=>!f.negated&&(f.subject===ifn||strip(f.subject)===ifn));
