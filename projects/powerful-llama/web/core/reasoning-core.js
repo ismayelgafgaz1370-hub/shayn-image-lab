@@ -183,12 +183,9 @@ function solve(message,frame,memory,knowledge){
  }
  const simple=parseStatement(q);
  if(simple){
-  if(simple.predicate==="is"&&simple.object==="true"){
-   const p=proofFor(simple.subject,simple.predicate,simple.object,expanded);
-   if(p?.ok)return {answer:"این گزاره با اطلاعات موجود سازگار است.",confidence:.96,mode:"statement-verification"};
-  }
   const p=proofFor(simple.subject,simple.predicate,simple.object,expanded);
   if(p?.ok)return {answer:"این گزاره با اطلاعات موجود سازگار است.",confidence:.96,mode:"statement-verification"};
+  if(p?.source==="negated")return {answer:"نه؛ این گزاره با اطلاعات موجود رد شده است.",confidence:.97,mode:"statement-negation"};
  }
  return null;
 }
