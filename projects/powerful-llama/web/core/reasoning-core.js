@@ -18,8 +18,10 @@ function factsFromMemory(memory){
   m=s.match(/^(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"is","true",true));
   m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"gt",m[2],true));
   m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"lt",m[2],true));
-  m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);if(m)push(fact(m[1],"gt",m[2]));
-  m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);if(m)push(fact(m[1],"lt",m[2]));
+  m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"gt",m[2],true));
+  m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)(?!\s+(?:نیست|نبود|نشد))$/);if(m)push(fact(m[1],"gt",m[2]));
+  m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"lt",m[2],true));
+  m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)(?!\s+(?:نیست|نبود|نشد))$/);if(m)push(fact(m[1],"lt",m[2]));
   m=s.match(/^(.+?)\s+(?:سنگین‌تر|سنگین تر)\s+از\s+(.+)$/);if(m)push(fact(m[1],"gt_weight",m[2]));
   m=s.match(/^(.+?)\s+(?:برابر|مساوی)\s+(?:با\s+)?(.+)$/);if(m)push(fact(m[1],"eq",m[2]));
   m=s.match(/^(.+?)\s+(?:دوست|دشمن)\s+(.+)$/);if(m)push(fact(m[1],"relation",m[2],false,"memory",{symmetric:true}));
@@ -42,7 +44,7 @@ function conditional(q){
  return p.length<2?null:{if:strip(p[0]),then:strip(p.slice(1).join(" "))};
 }
 function parseStatement(s){
- const q=norm(s);let m=q.match(/^(.+?)\s+(?:است|هست|بود|شد)$/);if(m)return fact(m[1],"is","true");
+ const q=norm(s).replace(/^آیا\s+/,"");let m=q.match(/^(.+?)\s+(?:است|هست|بود|شد)$/);if(m)return fact(m[1],"is","true");
  m=q.match(/^(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"is","true",true);
  m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"gt",m[2],true);
  m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"lt",m[2],true);
@@ -107,10 +109,12 @@ function proofFor(subject,predicate,object,facts){
 }
 function causalAnswer(q,facts){
  const s=norm(q);
+ const clean=x=>strip(x).replace(/\b(?:شد|شود|شدن|است|هست)\b/g," ").replace(/\s+/g," ").trim();
+ const related=(a,b)=>{const A=new Set(clean(a).split(" ").filter(Boolean)),B=new Set(clean(b).split(" ").filter(Boolean));if(!A.size||!B.size)return false;const hit=[...A].filter(x=>B.has(x)).length;return hit/Math.min(A.size,B.size)>=.5;};
  let m=s.match(/^(?:چرا|به چه دلیل)\s+(.+?)(?:\s+اتفاق افتاد|\s+رخ داد|\s+شد)?$/);
  if(!m)return null;
  const target=strip(m[1]);
- const causes=facts.filter(f=>!f.negated&&f.predicate==="cause"&&f.object===target);
+ const causes=facts.filter(f=>!f.negated&&f.predicate==="cause"&&(f.object===target||related(f.object,target)));
  if(!causes.length)return null;
  const names=[...new Set(causes.map(f=>f.subject))];
  return {answer:"دلیل/علتِ قابل استناد در اطلاعات موجود: "+names.join("، ")+" است.",confidence:causes.some(f=>f.source==="inferred")?.9:.98,mode:"causal-proof"};
@@ -131,6 +135,12 @@ function universalAnswer(q,facts){
  return null;
 }
 function conditionalAnswer(q,facts,knowledge){
+ const s=norm(q);
+ const c0=conditional(s);
+ if(c0){
+  const ifn=strip(c0.if), direct=facts.find(f=>!f.negated&&(f.subject===ifn||strip(f.subject)===ifn));
+  if(direct)return {answer:"شرط برقرار است؛ نتیجهٔ منطقی آن «"+c0.then+"» است.",confidence:.94,mode:"modus-ponens"};
+ }
  const c=conditional(q);if(!c)return null;
  const ifn=strip(c.if), premise=facts.find(f=>!f.negated&&(f.subject===ifn||ifn.includes(f.subject)));
  if(premise)return {answer:"با برقرار بودن شرط «"+c.if+"»، نتیجهٔ منطقی «"+c.then+"» به دست می‌آید.",confidence:.92,mode:"modus-ponens"};
