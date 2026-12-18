@@ -2,10 +2,10 @@
 (function(root){
 "use strict";
 const VERSION="0.4.0";
-function norm(s){return String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[؟?!.،؛:]+$/g,"").replace(/\s+/g," ").trim()}
+function norm(s){return String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[؟?!.،؛:]+$/g,"").replace(/\s+/g," ").trim()}
 function strip(x){return norm(x).replace(/^(?:یک|یه|این|اون|همین|همون)\s+/,"").replace(/\s+(?:است|هست|بود|شد|میباشد|می‌باشد)$/,"").trim()}
 function arithmetic(q){
- const s=norm(q).replace(/جمع\s+با/g,"+").replace(/به علاوه/g,"+").replace(/منهای/g,"-").replace(/ضرب(?:در|در\s*)/g,"*").replace(/تقسیم(?:بر|در)/g,"/");
+ const s=norm(q).replace(/جمع\s+با/g,"+").replace(/به\s+علاوه/g,"+").replace(/منهای/g,"-").replace(/ضرب\s+در/g,"*").replace(/ضرب\s*در/g,"*").replace(/تقسیم\s+بر/g,"/").replace(/تقسیم\s*در/g,"/");
  const m=s.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*\/])\s*(-?\d+(?:\.\d+)?)$/);if(!m)return null;
  const a=+m[1],op=m[2],b=+m[3];if(op==="/"&&b===0)return {ok:false,reason:"division_by_zero"};
  return {ok:true,value:op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:a/b};
@@ -16,10 +16,12 @@ function factsFromMemory(memory){
  for(const e of memory||[]){if(e.role!=="user")continue;const s=norm(e.text);let m;
   m=s.match(/^(.+?)\s+(?:است|هست|بود|شد)$/);if(m)push(fact(m[1],"is","true"));
   m=s.match(/^(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"is","true",true));
+  m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"gt",m[2],true));
+  m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"lt",m[2],true));
   m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);if(m)push(fact(m[1],"gt",m[2]));
   m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);if(m)push(fact(m[1],"lt",m[2]));
   m=s.match(/^(.+?)\s+(?:سنگین‌تر|سنگین تر)\s+از\s+(.+)$/);if(m)push(fact(m[1],"gt_weight",m[2]));
-  m=s.match(/^(.+?)\s+(?:برابر|مساوی)\s+(.+)$/);if(m)push(fact(m[1],"eq",m[2]));
+  m=s.match(/^(.+?)\s+(?:برابر|مساوی)\s+(?:با\s+)?(.+)$/);if(m)push(fact(m[1],"eq",m[2]));
   m=s.match(/^(.+?)\s+(?:دوست|دشمن)\s+(.+)$/);if(m)push(fact(m[1],"relation",m[2],false,"memory",{symmetric:true}));
   m=s.match(/^(.+?)\s+(?:باعث|سبب)\s+(.+)$/);if(m)push(fact(m[1],"cause",m[2],false,"memory",{transitive:true}));
   m=s.match(/^(.+?)\s+(?:بخشی از|جزو|عضوی از)\s+(.+)$/);if(m)push(fact(m[1],"part_of",m[2],false,"memory",{transitive:true}));
@@ -42,9 +44,11 @@ function conditional(q){
 function parseStatement(s){
  const q=norm(s);let m=q.match(/^(.+?)\s+(?:است|هست|بود|شد)$/);if(m)return fact(m[1],"is","true");
  m=q.match(/^(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"is","true",true);
+ m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"gt",m[2],true);
+ m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"lt",m[2],true);
  m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);if(m)return fact(m[1],"gt",m[2]);
  m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);if(m)return fact(m[1],"lt",m[2]);
- m=q.match(/^(.+?)\s+(?:برابر|مساوی)\s+(.+)$/);if(m)return fact(m[1],"eq",m[2]);
+ m=q.match(/^(.+?)\s+(?:برابر|مساوی)\s+(?:با\s+)?(.+)$/);if(m)return fact(m[1],"eq",m[2]);
  for(const [re,p] of [[/^(.+?)\s+(?:باعث|سبب)\s+(.+)$/,"cause"],[/^(.+?)\s+(?:بخشی از|جزو|عضوی از)\s+(.+)$/,"part_of"],[/^(.+?)\s+(?:در|داخل|داخلِ)\s+(.+)$/,"inside"],[/^(.+?)\s+(?:قبل از)\s+(.+)$/,"before"],[/^(.+?)\s+(?:بعد از)\s+(.+)$/,"after"]]){m=q.match(re);if(m)return fact(m[1],p,m[2])}
  return null;
 }
@@ -74,10 +78,20 @@ function expandFacts(initial){
  return all;
 }
 function relationQuery(q){
- const m=norm(q).replace(/^آیا\s+/,"").match(/^(.+?)\s+(بزرگتر|بزرگ‌تر|کوچکتر|کوچک‌تر|باعث|سبب|بخشی از|جزو|عضوی از|داخل|در|قبل از|بعد از|دوست|دشمن)\s+(.+)$/);
- if(!m)return null;
- const map={"بزرگتر":"gt","بزرگ‌تر":"gt","کوچکتر":"lt","کوچک‌تر":"lt","باعث":"cause","سبب":"cause","بخشی از":"part_of","جزو":"part_of","عضوی از":"part_of","داخل":"inside","در":"inside","قبل از":"before","بعد از":"after","دوست":"relation","دشمن":"relation"};
- return {subject:strip(m[1]),predicate:map[m[2]],object:strip(m[3])};
+ const s=norm(q).replace(/^آیا\s+/,"");
+ const patterns=[
+  [/^(.+?)\s+(بزرگتر|بزرگ‌تر)\s+از\s+(.+?)(?:\s+(?:است|هست))?$/,"gt"],
+  [/^(.+?)\s+(کوچکتر|کوچک‌تر)\s+از\s+(.+?)(?:\s+(?:است|هست))?$/,"lt"],
+  [/^(.+?)\s+(سنگین‌تر|سنگین تر)\s+از\s+(.+?)(?:\s+(?:است|هست))?$/,"gt_weight"],
+  [/^(.+?)\s+(باعث|سبب)\s+(.+)$/,"cause"],
+  [/^(.+?)\s+(بخشی از|جزو|عضوی از)\s+(.+)$/,"part_of"],
+  [/^(.+?)\s+(داخل|در)\s+(.+?)(?:\s+(?:است|هست))?$/,"inside"],
+  [/^(.+?)\s+قبل از\s+(.+?)(?:\s+(?:است|هست))?$/,"before"],
+  [/^(.+?)\s+بعد از\s+(.+?)(?:\s+(?:است|هست))?$/,"after"],
+  [/^(.+?)\s+(دوست|دشمن)\s+(.+)$/,"relation"]
+ ];
+ for(const [re,p] of patterns){const m=s.match(re);if(m)return {subject:strip(m[1]),predicate:p,object:strip(m[m.length-1])};}
+ return null;
 }
 function contradictionReport(facts){
  const groups=new Map();
@@ -135,6 +149,7 @@ function solve(message,frame,memory,knowledge){
  const ar=arithmeticAnswer(q);if(ar)return ar;
  const expanded=expandFacts(factsFromMemory(memory));
  const contradiction=contradictionReport(expanded);
+ if(contradiction){const rq=relationQuery(q);if(rq&&contradiction.key===[rq.subject,rq.predicate,rq.object].join("|"))return {answer:"دربارهٔ این موضوع تناقض در اطلاعات وجود دارد؛ بنابراین پاسخ قطعی نمی‌دهم تا گزارهٔ متناقض بررسی شود.",confidence:.99,mode:"contradiction-verification"};}
  const causal=causalAnswer(q,expanded);if(causal)return causal;
  const chain=chainAnswer(q,expanded);if(chain)return chain;
  const u=universalAnswer(q,expanded);if(u)return u;
@@ -145,6 +160,10 @@ function solve(message,frame,memory,knowledge){
  }
  const simple=parseStatement(q);
  if(simple){
+  if(simple.predicate==="is"&&simple.object==="true"){
+   const p=proofFor(simple.subject,simple.predicate,simple.object,expanded);
+   if(p?.ok)return {answer:"این گزاره با اطلاعات موجود سازگار است.",confidence:.96,mode:"statement-verification"};
+  }
   const p=proofFor(simple.subject,simple.predicate,simple.object,expanded);
   if(p?.ok)return {answer:"این گزاره با اطلاعات موجود سازگار است.",confidence:.96,mode:"statement-verification"};
  }
