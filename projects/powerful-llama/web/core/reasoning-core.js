@@ -190,7 +190,8 @@ function solve(message,frame,memory,knowledge){
   if(p?.ok)return {answer:"این گزاره با اطلاعات موجود سازگار است.",confidence:.96,mode:"statement-verification"};
   if(p?.source==="negated")return {answer:"نه؛ این گزاره با اطلاعات موجود رد شده است.",confidence:.97,mode:"statement-negation"};
  }
- return null;
+ return {answer:"برای این پرسش در اطلاعات و استدلال فعلی دادهٔ کافی ندارم؛ بنابراین پاسخ قطعی نمی‌دهم.",confidence:.2,mode:"unknown"};
+}
 }
 root.QuorionReasoning={VERSION,solve,arithmetic,factsFromMemory,expandFacts,parseUniversal,conditional,parseStatement};
 })(typeof globalThis!=="undefined"?globalThis:this);
