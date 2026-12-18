@@ -1,7 +1,7 @@
-/* Quorion Reasoning Core — general-purpose symbolic reasoning layer */
+/* Quorion Reasoning Core — multi-step symbolic reasoning layer */
 (function(root){
 "use strict";
-const VERSION="0.1.0";
+const VERSION="0.2.0";
 
 function norm(s){
   return String(s??"").trim().toLowerCase()
@@ -28,26 +28,31 @@ function arithmetic(q){
   const v=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:a/b;
   return {ok:true,value:v};
 }
+
+function fact(subject,predicate,object,negated=false,source="memory"){
+  return {subject:strip(subject),predicate,object:strip(object),negated,source};
+}
 function factsFromMemory(memory){
   const out=[];
   for(const e of memory||[]){
     if(e.role!=="user")continue;
     const s=norm(e.text);
     let m=s.match(/^(.+?)\s+(?:است|هست|بود|شد)$/);
-    if(m)out.push({subject:strip(m[1]),predicate:"is",object:true,negated:false});
+    if(m)out.push(fact(m[1],"is","true",false,"memory"));
     m=s.match(/^(.+?)\s+(?:نیست|نبود|نشد)$/);
-    if(m)out.push({subject:strip(m[1]),predicate:"is",object:true,negated:true});
+    if(m)out.push(fact(m[1],"is","true",true,"memory"));
     m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);
-    if(m)out.push({subject:strip(m[1]),predicate:"gt",object:strip(m[2]),negated:false});
+    if(m)out.push(fact(m[1],"gt",m[2],false,"memory"));
     m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);
-    if(m)out.push({subject:strip(m[1]),predicate:"lt",object:strip(m[2]),negated:false});
+    if(m)out.push(fact(m[1],"lt",m[2],false,"memory"));
     m=s.match(/^(.+?)\s+(?:سنگین‌تر|سنگین تر)\s+از\s+(.+)$/);
-    if(m)out.push({subject:strip(m[1]),predicate:"gt_weight",object:strip(m[2]),negated:false});
+    if(m)out.push(fact(m[1],"gt_weight",m[2],false,"memory"));
     m=s.match(/^(.+?)\s+(?:دوست|دشمن)\s+(.+)$/);
-    if(m)out.push({subject:strip(m[1]),predicate:"relation",object:strip(m[2]),label:toks(s)[1],negated:false});
+    if(m)out.push(fact(m[1],"relation",m[2],false,"memory"));
   }
   return out;
 }
+
 function parseUniversal(q){
   const s=norm(q);
   const m=s.match(/^اگر\s+همه\s+(.+?)\s+(?:هستند|هستن|هست)\s+و\s+(.+?)\s+(?:هم|نیز)?\s*(?:هستند|هستن|هست|یک)\s+(.+)$/);
@@ -57,16 +62,98 @@ function parseUniversal(q){
 function conditional(q){
   const s=norm(q).replace(/^اگه\s+/,"اگر ");
   if(!s.startsWith("اگر "))return null;
-  const p=s.slice(4).split(/\s*(?:،|,|پس|آنگاه|بنابراین)\s*/);
+  const body=s.slice(4).replace(/\s+(?:آنگاه|پس|بنابراین)\s+/g,"،");
+  const p=body.split(/\s*[،,]\s*/);
   if(p.length<2)return null;
   return {if:strip(p[0]),then:strip(p.slice(1).join(" "))};
 }
-function relationChain(q){
-  const s=norm(q);
-  const m=s.match(/^اگر\s+(.+?)\s+(.+?)\s+و\s+(.+?)\s+هم\s+(.+?)\s*[؟?]*$/);
-  if(m)return {a:strip(m[1]),r1:strip(m[2]),b:strip(m[3]),r2:strip(m[4])};
+
+function parseStatement(s){
+  const q=norm(s);
+  let m=q.match(/^(.+?)\s+(?:است|هست|بود|شد)$/);
+  if(m)return fact(m[1],"is","true");
+  m=q.match(/^(.+?)\s+(?:نیست|نبود|نشد)$/);
+  if(m)return fact(m[1],"is","true",true);
+  m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);
+  if(m)return fact(m[1],"gt",m[2]);
+  m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);
+  if(m)return fact(m[1],"lt",m[2]);
+  m=q.match(/^(.+?)\s+(?:برابر|مساوی)\s+(.+)$/);
+  if(m)return fact(m[1],"eq",m[2]);
   return null;
 }
+
+function expandFacts(initial){
+  const all=initial.map(x=>({...x}));
+  const key=f=>[f.subject,f.predicate,f.object,f.negated?1:0].join("|");
+  const seen=new Set(all.map(key));
+  let changed=true,round=0;
+  while(changed && round++<8){
+    changed=false;
+    const add=f=>{if(!f||seen.has(key(f)))return;seen.add(key(f));all.push(f);changed=true;};
+
+    for(const f of [...all]){
+      if(f.negated)continue;
+      if(f.predicate==="gt")add(fact(f.object,"lt",f.subject,false,"inferred"));
+      if(f.predicate==="lt")add(fact(f.object,"gt",f.subject,false,"inferred"));
+      if(f.predicate==="eq"){
+        for(const g of all)if(!g.negated && g.subject===f.subject)
+          add(fact(f.object,g.predicate,g.object,false,"inferred"));
+        for(const g of all)if(!g.negated && g.subject===f.object)
+          add(fact(f.subject,g.predicate,g.object,false,"inferred"));
+      }
+    }
+
+    for(const a of [...all]){
+      if(a.negated || !["gt","lt"].includes(a.predicate))continue;
+      for(const b of [...all]){
+        if(b.negated || a.object!==b.subject || a.predicate!==b.predicate)continue;
+        add(fact(a.subject,a.predicate,b.object,false,"inferred"));
+      }
+    }
+
+    for(const a of [...all]){
+      if(a.negated || a.predicate!=="is")continue;
+      for(const b of [...all]){
+        if(b.negated || b.predicate!=="is" || a.object!=="true" || b.subject!==a.object)continue;
+        add(fact(a.subject,b.predicate,b.object,false,"inferred"));
+      }
+    }
+  }
+  return all;
+}
+
+function findEntity(q,frames){
+  const n=norm(q);
+  for(const f of frames||[]){
+    const v=f?.value?strip(f.value):"";
+    if(v && (n.includes(v)||v.includes(n)))return v;
+  }
+  return null;
+}
+
+function answerFromFacts(q,facts){
+  const s=strip(q);
+  let m=s.match(/^(.+?)\s+(?:است|هست)$/);
+  if(m){
+    const x=strip(m[1]);
+    const yes=facts.find(f=>!f.negated&&f.subject===x&&f.predicate==="is");
+    const no=facts.find(f=>f.negated&&f.subject===x&&f.predicate==="is");
+    if(yes)return {answer:"بله؛ این نتیجه از اطلاعات و استدلال گفت‌وگو به دست آمد.",confidence:0.97,mode:"inference"};
+    if(no)return {answer:"نه؛ این گزاره با اطلاعات و استدلال گفت‌وگو سازگار نیست.",confidence:0.97,mode:"inference"};
+  }
+  m=s.match(/^(.+?)\s+(بزرگتر|بزرگ‌تر|کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);
+  if(m){
+    const a=strip(m[1]),rel=m[2],b=strip(m[3]);
+    const p=rel.includes("بزرگ")?"gt":"lt";
+    const f=facts.find(x=>!x.negated&&x.subject===a&&x.predicate===p&&x.object===b);
+    if(f)return {answer:"بله؛ این رابطه از داده‌های موجود قابل استنتاج است.",confidence:f.source==="inferred"?0.95:0.99,mode:"multi-step-comparison"};
+    const opposite=facts.find(x=>!x.negated&&x.subject===b&&x.predicate===(p==="gt"?"lt":"gt")&&x.object===a);
+    if(opposite)return {answer:"نه؛ استدلال موجود نتیجهٔ مخالف را نشان می‌دهد.",confidence:0.95,mode:"multi-step-comparison"};
+  }
+  return null;
+}
+
 function solve(message,frame,memory,knowledge){
   const q=norm(message);
   if(!q)return null;
@@ -75,53 +162,41 @@ function solve(message,frame,memory,knowledge){
   if(ar?.ok)return {answer:"حاصلش می‌شه: "+(Math.round(ar.value*1e10)/1e10),confidence:0.99,mode:"calculation"};
   if(ar?.reason==="division_by_zero")return {answer:"تقسیم بر صفر تعریف نشده است.",confidence:1,mode:"verification"};
 
+  const memoryFacts=factsFromMemory(memory);
+  const expanded=expandFacts(memoryFacts);
+
+  const direct=answerFromFacts(q,expanded);
+  if(direct)return direct;
+
   const u=parseUniversal(q);
   if(u){
-    const same=strip(u.a)===strip(u.c)||strip(u.a).includes(strip(u.c))||strip(u.c).includes(strip(u.a));
-    if(same)return {answer:strip(u.b)+" هم "+strip(u.a)+" است.",confidence:0.94,mode:"deduction"};
-  }
-
-  const facts=factsFromMemory(memory);
-  const by=(s,p,o)=>facts.find(f=>f.subject===s&&f.predicate===p&&(!o||f.object===o)&&!f.negated);
-  const neg=(s,p,o)=>facts.find(f=>f.subject===s&&f.predicate===p&&(!o||f.object===o)&&f.negated);
-
-  const qn=strip(q);
-  let m=qn.match(/^(.+?)\s+(?:است|هست)\s*[؟?]*$/);
-  if(m){
-    const s=strip(m[1]);
-    if(by(s,"is"))return {answer:"بله؛ بر اساس اطلاعات گفت‌وگو، «"+s+"» درست است.",confidence:0.93,mode:"memory-deduction"};
-    if(neg(s,"is"))return {answer:"نه؛ بر اساس اطلاعات گفت‌وگو، «"+s+"» درست نیست.",confidence:0.93,mode:"memory-deduction"};
+    const a=strip(u.a),b=strip(u.b),c=strip(u.c);
+    const premise=expanded.find(f=>!f.negated&&f.subject===a&&f.predicate==="is");
+    if(premise && (b===c||b.includes(c)||c.includes(b)))
+      return {answer:"بله؛ از مقدمهٔ داده‌شده می‌توان نتیجه گرفت که «"+b+"» درست است.",confidence:0.94,mode:"universal-deduction"};
   }
 
   const cond=conditional(q);
   if(cond){
-    const c=knowledge?.find?.(k=>(k.keys||[]).some(x=>strip(x)===cond.if||cond.if.includes(strip(x)))&&(k.answer||""));
-    if(c)return {answer:"با فرض «"+cond.if+"»، نتیجه «"+cond.then+"» با دانش موجود سازگار است. "+c.answer,confidence:0.88,mode:"conditional-reasoning"};
-    const matching=facts.find(f=>f.subject===cond.if||f.subject.includes(cond.if));
-    if(matching)return {answer:"با فرض «"+cond.if+"»، نتیجه را بر اساس همان گزاره دنبال می‌کنم: "+cond.then,confidence:0.72,mode:"conditional-reasoning"};
-  }
-
-  const cmp=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر|کوچکتر|کوچک‌تر|سنگین‌تر|سبک‌تر|بلندتر|کوتاه‌تر)\s+(.+?)(?:\s+است|\s+هست)?$/);
-  if(cmp){
-    const a=strip(cmp[1]),b=strip(cmp[2]);
-    const direct=facts.find(f=>(f.predicate==="gt"||f.predicate==="lt"||f.predicate==="gt_weight")&&f.subject===a&&f.object===b);
-    if(direct)return {answer:"بله؛ این رابطه در زمینه گفت‌وگو مشخص شده است.",confidence:0.9,mode:"comparison"};
+    const premise=expanded.find(f=>!f.negated&&(f.subject===strip(cond.if)||strip(cond.if).includes(f.subject)));
+    if(premise)return {answer:"اگر «"+cond.if+"» برقرار باشد، نتیجهٔ منطقیِ مطرح‌شده «"+cond.then+"» است.",confidence:0.9,mode:"modus-ponens"};
+    const k=knowledge?.find?.(x=>(x.keys||[]).some(y=>strip(y)===strip(cond.if)));
+    if(k)return {answer:"با فرض «"+cond.if+"»، نتیجه را بر اساس دانش مرتبط بررسی کردم: "+k.answer,confidence:0.86,mode:"conditional-knowledge"};
   }
 
   const negation=/(?:نیست|نمی|نه|هرگز|نباید|بدون)/.test(q);
   if(negation){
     const positive=q.replace(/(?:نیست|نمی|نه|هرگز|نباید|بدون)/g,"").replace(/\s+/g," ").trim();
-    if(positive!==q){
-      const pf=facts.find(f=>strip(f.subject)===strip(positive)&&!f.negated);
-      if(pf)return {answer:"این گزاره با اطلاعات قبلی تناقض دارد؛ بنابراین باید «"+positive+"» را نادرست در نظر گرفت.",confidence:0.86,mode:"contradiction-check"};
-    }
+    const pf=expanded.find(f=>!f.negated&&strip(f.subject)===strip(positive));
+    if(pf)return {answer:"این گزاره با اطلاعات قبلی تناقض دارد و نیاز به بازبینی دارد.",confidence:0.9,mode:"contradiction-check"};
   }
 
-  const ref=frame?.references?.[0]?.value;
+  const ref=findEntity(q,frame?.references);
   if(ref && /^(?:چرا|چطور|چه جوری|چجوری|چیه|چیست)/.test(q))
-    return {answer:"سؤال را به «"+ref+"» ارجاع دادم و همان موضوع را مبنای استدلال قرار می‌دهم.",confidence:0.68,mode:"reference-reasoning"};
+    return {answer:"سؤال را به «"+ref+"» مرتبط کردم و همان موضوع را مبنای پاسخ قرار می‌دهم.",confidence:0.72,mode:"reference-resolution"};
 
   return null;
 }
-root.QuorionReasoning={VERSION,solve,arithmetic,factsFromMemory,parseUniversal,conditional};
+
+root.QuorionReasoning={VERSION,solve,arithmetic,factsFromMemory,expandFacts,parseUniversal,conditional,parseStatement};
 })(typeof globalThis!=="undefined"?globalThis:this);
