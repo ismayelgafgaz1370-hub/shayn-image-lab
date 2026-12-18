@@ -44,7 +44,7 @@ function relativeDay(n){if(!/فردا/.test(n))return null;const days=["یکشن
 function conversationReasoning(n,frame,memory){
   const q=clean(n), factsNow=frame.facts||[], allFacts=(frame.semanticMemory&&frame.semanticMemory.facts)||[];
   const nameFacts=allFacts.filter(x=>x.type==="name");
-  if(/^(?:اسمs*(?:اول|اولین)|اولینs+اسم|اسمs+اول)/.test(q)&&nameFacts.length)return"اولین اسمی که گفتی «"+nameFacts[0].value+"» بود.";
+  if(/^(?:اسم\s*(?:اول|اولی|اولین)|اولی\s+اسم|اولین\s+اسم|اسم\s+اول)/.test(q)&&nameFacts.length)return"اولین اسمی که گفتی «"+nameFacts[0].value+"» بود.";
   if(/^(?:اون|این|همون|همین)\s*(?:چیه|چیست|چی بود|کیه|کیست)\s*[؟?]*$/.test(q)&&frame.references?.length){
     return"منظورت «"+frame.references[0].value+"» است.";
   }
