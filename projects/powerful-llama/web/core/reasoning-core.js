@@ -18,10 +18,10 @@ function factsFromMemory(memory){
   m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m){push(fact(m[1],"lt",m[2],true));continue;}
   m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);if(m){push(fact(m[1],"gt",m[2]));continue;}
   m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);if(m){push(fact(m[1],"lt",m[2]));continue;}
-  m=s.match(/^(.+?)\s+از\s+(.+?)\s+(?:بزرگتر|بزرگ‌تر)$/);if(m){push(fact(m[1],"gt",m[2]));continue;}
-  m=s.match(/^(.+?)\s+از\s+(.+?)\s+(?:کوچکتر|کوچک‌تر)$/);if(m){push(fact(m[1],"lt",m[2]));continue;}
+  m=s.match(/^(.+?)\s+از\s+(.+?)\s+(?:بزرگتر|بزرگ‌تر)(?:\s+(?:است|هست))?$/);if(m){push(fact(m[1],"gt",m[2]));continue;}
+  m=s.match(/^(.+?)\s+از\s+(.+?)\s+(?:کوچکتر|کوچک‌تر)(?:\s+(?:است|هست))?$/);if(m){push(fact(m[1],"lt",m[2]));continue;}
   m=s.match(/^(.+?)\s+از\s+(.+?)\s+(?:سنگین‌تر|سنگین تر)$/);if(m){push(fact(m[1],"gt_weight",m[2]));continue;}
-  m=s.match(/^(.+?)\s+(?:با\s+)?(?:برابر|مساوی)\s+(?:با\s+)?(.+?)(?:\s+(?:است|هست|بود|شد))?$/);if(m){push(fact(m[1],"eq",m[2]));continue;}
+  m=s.match(/^(.+?)\s+با\s+(.+?)\s+(?:برابر|مساوی)(?:\s+(?:است|هست|بود|شد))?$/);if(m){push(fact(m[1],"eq",m[2]));continue;}\n  m=s.match(/^(.+?)\s+(?:برابر|مساوی)\s+(?:با\s+)?(.+?)(?:\s+(?:است|هست|بود|شد))?$/);if(m){push(fact(m[1],"eq",m[2]));continue;}
   m=s.match(/^(.+?)\s+(?:دوست|دشمن)\s+(.+)$/);if(m){push(fact(m[1],"relation",m[2],false,"memory",{symmetric:true}));continue;}
   m=s.match(/^(.+?)\s+(?:باعث|سبب)\s+(.+)$/);if(m){push(fact(m[1],"cause",m[2],false,"memory",{transitive:true}));continue;}
   m=s.match(/^(.+?)\s+(?:بخشی از|جزو|عضوی از)\s+(.+)$/);if(m){push(fact(m[1],"part_of",m[2],false,"memory",{transitive:true}));continue;}
