@@ -192,6 +192,5 @@ function solve(message,frame,memory,knowledge){
  }
  return {answer:"برای این پرسش در اطلاعات و استدلال فعلی دادهٔ کافی ندارم؛ بنابراین پاسخ قطعی نمی‌دهم.",confidence:.2,mode:"unknown"};
 }
-}
 root.QuorionReasoning={VERSION,solve,arithmetic,factsFromMemory,expandFacts,parseUniversal,conditional,parseStatement};
 })(typeof globalThis!=="undefined"?globalThis:this);
