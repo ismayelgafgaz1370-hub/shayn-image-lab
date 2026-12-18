@@ -17,19 +17,20 @@ function linearSeq(W,X,B){return X.map(x=>matVec(W,x,B))}
 function block(X,p){
  const q=linearSeq(p.Wq,X,p.bq),k=linearSeq(p.Wk,X,p.bk),v=linearSeq(p.Wv,X,p.bv);
  const kh=splitHeads(k,p.heads),vh=splitHeads(v,p.heads),heads=splitHeads(q,p.heads).map((qh,i)=>attention(qh,kh[i],vh[i]));
- let A=linearSeq(p.Wo,mergeHeads(heads),p.bo);
- let R=X.map((x,i)=>add(x,A[i]));
- let N=R.map(x=>layerNorm(x,p.norm1_g,p.norm1_b));
- let F=N.map(x=>gelu(matVec(p.W1,x,p.b1))).map(x=>matVec(p.W2,x,p.b2));
+ const A=linearSeq(p.Wo,mergeHeads(heads),p.bo);
+ const R=X.map((x,i)=>add(x,A[i]));
+ const N=R.map(x=>layerNorm(x,p.norm1_g,p.norm1_b));
+ const F=N.map(x=>gelu(matVec(p.W1,x,p.b1))).map(x=>matVec(p.W2,x,p.b2));
  return R.map((x,i)=>add(x,F[i])).map(x=>layerNorm(x,p.norm2_g,p.norm2_b));
 }
+function tokenList(tok){return tok.vocab||[...(tok.specials||[]),...(tok.tokens||[])];}
 function bpeEncode(text,tok){
  let s=String(text??"").normalize("NFC").replace(/\u064a/g,"ی").replace(/\u0643/g,"ک").replace(/\r\n?/g,"\n").replace(/[ \t]+/g," ").trim().split("");
  const rank=new Map((tok.merges||[]).map((p,i)=>[p[0]+"\u0000"+p[1],i]));
  while(true){let best=-1,bi=-1;for(let i=0;i+1<s.length;i++){const r=rank.get(s[i]+"\u0000"+s[i+1]);if(r!==undefined&&(best<0||r<best)){best=r;bi=i}}if(bi<0)break;s.splice(bi,2,s[bi]+s[bi+1])}
- const map=new Map(tok.vocab.map((x,i)=>[x,i])),unk=map.get("<unk>");return s.map(x=>map.has(x)?map.get(x):unk);
+ const vocab=tokenList(tok),map=new Map(vocab.map((x,i)=>[x,i])),unk=map.get("<unk>");return s.map(x=>map.has(x)?map.get(x):unk);
 }
-function decode(ids,tok){const v=tok.vocab;return ids.filter(i=>i>=0&&i<v.length&&!/^<(pad|bos|eos|sep|unk)>$/.test(v[i])).map(i=>v[i]).join("")}
+function decode(ids,tok){const v=tokenList(tok);return ids.filter(i=>i>=0&&i<v.length&&!/^<(pad|bos|eos|sep|unk)>$/.test(v[i])).map(i=>v[i]).join("")}
 function forward(ids,p){let X=ids.map((id,i)=>p.emb[id].map((v,d)=>v+p.pos[i][d]));for(const b of p.blocks)X=block(X,b);const H=X.map(x=>layerNorm(x,p.finalNormG,p.finalNormB));return{hidden:H,logits:matVec(p.lmHead,H[H.length-1])}}
 function argmax(a){let k=0;for(let i=1;i<a.length;i++)if(a[i]>a[k])k=i;return k}
 function sample(logits,temperature=0){if(temperature<=0)return argmax(logits);const p=softmax(logits.map(x=>x/temperature));let r=Math.random(),s=0;for(let i=0;i<p.length;i++){s+=p[i];if(r<=s)return i}return p.length-1}
