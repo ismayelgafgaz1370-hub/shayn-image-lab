@@ -46,9 +46,9 @@ function conditional(q){
 }
 function parseStatement(s){
  const q=norm(s).replace(/^آیا\s+/,"");let m;
- m=q.match(/^(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"is","true",true);
  m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"gt",m[2],true);
  m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"lt",m[2],true);
+ m=q.match(/^(.+?)\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"property",m[2],true);
  m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);if(m)return fact(m[1],"gt",m[2]);
  m=q.match(/^(.+?)\s+از\s+(.+?)\s+(?:بزرگتر|بزرگ‌تر)(?:\s+(?:است|هست))?$/);if(m)return fact(m[1],"gt",m[2]);
  m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);if(m)return fact(m[1],"lt",m[2]);
