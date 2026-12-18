@@ -16,7 +16,23 @@ function fuzzyNormalize(x){const parts=x.split(/(\s+)/);const vocab=Object.keys(
 function clean(s){return normalize(s).replace(/[!؟?.,؛:]+$/g,"").trim()} function tokens(s){return clean(s).split(/[^\p{L}\p{N}_]+/u).filter(Boolean)}
 const seedKnowledge=[{id:"iran",keys:["ایران","پایتخت","تهران"],answer:"پایتخت ایران تهران است."},{id:"water",keys:["آب","جوش","درجه","سلسیوس"],answer:"آب در فشار معمولی حدود ۱۰۰ درجهٔ سلسیوس به جوش می‌آید."},{id:"earth",keys:["زمین","خورشید","سال"],answer:"زمین به دور خورشید حرکت می‌کند و یک دور آن تقریباً یک سال طول می‌کشد."},{id:"sky",keys:["آسمان","آبی","رنگ","چرا"],answer:"آسمان در روز عمدتاً آبی دیده می‌شود چون نور خورشید در جو زمین پراکنده می‌شود و نور آبی بیشتر در جهات مختلف پخش می‌شود."}];
 const shardKnowledge=(typeof globalThis!=="undefined"&&Array.isArray(globalThis.PowerfulKnowledgeShards))?globalThis.PowerfulKnowledgeShards:[];const knowledge=[...shardKnowledge,...seedKnowledge];
-function retrieve(n){const ts=tokens(n);let best=null,score=0;for(const k of knowledge){let s=0;for(const a of k.keys)for(const t of ts){if(t===a)s+=3;else if(t.includes(a)||a.includes(t))s++}if(s>score){score=s;best=k}}return best&&score>=3?best:null}
+function retrieve(n){
+  const ts=tokens(n); let best=null,score=0;
+  for(const k of knowledge){
+    const keys=[...(k.keys||[]),...(k.aliases||[])].map(clean);
+    let s=0;
+    for(const a of keys) for(const t of ts){
+      if(t===a)s+=4;
+      else if(t.includes(a)||a.includes(t))s+=2;
+      else if(stem(t)===stem(a)&&t.length>2)s+=2;
+    }
+    if(k.domain&&ts.some(t=>clean(k.domain).includes(t)))s+=1;
+    if(k.related&&k.related.some(x=>ts.includes(clean(x))))s+=2;
+    if(k.examples&&k.examples.some(x=>ts.some(t=>clean(x).includes(t))))s+=1;
+    if(s>score){score=s;best=k}
+  }
+  return best&&score>=3?best:null;
+}
 function arithmetic(s){const n=normalize(s);let m=n.match(/([\d.]+)\s*(?:\+|جمع با|به علاوه)\s*([\d.]+)/);if(m)return +m[1]+ +m[2];m=n.match(/([\d.]+)\s*(?:-|منهای)\s*([\d.]+)/);if(m)return +m[1]- +m[2];m=n.match(/([\d.]+)\s*(?:\*|×|ضربدر|ضرب در)\s*([\d.]+)/);if(m)return +m[1]* +m[2];m=n.match(/([\d.]+)\s*(?:\/|÷|تقسیم بر|تقسیم)\s*([\d.]+)/);if(m&&+m[2]!==0)return +m[1]/+m[2];m=n.match(/([\d.]+)\s*(?:درصد|٪)\s*(?:از)?\s*([\d.]+)/);if(m)return +m[1]*+m[2]/100;return null}
 function extractNameValue(n){const q=clean(n);const m=q.match(/(?:^|\s)(?:اسمم|نامم|اسم\s+من|نام\s+من|اسم|نام)\s*(?:من\s*)?(?:هست|است|هستم|می‌باشد|می‌باشم|میشه)?\s+([^\s،؟!?]+)(?:\s+(?:هست|است|هستم|می‌باشد|می‌باشم|میشه))?(?:\s|$)/);if(m){const v=m[1].trim();if(v&&!/^(چیه|چی|کجاست|چیست|کی)$/.test(v))return v}const ts=tokens(q),start=ts.findIndex(x=>x==="اسمم"||x==="نامم"||x==="اسم"||x==="نام");if(start<0)return null;let i=start+1;if(ts[i]==="من")i++;const stop=new Set(["هست","است","هستم","می‌باشد","می‌باشم","میشه"]);const value=[];for(;i<ts.length;i++){if(stop.has(ts[i]))break;value.push(ts[i])}const v=value.join(" ").trim();return v&&!/^(چیه|چی|کجاست|چیست|کی)$/.test(v)?v:null}
 function facts(memory){const out=[];for(const e of memory||[]){if(e.role!=="user")continue;const n=clean(e.text);const name=extractNameValue(n);if(name)out.push({type:"name",value:name});else if(/^نه\b/.test(n)&&/[,،]/.test(n)){const tail=n.split(/[,،]/).pop().trim();const candidate=tail.split(/\s+/)[0];if(candidate&&!/^(?:اسمم|نامم|من|تو|اون|این)$/.test(candidate))out.push({type:"name",value:candidate});}const m=n.match(/^من\s+(.+?)\s+(?:زندگی می‌کنم|زندگی میکنم)$/);if(m)out.push({type:"location",value:m[1]});}return out}
