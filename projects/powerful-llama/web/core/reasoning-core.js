@@ -42,13 +42,14 @@ function conditional(q){
  return p.length<2?null:{if:strip(p[0]),then:strip(p.slice(1).join(" "))};
 }
 function parseStatement(s){
- const q=norm(s).replace(/^آیا\s+/,"");let m=q.match(/^(.+?)\s+(.+?)\s+(?:است|هست|بود|شد)$/);if(m)return fact(m[1],"property",m[2]);
+ const q=norm(s).replace(/^آیا\s+/,"");let m;
  m=q.match(/^(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"is","true",true);
  m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"gt",m[2],true);
  m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"lt",m[2],true);
  m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);if(m)return fact(m[1],"gt",m[2]);
  m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);if(m)return fact(m[1],"lt",m[2]);
  m=q.match(/^(.+?)\s+(?:برابر|مساوی)\s+(?:با\s+)?(.+)$/);if(m)return fact(m[1],"eq",m[2]);
+ m=q.match(/^(.+?)\s+(.+?)\s+(?:است|هست|بود|شد)$/);if(m)return fact(m[1],"property",m[2]);
  for(const [re,p] of [[/^(.+?)\s+(?:باعث|سبب)\s+(.+)$/,"cause"],[/^(.+?)\s+(?:بخشی از|جزو|عضوی از)\s+(.+)$/,"part_of"],[/^(.+?)\s+(?:در|داخل|داخلِ)\s+(.+)$/,"inside"],[/^(.+?)\s+(?:قبل از)\s+(.+)$/,"before"],[/^(.+?)\s+(?:بعد از)\s+(.+)$/,"after"]]){m=q.match(re);if(m)return fact(m[1],p,m[2])}
  return null;
 }
@@ -80,7 +81,6 @@ function expandFacts(initial){
 function relationQuery(q){
  const s=norm(q).replace(/^آیا\s+/,"");
  const patterns=[
-  [/^(.+?)\s+(.+?)\s+(?:است|هست)$/,"property"],
   [/^(.+?)\s+(بزرگتر|بزرگ‌تر)\s+از\s+(.+?)(?:\s+(?:است|هست))?$/,"gt"],
   [/^(.+?)\s+(کوچکتر|کوچک‌تر)\s+از\s+(.+?)(?:\s+(?:است|هست))?$/,"lt"],
   [/^(.+?)\s+(سنگین‌تر|سنگین تر)\s+از\s+(.+?)(?:\s+(?:است|هست))?$/,"gt_weight"],
