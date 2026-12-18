@@ -14,22 +14,20 @@ function fact(subject,predicate,object,negated=false,source="memory",meta={}){re
 function factsFromMemory(memory){
  const out=[];const push=f=>f&&out.push(f);
  for(const e of memory||[]){if(e.role!=="user")continue;const s=norm(e.text);let m;
+  m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m){push(fact(m[1],"gt",m[2],true));continue;}
+  m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m){push(fact(m[1],"lt",m[2],true));continue;}
+  m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);if(m){push(fact(m[1],"gt",m[2]));continue;}
+  m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);if(m){push(fact(m[1],"lt",m[2]));continue;}
+  m=s.match(/^(.+?)\s+(?:سنگین‌تر|سنگین تر)\s+از\s+(.+)$/);if(m){push(fact(m[1],"gt_weight",m[2]));continue;}
+  m=s.match(/^(.+?)\s+(?:برابر|مساوی)\s+(?:با\s+)?(.+)$/);if(m){push(fact(m[1],"eq",m[2]));continue;}
+  m=s.match(/^(.+?)\s+(?:دوست|دشمن)\s+(.+)$/);if(m){push(fact(m[1],"relation",m[2],false,"memory",{symmetric:true}));continue;}
+  m=s.match(/^(.+?)\s+(?:باعث|سبب)\s+(.+)$/);if(m){push(fact(m[1],"cause",m[2],false,"memory",{transitive:true}));continue;}
+  m=s.match(/^(.+?)\s+(?:بخشی از|جزو|عضوی از)\s+(.+)$/);if(m){push(fact(m[1],"part_of",m[2],false,"memory",{transitive:true}));continue;}
+  m=s.match(/^(.+?)\s+(?:در|داخل|داخلِ)\s+(.+)$/);if(m){push(fact(m[1],"inside",m[2],false,"memory",{transitive:true}));continue;}
+  m=s.match(/^(.+?)\s+(?:قبل از)\s+(.+)$/);if(m){push(fact(m[1],"before",m[2],false,"memory",{transitive:true}));continue;}
+  m=s.match(/^(.+?)\s+(?:بعد از)\s+(.+)$/);if(m){push(fact(m[1],"after",m[2],false,"memory",{transitive:true}));continue;}
+  m=s.match(/^(.+?)\s+(?:نیست|نبود|نشد)$/);if(m){push(fact(m[1],"is","true",true));continue;}
   m=s.match(/^(.+?)\s+(?:است|هست|بود|شد)$/);if(m)push(fact(m[1],"is","true"));
-  m=s.match(/^(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"is","true",true));
-  m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"gt",m[2],true));
-  m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"lt",m[2],true));
-  m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"gt",m[2],true));
-  m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+?)(?!\s+(?:نیست|نبود|نشد))$/);if(m)push(fact(m[1],"gt",m[2]));
-  m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)push(fact(m[1],"lt",m[2],true));
-  m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)(?!\s+(?:نیست|نبود|نشد))$/);if(m)push(fact(m[1],"lt",m[2]));
-  m=s.match(/^(.+?)\s+(?:سنگین‌تر|سنگین تر)\s+از\s+(.+)$/);if(m)push(fact(m[1],"gt_weight",m[2]));
-  m=s.match(/^(.+?)\s+(?:برابر|مساوی)\s+(?:با\s+)?(.+)$/);if(m)push(fact(m[1],"eq",m[2]));
-  m=s.match(/^(.+?)\s+(?:دوست|دشمن)\s+(.+)$/);if(m)push(fact(m[1],"relation",m[2],false,"memory",{symmetric:true}));
-  m=s.match(/^(.+?)\s+(?:باعث|سبب)\s+(.+)$/);if(m)push(fact(m[1],"cause",m[2],false,"memory",{transitive:true}));
-  m=s.match(/^(.+?)\s+(?:بخشی از|جزو|عضوی از)\s+(.+)$/);if(m)push(fact(m[1],"part_of",m[2],false,"memory",{transitive:true}));
-  m=s.match(/^(.+?)\s+(?:در|داخل|داخلِ)\s+(.+)$/);if(m)push(fact(m[1],"inside",m[2],false,"memory",{transitive:true}));
-  m=s.match(/^(.+?)\s+(?:قبل از)\s+(.+)$/);if(m)push(fact(m[1],"before",m[2],false,"memory",{transitive:true}));
-  m=s.match(/^(.+?)\s+(?:بعد از)\s+(.+)$/);if(m)push(fact(m[1],"after",m[2],false,"memory",{transitive:true}));
  }
  return out;
 }
@@ -134,7 +132,7 @@ function universalAnswer(q,facts){
   return {answer:"بله؛ از مقدمهٔ داده‌شده می‌توان این نتیجه را استنتاج کرد.",confidence:.94,mode:"universal-deduction"};
  return null;
 }
-function conditionalAnswer(q,facts,knowledge){
+function conditionalAnswer(q,facts,knowledge,memory){
  const s=norm(q);
  const c0=conditional(s);
  if(c0){
@@ -144,6 +142,8 @@ function conditionalAnswer(q,facts,knowledge){
  const c=conditional(q);if(!c)return null;
  const ifn=strip(c.if), premise=facts.find(f=>!f.negated&&(f.subject===ifn||ifn.includes(f.subject)));
  if(premise)return {answer:"با برقرار بودن شرط «"+c.if+"»، نتیجهٔ منطقی «"+c.then+"» به دست می‌آید.",confidence:.92,mode:"modus-ponens"};
+ const raw=(memory||[]).filter(e=>e.role==="user").map(e=>strip(e.text));
+ if(raw.some(x=>x===ifn||x.includes(ifn)||ifn.includes(x)))return {answer:"شرط در اطلاعات گفتگو برقرار است؛ نتیجهٔ منطقی آن «"+c.then+"» است.",confidence:.94,mode:"modus-ponens"};
  const k=knowledge?.find?.(x=>(x.keys||[]).some(y=>strip(y)===ifn));
  if(k)return {answer:"با فرض «"+c.if+"»، دانش مرتبط می‌گوید: "+k.answer,confidence:.84,mode:"conditional-knowledge"};
  return null;
@@ -159,11 +159,16 @@ function solve(message,frame,memory,knowledge){
  const ar=arithmeticAnswer(q);if(ar)return ar;
  const expanded=expandFacts(factsFromMemory(memory));
  const contradiction=contradictionReport(expanded);
- if(contradiction){const rq=relationQuery(q);if(rq&&contradiction.key===[rq.subject,rq.predicate,rq.object].join("|"))return {answer:"دربارهٔ این موضوع تناقض در اطلاعات وجود دارد؛ بنابراین پاسخ قطعی نمی‌دهم تا گزارهٔ متناقض بررسی شود.",confidence:.99,mode:"contradiction-verification"};}
+ const rq0=relationQuery(q);
+ if(rq0){
+  const pos=expanded.some(f=>!f.negated&&f.subject===rq0.subject&&f.predicate===rq0.predicate&&f.object===rq0.object);
+  const neg=expanded.some(f=>f.negated&&f.subject===rq0.subject&&f.predicate===rq0.predicate&&f.object===rq0.object);
+  if(pos&&neg)return {answer:"دربارهٔ این موضوع تناقض در اطلاعات وجود دارد؛ بنابراین پاسخ قطعی نمی‌دهم تا گزارهٔ متناقض بررسی شود.",confidence:.99,mode:"contradiction-verification"};
+ }
  const causal=causalAnswer(q,expanded);if(causal)return causal;
  const chain=chainAnswer(q,expanded);if(chain)return chain;
  const u=universalAnswer(q,expanded);if(u)return u;
- const c=conditionalAnswer(q,expanded,knowledge);if(c)return c;
+ const c=conditionalAnswer(q,expanded,knowledge,memory);if(c)return c;
  if(contradiction){
   const [sub,,obj]=contradiction.key.split("|");
   if(q.includes(sub)&&q.includes(obj))return {answer:"دربارهٔ این موضوع تناقض در اطلاعات وجود دارد؛ بنابراین پاسخ قطعی نمی‌دهم تا گزارهٔ متناقض بررسی شود.",confidence:.99,mode:"contradiction-verification"};
