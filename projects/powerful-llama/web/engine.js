@@ -19,8 +19,7 @@ function sendMessage(){
   try{
     const reply=respondWithQuorion(text);
     add(reply,"engine");
-    const r=PowerfulLanguageCore.respond("",memory);
-    status.textContent="هسته واحد: "+(r.frame?.intent||"conversation")+(r.frame?.topic?" / "+r.frame.topic:"");
+    status.textContent="کوریون: آماده";
   }catch(e){
     add("خطای هسته زبان: "+e.message,"engine");
     status.textContent="هسته: خطای runtime";
