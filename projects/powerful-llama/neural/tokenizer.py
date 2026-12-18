@@ -5,42 +5,45 @@ Persian corpus and preserves whitespace, punctuation, digits, نیم‌فاصل�
 Latin/Finglish text. It is intentionally dependency-free.
 """
 from collections import Counter
-import json,re
+import json,re,unicodedata
 
 SPECIAL=["<pad>","<bos>","<eos>","<sep>","<unk>"]
 def normalize(s):
-    s=str(s).replace("\u064a","\u06cc").replace("\u0649","\u06cc").replace("\u0643","\u06a9")
+    s=unicodedata.normalize("NFC",str(s)).replace("\u064a","\u06cc").replace("\u0649","\u06cc").replace("\u0643","\u06a9")
     s=s.replace("\r\n","\n").replace("\r","\n")
     s=re.sub(r"[ \t]+"," ",s)
     return s.strip()
 
 def symbols(text):
-    return list(normalize(text))
+    return list(normalize(text))  # Unicode code points (JS uses Array.from)
 
 def train_bpe(texts,vocab_size=1200,min_freq=2):
-    seqs=[symbols(t) for t in texts if t]
-    vocab=set(x for s in seqs for x in s)
-    merges=[]
-    while len(SPECIAL)+len(vocab)+len(merges)<vocab_size:
+    """Learn BPE merges. Unique strings are counted once with a weight, so
+    duplicated corpus rows do not slow training. A merge whose result already
+    exists as a token is skipped instead of ending training early."""
+    weights=Counter(normalize(t) for t in texts if t)
+    seqs=[(list(t),w) for t,w in weights.items()]
+    vocab=set(x for s,_ in seqs for x in s)
+    merges=[]; banned=set()
+    while len(SPECIAL)+len(vocab)<vocab_size:
         pairs=Counter()
-        for s in seqs:
-            for a,b in zip(s,s[1:]): pairs[(a,b)]+=1
-        if not pairs: break
-        pair,n=pairs.most_common(1)[0]
-        if n<min_freq: break
-        token=pair[0]+pair[1]
-        if token in vocab: break
-        merges.append([pair[0],pair[1]])
-        vocab.add(token)
+        for s,w in seqs:
+            for a,b in zip(s,s[1:]): pairs[(a,b)]+=w
+        best=None
+        for pair,n in pairs.most_common():
+            if n<min_freq: break
+            if pair in banned or pair[0]+pair[1] in vocab: banned.add(pair); continue
+            best=(pair,n); break
+        if best is None: break
+        pair,_=best; token=pair[0]+pair[1]
+        merges.append([pair[0],pair[1]]); vocab.add(token)
         new=[]
-        for s in seqs:
+        for s,w in seqs:
             out=[]; i=0
             while i<len(s):
-                if i+1<len(s) and (s[i],s[i+1])==pair:
-                    out.append(token); i+=2
-                else:
-                    out.append(s[i]); i+=1
-            new.append(out)
+                if i+1<len(s) and (s[i],s[i+1])==pair: out.append(token); i+=2
+                else: out.append(s[i]); i+=1
+            new.append((out,w))
         seqs=new
     tokens=sorted(vocab,key=lambda x:(len(x),x))
     return {"specials":SPECIAL,"tokens":tokens,"merges":merges}
