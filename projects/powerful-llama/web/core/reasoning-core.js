@@ -3,7 +3,7 @@
 "use strict";
 const VERSION="0.4.0";
 function norm(s){return String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[؟?!.،؛:]+$/g,"").replace(/\s+/g," ").trim()}
-function strip(x){return norm(x).replace(/^(?:یک|یه|این|اون|همین|همون)\s+/,"").replace(/\s+(?:است|هست|بود|شد|میباشد|می‌باشد)$/,"").trim()}
+function strip(x){return norm(x).replace(/^(?:یک|یه|این|اون|همین|همون)\s+/,"").replace(/\s+(?:است|هست|بود|شد|شود|می‌شود|میباشد|می‌باشد)$/,"").trim()}
 function arithmetic(q){
  const s=norm(q).replace(/جمع\s+با/g,"+").replace(/به\s+علاوه/g,"+").replace(/منهای/g,"-").replace(/ضرب\s+در/g,"*").replace(/ضرب\s*در/g,"*").replace(/تقسیم\s+بر/g,"/").replace(/تقسیم\s*در/g,"/");
  const m=s.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*\/])\s*(-?\d+(?:\.\d+)?)$/);if(!m)return null;
@@ -19,7 +19,7 @@ function factsFromMemory(memory){
   m=s.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);if(m){push(fact(m[1],"gt",m[2]));continue;}
   m=s.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);if(m){push(fact(m[1],"lt",m[2]));continue;}
   m=s.match(/^(.+?)\s+(?:سنگین‌تر|سنگین تر)\s+از\s+(.+)$/);if(m){push(fact(m[1],"gt_weight",m[2]));continue;}
-  m=s.match(/^(.+?)\s+(?:برابر|مساوی)\s+(?:با\s+)?(.+)$/);if(m){push(fact(m[1],"eq",m[2]));continue;}
+  m=s.match(/^(.+?)\s+(?:با\s+)?(?:برابر|مساوی)\s+(?:با\s+)?(.+?)(?:\s+(?:است|هست|بود|شد))?$/);if(m){push(fact(m[1],"eq",m[2]));continue;}
   m=s.match(/^(.+?)\s+(?:دوست|دشمن)\s+(.+)$/);if(m){push(fact(m[1],"relation",m[2],false,"memory",{symmetric:true}));continue;}
   m=s.match(/^(.+?)\s+(?:باعث|سبب)\s+(.+)$/);if(m){push(fact(m[1],"cause",m[2],false,"memory",{transitive:true}));continue;}
   m=s.match(/^(.+?)\s+(?:بخشی از|جزو|عضوی از)\s+(.+)$/);if(m){push(fact(m[1],"part_of",m[2],false,"memory",{transitive:true}));continue;}
@@ -48,7 +48,7 @@ function parseStatement(s){
  m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+?)\s+(?:نیست|نبود|نشد)$/);if(m)return fact(m[1],"lt",m[2],true);
  m=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر)\s+از\s+(.+)$/);if(m)return fact(m[1],"gt",m[2]);
  m=q.match(/^(.+?)\s+(?:کوچکتر|کوچک‌تر)\s+از\s+(.+)$/);if(m)return fact(m[1],"lt",m[2]);
- m=q.match(/^(.+?)\s+(?:برابر|مساوی)\s+(?:با\s+)?(.+)$/);if(m)return fact(m[1],"eq",m[2]);
+ m=q.match(/^(.+?)\s+(?:با\s+)?(?:برابر|مساوی)\s+(?:با\s+)?(.+?)(?:\s+(?:است|هست|بود|شد))?$/);if(m)return fact(m[1],"eq",m[2]);
  m=q.match(/^(.+?)\s+(.+?)\s+(?:است|هست|بود|شد)$/);if(m)return fact(m[1],"property",m[2]);
  for(const [re,p] of [[/^(.+?)\s+(?:باعث|سبب)\s+(.+)$/,"cause"],[/^(.+?)\s+(?:بخشی از|جزو|عضوی از)\s+(.+)$/,"part_of"],[/^(.+?)\s+(?:در|داخل|داخلِ)\s+(.+)$/,"inside"],[/^(.+?)\s+(?:قبل از)\s+(.+)$/,"before"],[/^(.+?)\s+(?:بعد از)\s+(.+)$/,"after"]]){m=q.match(re);if(m)return fact(m[1],p,m[2])}
  return null;
