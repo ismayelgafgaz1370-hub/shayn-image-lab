@@ -36,14 +36,16 @@ function retrieve(n){
 function arithmetic(s){const n=normalize(s);let m=n.match(/([\d.]+)\s*(?:\+|جمع با|به علاوه)\s*([\d.]+)/);if(m)return +m[1]+ +m[2];m=n.match(/([\d.]+)\s*(?:-|منهای)\s*([\d.]+)/);if(m)return +m[1]- +m[2];m=n.match(/([\d.]+)\s*(?:\*|×|ضربدر|ضرب در)\s*([\d.]+)/);if(m)return +m[1]* +m[2];m=n.match(/([\d.]+)\s*(?:\/|÷|تقسیم بر|تقسیم)\s*([\d.]+)/);if(m&&+m[2]!==0)return +m[1]/+m[2];m=n.match(/([\d.]+)\s*(?:درصد|٪)\s*(?:از)?\s*([\d.]+)/);if(m)return +m[1]*+m[2]/100;return null}
 function parseNameStatement(input){
   const q=clean(input);
-  const question=/^(?:اسم|نام)\s*(?:منه|من)\s*(?:چی|چیه|چیست|کدام|کدوم|کی)\s*[؟?]*$|^(?:اسمم|نامم)\s*(?:چی|چیه|چیست|کدام|کدوم|کی)\s*[؟?]*$/;
+  const question=/^(?:(?:من\s+)?اسم|نام)\s*(?:منه|من)?\s*(?:چی|چیه|چیست|کدام|کدوم|کی)\s*[؟?]*$|^(?:اسمم|نامم)\s*(?:چی|چیه|چیست|کدام|کدوم|کی)\s*[؟?]*$/;
   if(question.test(q))return null;
-  let m=q.match(/^(?:اسم|نام)\s*(?:منه|من)\s*(.*)$/);
+  let m=q.match(/^(?:من\s+)?(?:اسم|نام)\s*(?:منه|من)?\s*(.*)$/);
   if(m){let v=m[1].trim();v=v.replace(/^(?:این(?:ه| است)?|هست(?:م)?|است|می‌باشد|می‌باشم|میشه)\s+/,"").replace(/\s+(?:هست(?:م)?|است|می‌باشد|می‌باشم|میشه)$/,"").trim();if(v&&!/^(?:چی|چیه|چیست|کدام|کدوم|کی|هست|است|هستم)$/.test(v))return v}
   m=q.match(/^(?:اسمم|نامم)\s*(.*)$/);
   if(m){let v=m[1].trim();v=v.replace(/^(?:این(?:ه| است)?|هست(?:م)?|است|می‌باشد|می‌باشم|میشه)\s+/,"").replace(/\s+(?:هست(?:م)?|است|می‌باشد|می‌باشم|میشه)$/,"").trim();if(v&&!/^(?:چی|چیه|چیست|کدام|کدوم|کی|هست|است|هستم)$/.test(v))return v}
   m=q.match(/^من\s+(.+?)\s*(?:هستم|ام|م)\s*[؟?]*$/);
   if(m&&m[1]&&!/^(?:کی|چی|چیه)$/.test(m[1].trim()))return m[1].trim();
+  m=q.match(/^یادت\s+(?:بمونه|باشه)\s+(?:اسم|نام)\s+(?:من\s*)?(.+?)\s*(?:هست|است|هستم|ام|م)\s*[؟?]*$/);
+  if(m&&m[1])return m[1].trim();
   return null;
 }
 function extractNameValue(n){return parseNameStatement(n)}
