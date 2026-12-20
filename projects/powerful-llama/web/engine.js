@@ -32,6 +32,12 @@ function sendMessage(){
 
 window.quorionRespond=function(text){return respondWithQuorion(text)};
 window.quorionReset=function(){resetQuorion()};
+window.quorionRespondWithEvidence=function(text,evidence){
+  const prompt=String(text||"").trim();
+  const r=PowerfulLanguageCore.respondWithEvidence(prompt,memory,String(evidence||""));
+  memory.push({role:"user",text:prompt},{role:"assistant",text:r.reply});
+  return r.reply;
+};
 window.PowerfulEngineReady=true;
 window.sendMessage=sendMessage;
 add("سلام! اینجا می‌توانی مستقیماً با هسته واحد زبان هوشمند گفتگو کنی.","engine");
