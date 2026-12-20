@@ -11,7 +11,7 @@ r=call("quorionRespondEx","من کی هستم؟",hist("من اسماعیل هس�
 r=call("quorionRespondEx","من کی هستم؟",hist("سلام","سلام"));assert.ok(!r.reply.includes("اسماعیل"));
 assert.strictEqual(call("quorionRespondEx","پایتخت فرانسه چیست?","[]").needsKnowledge,true);
 assert.strictEqual(call("quorionRespondEx","سلام","[]").needsKnowledge,false);
-for(const h of ["not json{","null",undefined,"{}","[1,2,{"role":"x"}]"]){const x=call("quorionRespondEx","سلام",h);assert.ok(x.ok)}
+for(const h of ["not json{","null",undefined,"{}",`[1,2,{"role":"x"}]`]){const x=call("quorionRespondEx","سلام",h);assert.ok(x.ok)}
 assert.strictEqual(call("quorionRespondEx","",null).ok,false);
 assert.strictEqual(call("quorionRespondWithEvidenceEx",null,undefined,undefined).ok,false);
 const big="الف ".repeat(20000);assert.doesNotThrow(()=>window.quorionRespondEx(big,"[]"));
