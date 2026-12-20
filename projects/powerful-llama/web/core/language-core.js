@@ -16,9 +16,9 @@ function fuzzyNormalize(x){const parts=x.split(/(\s+)/);const vocab=Object.keys(
 function clean(s){return normalize(s).replace(/[!؟?.,؛:]+$/g,"").trim()} function tokens(s){return clean(s).split(/[^\p{L}\p{N}_]+/u).filter(Boolean)}
 const seedKnowledge=[{id:"iran",keys:["ایران","پایتخت","تهران"],answer:"پایتخت ایران تهران است."},{id:"water",keys:["آب","جوش","درجه","سلسیوس"],answer:"آب در فشار معمولی حدود ۱۰۰ درجهٔ سلسیوس به جوش می‌آید."},{id:"earth",keys:["زمین","خورشید","سال"],answer:"زمین به دور خورشید حرکت می‌کند و یک دور آن تقریباً یک سال طول می‌کشد."},{id:"sky",keys:["آسمان","آبی","رنگ","چرا"],answer:"آسمان در روز عمدتاً آبی دیده می‌شود چون نور خورشید در جو زمین پراکنده می‌شود و نور آبی بیشتر در جهات مختلف پخش می‌شود."}];
 const shardKnowledge=(typeof globalThis!=="undefined"&&Array.isArray(globalThis.PowerfulKnowledgeShards))?globalThis.PowerfulKnowledgeShards:[];const knowledge=[...shardKnowledge,...seedKnowledge];
-function retrieve(n){
+function retrieve(n,knowledgeSet=knowledge){
   const ts=tokens(n); let best=null,score=0;
-  for(const k of knowledge){
+  for(const k of knowledgeSet){
     const keys=[...(k.keys||[]),...(k.aliases||[])].map(clean);
     let s=0;
     for(const a of keys) for(const t of ts){
@@ -68,12 +68,12 @@ function extractEntities(n){const out=[];const relation=/^(?:من|ما|او|او
 function resolveReference(n,memory){const query=clean(n),qTokens=tokens(query),pronouns=new Set(["اون","او","این","همون","همین"]),hasPronoun=qTokens.some(x=>pronouns.has(x))||/\b(?:اون|او|این|همون|همین)\b/.test(query);if(!hasPronoun)return[];const users=(memory||[]).filter(x=>x.role==="user");const refs=[];for(let i=users.length-1;i>=0&&refs.length<3;i--){const entities=extractEntities(users[i].text);for(const e of entities){if(!refs.some(r=>r.kind===e.kind&&r.value===e.value))refs.push({...e,fromUserIndex:i})}if(refs.length)break}if(!refs.length){for(let i=users.length-1;i>=0;i--){const t=tokens(users[i].text).filter(x=>![...pronouns,"من","تو","ما","شما","را","رو","به","از","در","برای","با","است","هست","بود","شد","دارم","داری","داره"].includes(x));if(t.length){refs.push({kind:"topic",value:t.sort((a,b)=>b.length-a.length)[0],fromUserIndex:i});break}}}return refs}
 function semanticMemory(memory){const out={facts:[],entities:[],topics:[]};for(const m of memory||[]){if(m.role!=="user")continue;const n=clean(m.text);out.facts.push(...facts([m]));out.entities.push(...extractEntities(n));const t=topic(n);if(t)out.topics.push(t)}return out}
 function understand(message,memory){const n=clean(message),users=(memory||[]).filter(x=>x.role==="user"),assistants=(memory||[]).filter(x=>x.role==="assistant"),last=users.at(-1);const previousAssistant=assistants.at(-1)?.text||null,semanticMem=semanticMemory(memory),references=resolveReference(message,memory),repeatedUser=users.slice(0,-1).some(x=>clean(x.text)===n);return{text:message,normalized:n,tokens:tokens(n),intent:intent(n),topic:topic(n),facts:facts([...(memory||[]),{role:"user",text:message}]),style:style(memory),semantic:semanticMeaning(n),lastUser:last?.text||null,previousUser:users.length>1?users.at(-2).text:null,previousAssistant,repeatedUser,semanticMemory:semanticMemory([...(memory||[]),{role:"user",text:message}]),references}}
-function previousKnowledge(message,memory){const users=(memory||[]).filter(x=>x.role==="user");if(users.length<2)return null;const n=clean(message),prev=clean(users.at(-2).text);if(/^(?:پس|بنابراین|یعنی|خب پس|پس چرا)\b/.test(n)||/^(?:چرا|چطور|چه جوری|چجوری)\s+(?:شب|روز|این|اون|همین)/.test(n)){const k=retrieve(prev);if(k)return k}return null}
+function previousKnowledge(message,memory,knowledgeSet=knowledge){const users=(memory||[]).filter(x=>x.role==="user");if(users.length<2)return null;const n=clean(message),prev=clean(users.at(-2).text);if(/^(?:پس|بنابراین|یعنی|خب پس|پس چرا)\b/.test(n)||/^(?:چرا|چطور|چه جوری|چجوری)\s+(?:شب|روز|این|اون|همین)/.test(n)){const k=retrieve(prev,knowledgeSet);if(k)return k}return null}
 function stem(x){return x.replace(/ها$|ان$/,"").trim()}
 function logicAnswer(n){let m=n.match(/اگر\s+همه\s+(.+?)\s+(?:هستند|هستن|هست)\s+و\s+(.+?)\s+یک\s+(.+?)\s+(?:است|هست)/);if(m&&stem(m[1])===stem(m[3]))return m[2].trim()+" هم "+m[1].trim()+" است.";m=n.match(/(.+?)\s+از\s+(.+?)\s+بلندقدتره\s+و\s+(.+?)\s+از\s+(.+?)\s+بلندقدتره/);if(m&&stem(m[2])===stem(m[3]))return m[4].trim()+" از همه کوتاه‌تره.";return null}
 function relativeDay(n){if(!/فردا/.test(n))return null;const days=["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],d=new Date();d.setDate(d.getDate()+1);return"فردا "+days[d.getDay()]+" است."}
 
-function conversationReasoning(n,frame,memory){
+function conversationReasoning(n,frame,memory,knowledgeSet=knowledge){
   const q=clean(n), factsNow=frame.facts||[], allFacts=(frame.semanticMemory&&frame.semanticMemory.facts)||[];
   const nameFacts=allFacts.filter(x=>x.type==="name");
   if(/^(?:اسم\s*(?:اول|اولی|اولین)|اولی\s+اسم|اولین\s+اسم|اسم\s+اول)/.test(q)&&nameFacts.length)return"اولین اسمی که گفتی «"+nameFacts[0].value+"» بود.";
@@ -84,9 +84,9 @@ function conversationReasoning(n,frame,memory){
     const ts=tokens(q);
     const antecedent=q.replace(/^(?:اگر|اگه)\s+/,"").split(/(?:،|,|\s+پس\s+|\s+آنگاه\s+)/)[0].trim();
     const consequent=q.includes("،")?q.split(/،|,/).slice(1).join("،").trim():q.replace(/^(?:اگر|اگه)\s+[^،]+\s*/,"").trim();
-    const k=knowledge.find(x=>x.keys?.some(key=>antecedent.includes(key)||key.includes(antecedent))&&x.keys?.some(key=>consequent.includes(key)||key.includes(consequent)));
+    const k=knowledgeSet.find(x=>x.keys?.some(key=>antecedent.includes(key)||key.includes(antecedent))&&x.keys?.some(key=>consequent.includes(key)||key.includes(consequent)));
     if(k)return k.answer;
-    const related=knowledge.find(x=>x.keys?.some(key=>antecedent.includes(key)||key.includes(antecedent)));
+    const related=knowledgeSet.find(x=>x.keys?.some(key=>antecedent.includes(key)||key.includes(antecedent)));
     if(related&&/(?:خیس|تر|آب|زمین)/.test(consequent)&&/(?:باران|آب)/.test(antecedent))return"بله؛ این نتیجه با رابطه‌ای که در دانش هسته ثبت شده سازگار است: بارش آب به زمین باعث خیس شدن آن می‌شود.";
   }
   const cmp=q.match(/^(.+?)\s+(?:بزرگتر|بزرگ‌تر|کوچکتر|کوچک‌تر|سنگین‌تر|سبک‌تر|بلندتر|کوتاه‌تر)\s*(?:ه|است)?\s*(?:یا|و)\s+(.+?)\s*[؟?]*$/);
@@ -107,7 +107,7 @@ function identityQuestion(n){
   return /^(?:اسم|نام)\s+(?:تو|شما)\s*(?:چی|چیه|چیست|کدوم|کدام)\s*[؟?]*$/.test(q) ||
          /^(?:تو|شما)\s+(?:کی|کی هستی|چی هستی|چه اسمی داری|اسمت چیه|نامت چیه)\s*[؟?]*$/.test(q);
 }
-function respond(message,memory=[]){const original=String(message??""),n=normalizeAffectionVocative(clean(original));if(!n)return{ok:false,reply:"پیام خالی است."};const frame=understand(original,memory);let a=null,source="core";const advancedReasoning=(typeof globalThis!=="undefined"&&globalThis.QuorionReasoning)?globalThis.QuorionReasoning.solve(original,frame,memory,knowledge):null;if(advancedReasoning){a=advancedReasoning.answer;source="quorion-reasoning";}const reasoning=conversationReasoning(n,frame,memory);if(!a&&reasoning){a=reasoning;source="reasoning";}const f=[...frame.facts].reverse().find(x=>x.type==="name");
+function respond(message,memory=[],knowledgeSet=knowledge){const original=String(message??""),n=normalizeAffectionVocative(clean(original));if(!n)return{ok:false,reply:"پیام خالی است."};const frame=understand(original,memory);let a=null,source="core";const advancedReasoning=(typeof globalThis!=="undefined"&&globalThis.QuorionReasoning)?globalThis.QuorionReasoning.solve(original,frame,memory,knowledgeSet):null;if(advancedReasoning){a=advancedReasoning.answer;source="quorion-reasoning";}const reasoning=conversationReasoning(n,frame,memory,knowledgeSet);if(!a&&reasoning){a=reasoning;source="reasoning";}const f=[...frame.facts].reverse().find(x=>x.type==="name");
 const currentName=f;
 if(!a&&identityQuestion(n))a="من کوریونم؛ هسته زبان هوشمند همین گفت‌وگوهام.";
 if(!a&&presenceStatement(n))a=frame.style.warmth>=2?"آره عشقم، منم اینجام کنارت ❤️":"آره رفیق، منم اینجام کنارت.";
@@ -120,7 +120,7 @@ if(!a&&/[a-zA-Z]/.test(original)){const z=normalize(original);if(z!==original.to
 if(!a){const x=arithmetic(n);if(x!=null)a="حاصلش می‌شه: "+(Math.round(x*1e10)/1e10)}
 if(!a){const l=logicAnswer(n);if(l)a=l}
 if(!a&&frame.references.length&&/^(?:اون|او|این|همون|همین|اون رو|این رو|همونو|اینو)/.test(n)){const ref=frame.references[0].value;if(/(?:چیه|چیست|کیه|کیست|کجاست|کجایی|چطوره|چطوری)/.test(n))a="اگر منظورت «"+ref+"» است، سؤال را به همان مورد وصل کردم؛ دقیق‌تر بگو درباره‌اش چه می‌خواهی بدانم.";else a="منظورت را به «"+ref+"» وصل کردم و از همان زمینه ادامه می‌دهم.";source="semantic-context"}
-if(!a){const pk=previousKnowledge(original,memory);if(pk){a=pk.answer;source="context-knowledge"}}
+if(!a){const pk=previousKnowledge(original,memory,knowledgeSet);if(pk){a=pk.answer;source="context-knowledge"}}
 if(!a&&/^(?:اون|این|همون|همین|این موضوع|اون موضوع)\s*(?:چیه|چی بود|چطور|چطوره)?$/.test(n)&&frame.previousUser)a="اگه منظورت حرف قبلیه، به «"+frame.previousUser+"» برمی‌گردم؛ دقیقاً بگو کدوم بخشش رو می‌خوای.";
 if(!a&&/^(?:چرا|چطور|چه جوری|چجوری)\s+(?:این|اون|همین|اونطوری|اینطوری)/.test(n)&&frame.previousUser)a="این رو به حرف قبلیت وصل می‌کنم: «"+frame.previousUser+"». حالا علت یا روشش رو از همین زمینه بررسی می‌کنم.";
 if(!a&&/^نه\b/.test(n))a="باشه، پس گزاره قبلی رو رد کردی؛ حرف جدیدت رو مبنا می‌گیرم.";
@@ -129,12 +129,42 @@ if(!a&&frame.previousAssistant&&frame.semantic.speechAct==="question"&&frame.sem
 if(!a&&frame.semantic.speechAct==="greeting"){if(frame.repeatedUser)a="سلام دوباره.";else a="سلام، خوش اومدی."}
 if(!a&&frame.intent==="greeting"){if(frame.repeatedUser){const greetings=["سلام دوباره.","سلام 🙂","آره، سلام.","سلام، اینجام."],prior=new Set((memory||[]).filter(x=>x.role==="assistant").map(x=>clean(x.text)));a=greetings.find(x=>!prior.has(clean(x)))||"سلام دوباره."}else a=wordCompose("greeting",frame.style,memory)||"سلام 😄"}
 if(!a&&frame.intent==="thanks")a=wordCompose("thanks",frame.style,memory)||"قربونت ❤️";if(!a&&frame.intent==="wellbeing")a=wordCompose("wellbeing",frame.style,memory)||"خوبم، مرسی که پرسیدی. تو چطوری؟";if(!a){const social=socialQuestion(n);if(social==="news")a=wordCompose("news",frame.style,memory);else if(social==="where")a=wordCompose("where",frame.style,memory)}
-if(!a){const k=retrieve(n);if(k&&["question","what","why","how","when"].includes(frame.intent)){a=k.answer;source="knowledge"}}
+if(!a){const k=retrieve(n,knowledgeSet);if(k&&["question","what","why","how","when"].includes(frame.intent)){a=k.answer;source="knowledge"}}
 if(!a&&frame.intent==="what")a="می‌فهمم درباره «"+(frame.topic||"این موضوع")+"» می‌پرسی؛ برای جواب دقیق باید دانش مرتبط با همون مفهوم رو داشته باشم.";
 if(!a&&frame.intent==="why")a="برای اینکه دقیق جواب بدم، موضوعی که می‌خوای علتش رو بررسی کنم مشخص کن.";
 if(!a&&frame.intent==="how")a="روش انجامش رو می‌تونم مرحله‌به‌مرحله بررسی کنم؛ دقیقاً چه کاری منظورت هست؟";
 if(!a&&frame.intent==="question")a="سؤالت رو گرفتم؛ برای جواب قطعی باید داده یا دانش مرتبطش رو از هسته پیدا کنم.";
 if(!a)a="منظورت رو گرفتم، ولی برای پاسخ دقیق هنوز داده کافی درباره این موضوع ندارم.";
 return{ok:true,reply:compose(a,frame.style),frame,source,engine:{name:"powerful-language-engine",version:VERSION}}}
-return{VERSION,normalize,understand,respond,knowledge,semanticMeaning,semanticCompose,lexeme,lexicalAnalysis,morphologicalAnalysis,semanticRelations,grammarFrame,semanticMemory,resolveReference,extractEntities};
+function evidenceEntries(evidence,query){
+  const text=String(evidence??"");
+  const section=text.includes("نتایج جستجو:")?text.split("نتایج جستجو:").pop():text;
+  const lines=section.split(/\\n/).map(x=>x.trim()).filter(Boolean);
+  const out=[]; let current=null;
+  for(const line of lines){
+    if(line.startsWith("- ")){
+      if(current)out.push(current);
+      const body=line.slice(2).trim();
+      const parts=body.split(" | ");
+      current={id:"external-"+out.length,keys:[...tokens(query),...tokens(parts[0]||"")],answer:parts[0]||body};
+    }else if(current){
+      const cleanLine=line.replace(/^[-•]\\s*/,"").trim();
+      if(cleanLine)current.answer=(current.answer+" "+cleanLine).trim();
+    }
+  }
+  if(current)out.push(current);
+  return out.filter(x=>x.answer.length>20).slice(0,12);
+}
+function respondWithEvidence(message,memory=[],evidence=""){
+  const entries=evidenceEntries(evidence,message);
+  if(!entries.length)return respond(message,memory);
+  const grounded=respond(message,memory,[...entries,...knowledge]);
+  if(grounded.source==="knowledge"||grounded.source==="reasoning"||grounded.source==="quorion-reasoning"){
+    return {...grounded,source:"shayn-evidence"};
+  }
+  const compact=entries.slice(0,3).map(x=>x.answer).join(" ").replace(/\\s+/g," ").trim();
+  const answer=compact?("بر اساس اطلاعاتی که شاین از منابع بررسی‌شده آورد: "+compact):"منبع قابل استفاده‌ای برای پاسخ پیدا نشد.";
+  return {ok:true,reply:answer,frame:grounded.frame,source:"shayn-evidence",engine:grounded.engine};
+}
+return{VERSION,normalize,understand,respond,respondWithEvidence,knowledge,semanticMeaning,semanticCompose,lexeme,lexicalAnalysis,morphologicalAnalysis,semanticRelations,grammarFrame,semanticMemory,resolveReference,extractEntities};
 });
