@@ -35,7 +35,9 @@ window.quorionReset=function(){resetQuorion()};
 window.quorionRespondWithEvidence=function(text,evidence){
   const prompt=String(text||"").trim();
   const r=PowerfulLanguageCore.respondWithEvidence(prompt,memory,String(evidence||""));
-  memory.push({role:"user",text:prompt},{role:"assistant",text:r.reply});
+  const lastUser=memory.filter(x=>x.role==="user").at(-1)?.text||"";
+  if(lastUser!==prompt) memory.push({role:"user",text:prompt});
+  memory.push({role:"assistant",text:r.reply});
   return r.reply;
 };
 window.PowerfulEngineReady=true;
