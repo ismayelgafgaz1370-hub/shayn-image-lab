@@ -27,3 +27,19 @@ r=ask("من یک کتاب دارم");
 if(r.frame.semantic.speechAct!=="possession_statement")throw Error("generic possession failed");
 console.log("CONTEXT PASS");
 console.log("CORE",core.VERSION,"OK");
+const assert=require("assert");
+function convo(qs){const m=[];let last;for(const q of qs){last=core.respond(q,m);m.push({role:"user",text:q},{role:"assistant",text:last.reply})}return last}
+assert.ok(convo(["اسم من چیست؟","من اسماعیل هستم.","من کی هستم؟"]).reply.includes("اسماعیل"));
+assert.ok(/هنوز اسمت/.test(core.respond("اسم من چیست؟",[]).reply));
+assert.ok(core.respond("پایتخت ایران چیه؟",[]).reply.includes("تهران"));
+assert.ok(core.respond("آب در چند درجه می‌جوشد؟",[]).reply.includes("۱۰۰"));
+const ice=core.respond("چرا یخ روی آب شناور است؟",[]);
+assert.ok(!ice.reply.includes("آسمان"));assert.strictEqual(ice.needsKnowledge,true);
+for(const q of["اگر همه گربه‌ها حیوانند و تام گربه است، تام چیست؟","پایتخت فرانسه چیست؟"]){const r=core.respond(q,[]);assert.strictEqual(r.needsKnowledge,true,q);assert.ok(!/جانم|عزیزم/.test(r.reply))}
+for(const q of["سلام","سلام عشقم","خوبی؟","ممنون"])assert.strictEqual(core.respond(q,[]).needsKnowledge,false,q);
+const ev="حالت پاسخ\nنتایج جستجو:\n- قیمت بیت کوین | CoinGecko | https://cg\n  قیمت بیت‌کوین در حال حاضر ۹۷٬۰۰۰ دلار است. در ۲۴ ساعت گذشته ۲ درصد رشد داشته است.\n- اخبار بازار | Other | https://o\n  روند کلی بازار امروز صعودی گزارش شده و حجم معاملات افزایش یافته است.\n";
+const g=core.respondWithEvidence("قیمت بیت کوین الان چنده؟",[],ev);
+assert.ok(g.reply.includes("۹۷٬۰۰۰")&&g.source==="shayn-evidence"&&!g.needsKnowledge);
+assert.ok(core.respondWithEvidence("۲+۳ چند میشه؟",[],ev).reply.includes("5"));
+assert.strictEqual(core.respondWithEvidence("قیمت بیت کوین الان چنده؟",[],"منبعی برنگشت").needsKnowledge,true);
+console.log("REGRESSION PASS");

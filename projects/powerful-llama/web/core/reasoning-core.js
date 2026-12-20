@@ -2,7 +2,7 @@
 (function(root){
 "use strict";
 const VERSION="0.4.0";
-function norm(s){return String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/(بزرگتر|بزرگ‌تر)ه/g,"بزرگتر است").replace(/(کوچکتر|کوچک‌تر|کوچیکتر|کوچیک‌تر)ه/g,"کوچکتر است").replace(/\b(?:مساویه)\b/g,"مساوی است").replace(/[؟?!.،؛:]+$/g,"").replace(/\s+/g," ").trim()}
+function norm(s){return String(s??"").trim().toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/(بزرگتر|بزرگ‌تر)ه/g,"بزرگتر است").replace(/(کوچکتر|کوچک‌تر|کوچیکتر|کوچیک‌تر)ه/g,"کوچکتر است").replace(/(?<![\u0600-\u06FF\w])(?:مساویه)(?![\u0600-\u06FF\w])/g,"مساوی است").replace(/[؟?!.،؛:]+$/g,"").replace(/\s+/g," ").trim()}
 function strip(x){return norm(x).replace(/^(?:یک|یه|این|اون|همین|همون)\s+/,"").replace(/\s+(?:است|هست|بود|شد|شود|می‌شود|میباشد|می‌باشد)$/,"").trim()}
 function arithmetic(q){
  const s=norm(q).replace(/جمع\s+با/g,"+").replace(/به\s+علاوه/g,"+").replace(/منهای/g,"-").replace(/ضرب\s+در/g,"*").replace(/ضرب\s*در/g,"*").replace(/تقسیم\s+بر/g,"/").replace(/تقسیم\s*در/g,"/");
@@ -117,7 +117,7 @@ function proofFor(subject,predicate,object,facts){
 }
 function causalAnswer(q,facts){
  const s=norm(q);
- const clean=x=>strip(x).replace(/\b(?:شد|شود|شدن|است|هست)\b/g," ").replace(/\s+/g," ").trim();
+ const clean=x=>strip(x).replace(/(?<![\u0600-\u06FF\w])(?:شد|شود|شدن|است|هست)(?![\u0600-\u06FF\w])/g," ").replace(/\s+/g," ").trim();
  const related=(a,b)=>{const A=new Set(clean(a).split(" ").filter(Boolean)),B=new Set(clean(b).split(" ").filter(Boolean));if(!A.size||!B.size)return false;const hit=[...A].filter(x=>B.has(x)).length;return hit/Math.min(A.size,B.size)>=.5;};
  let m=s.match(/^(?:چرا|به چه دلیل)\s+(.+?)(?:\s+اتفاق افتاد|\s+رخ داد|\s+شد)?$/);
  if(!m)return null;

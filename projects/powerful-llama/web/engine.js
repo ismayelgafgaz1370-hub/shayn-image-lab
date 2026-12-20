@@ -40,6 +40,10 @@ window.quorionRespondWithEvidence=function(text,evidence){
   memory.push({role:"assistant",text:r.reply});
   return r.reply;
 };
+function historyFrom(json){try{const a=JSON.parse(json);return Array.isArray(a)?a.filter(x=>x&&typeof x.text==="string"&&(x.role==="user"||x.role==="assistant")).slice(-40).map(x=>({role:x.role,text:x.text})):[]}catch(_){return[]}}
+function structured(fn){try{const r=fn();return JSON.stringify({ok:r.ok!==false,reply:String(r.reply||""),needsKnowledge:!!r.needsKnowledge,source:String(r.source||"")})}catch(err){return JSON.stringify({ok:false,reply:"",needsKnowledge:false,source:"error",error:String(err&&err.message||err)})}}
+window.quorionRespondEx=function(text,historyJson){return structured(()=>PowerfulLanguageCore.respond(String(text||"").trim(),historyFrom(historyJson)))};
+window.quorionRespondWithEvidenceEx=function(text,evidence,historyJson){return structured(()=>PowerfulLanguageCore.respondWithEvidence(String(text||"").trim(),historyFrom(historyJson),String(evidence||"")))};
 window.PowerfulEngineReady=true;
 window.sendMessage=sendMessage;
 add("سلام! اینجا می‌توانی مستقیماً با هسته واحد زبان هوشمند گفتگو کنی.","engine");

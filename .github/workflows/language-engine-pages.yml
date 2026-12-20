@@ -29,6 +29,8 @@ jobs:
           python -m py_compile projects/powerful-llama/neural/tokenizer.py projects/powerful-llama/neural/corpus_v7.py projects/powerful-llama/neural/train2.py projects/powerful-llama/neural/bench.py
       - name: Core behavior test
         run: node projects/powerful-llama/remote-engine/core.test.js
+      - name: Engine bridge (Kotlin contract) test
+        run: node projects/powerful-llama/remote-engine/engine-api.test.js
       - name: Build clean train and validation corpus
         run: |
           python projects/powerful-llama/neural/corpus_v7.py --out /tmp/powerful-llama-train.jsonl --val-out /tmp/powerful-llama-val.jsonl \
