@@ -1,7 +1,7 @@
 /* Powerful Language Engine — Unified Core */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulLanguageCore=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
-const VERSION="1.5.11";
+const VERSION="1.5.12";
 const PersianLexicon=(typeof globalThis!=="undefined"&&globalThis.PowerfulPersianLexicon)?globalThis.PowerfulPersianLexicon:null;
 function lexicalEntry(w){if(!PersianLexicon)return null;const q=clean(w);return PersianLexicon.entries.find(e=>e.word===q)||PersianLexicon.entries.find(e=>e.synonyms&&e.synonyms.includes(q))||null}
 function morphologicalAnalysis(w){const q=clean(w),m=PersianLexicon&&PersianLexicon.morphology;if(!m)return{surface:q,base:q,prefixes:[],suffixes:[],features:[]};let base=q,prefixes=[],suffixes=[];for(const p of [...m.prefixes].sort((a,b)=>b.length-a.length))if(base.startsWith(p)&&base.length>p.length+1){prefixes.push(p);base=base.slice(p.length);break}for(const s of [...m.suffixes].sort((a,b)=>b.length-a.length))if(base.endsWith(s)&&base.length>s.length+1){suffixes.push(s);base=base.slice(0,-s.length);break}const e=lexicalEntry(base)||lexicalEntry(q);return{surface:q,base:e?e.word:base,prefixes,suffixes,features:[...(prefixes.some(x=>m.verbPrefixes.includes(x))?["verb-prefix"]:[]),...(suffixes.some(x=>m.plural.includes(x))?["plural"]:[]),...(suffixes.some(x=>m.comparative.includes(x))?["comparison"]:[])]}}
@@ -36,19 +36,16 @@ function retrieve(n){
 function arithmetic(s){const n=normalize(s);let m=n.match(/([\d.]+)\s*(?:\+|جمع با|به علاوه)\s*([\d.]+)/);if(m)return +m[1]+ +m[2];m=n.match(/([\d.]+)\s*(?:-|منهای)\s*([\d.]+)/);if(m)return +m[1]- +m[2];m=n.match(/([\d.]+)\s*(?:\*|×|ضربدر|ضرب در)\s*([\d.]+)/);if(m)return +m[1]* +m[2];m=n.match(/([\d.]+)\s*(?:\/|÷|تقسیم بر|تقسیم)\s*([\d.]+)/);if(m&&+m[2]!==0)return +m[1]/+m[2];m=n.match(/([\d.]+)\s*(?:درصد|٪)\s*(?:از)?\s*([\d.]+)/);if(m)return +m[1]*+m[2]/100;return null}
 function parseNameStatement(input){
   const q=clean(input);
-  const question=/^(?:(?:من\s+)?اسم|نام)\s*(?:منه|من)?\s*(?:چی|چیه|چیست|کدام|کدوم|کی)\s*[؟?]*$|^(?:اسمم|نامم)\s*(?:چی|چیه|چیست|کدام|کدوم|کی)\s*[؟?]*$/;
-  if(question.test(q))return null;
-  let direct=q.match(/^من\s+(?:اسمم|نامم)\s+(.+)$/);
-  if(direct){let v=direct[1].trim().replace(/\s+(?:هست|است|هستم|ام|م)$/," ").trim();if(v&&!/^(?:چی|چیه|چیست|کدام|کدوم|کی)$/.test(v))return v}
-  let m=q.match(/^(?:من\s+)?(?:اسم|نام)\s*(?:منه|من)?\s*(.*)$/);
-  if(m){let v=m[1].trim();v=v.replace(/^(?:این(?:ه| است)?|هست(?:م)?|است|می‌باشد|می‌باشم|میشه)\s+/,"").replace(/\s+(?:هست(?:م)?|است|می‌باشد|می‌باشم|میشه)$/,"").trim();if(v&&!/^(?:چی|چیه|چیست|کدام|کدوم|کی|هست|است|هستم)$/.test(v))return v}
-  m=q.match(/^(?:اسمم|نامم)\s*(.*)$/);
-  if(m){let v=m[1].trim();v=v.replace(/^(?:این(?:ه| است)?|هست(?:م)?|است|می‌باشد|می‌باشم|میشه)\s+/,"").replace(/\s+(?:هست(?:م)?|است|می‌باشد|می‌باشم|میشه)$/,"").trim();if(v&&!/^(?:چی|چیه|چیست|کدام|کدوم|کی|هست|است|هستم)$/.test(v))return v}
-  m=q.match(/^من\s+(?:اسمم|نامم)\s+(.+?)\s*(?:هستم|است|ام|م)\s*[؟?]*$/);
-  if(m&&m[1]&&!/^(?:کی|چی|چیه)$/.test(m[1].trim()))return m[1].trim();
-  m=q.match(/^من\s+(.+?)\s*(?:هستم|ام|م)\s*[؟?]*$/);
-  if(m&&m[1]&&!/^(?:کی|چی|چیه)$/.test(m[1].trim()))return m[1].trim();
-  m=q.match(/^یادت\s+(?:بمونه|باشه)\s+(?:اسم|نام)\s+(?:من\s*)?(.+?)\s*(?:هست|است|هستم|ام|م)\s*[؟?]*$/);
+  if(/^(?:اسم|نام)\s+(?:تو|شما)\s*(?:چی|چیه|چیست|کدوم|کدام)\s*[؟?]*$/.test(q))return null;
+  if(/^(?:اسم|نام)\s*(?:من|م)\s*(?:چی|چیه|چیست|کدوم|کدام|کی)\s*[؟?]*$/.test(q))return null;
+  if(/^(?:اسمم|نامم)\s*(?:چی|چیه|چیست|کدوم|کدام|کی)\s*[؟?]*$/.test(q))return null;
+  let m=q.match(/^من\s+(?:اسمم|نامم)\s+(.+?)\s*(?:هستم|است|هست|ام|م)?\s*[؟?]*$/);
+  if(m){const v=m[1].trim();if(v&&!/^(?:چی|چیه|چیست|کدام|کدوم|کی)$/.test(v))return v}
+  m=q.match(/^(?:اسمم|نامم)\s+(.+?)\s*(?:هستم|است|هست|ام|م)?\s*[؟?]*$/);
+  if(m){const v=m[1].trim();if(v&&!/^(?:چی|چیه|چیست|کدام|کدوم|کی)$/.test(v))return v}
+  m=q.match(/^(?:اسم|نام)\s+(?:من|م)\s+(.+?)\s*(?:هستم|است|هست|ام|م)?\s*[؟?]*$/);
+  if(m){const v=m[1].trim();if(v&&!/^(?:چی|چیه|چیست|کدام|کدوم|کی)$/.test(v))return v}
+  m=q.match(/^یادت\s+(?:بمونه|باشه)\s+(?:اسم|نام)\s+(?:من\s*)?(.+?)\s*(?:هست|است|هستم|ام|م)?\s*[؟?]*$/);
   if(m&&m[1])return m[1].trim();
   return null;
 }
@@ -100,8 +97,21 @@ function conversationReasoning(n,frame,memory){
   }
   return null;
 }
+function presenceStatement(n){
+  const q=clean(n);
+  return /^(?:منم|من هم|منم که|اینجام|من اینجام|منم اینجام)(?:\s|،|$)/.test(q) &&
+         /(?:اینجا|کنارت|پیشت|همین‌جام|همین جام)/.test(q);
+}
+function identityQuestion(n){
+  const q=clean(n);
+  return /^(?:اسم|نام)\s+(?:تو|شما)\s*(?:چی|چیه|چیست|کدوم|کدام)\s*[؟?]*$/.test(q) ||
+         /^(?:تو|شما)\s+(?:کی|کی هستی|چی هستی|چه اسمی داری|اسمت چیه|نامت چیه)\s*[؟?]*$/.test(q);
+}
 function respond(message,memory=[]){const original=String(message??""),n=normalizeAffectionVocative(clean(original));if(!n)return{ok:false,reply:"پیام خالی است."};const frame=understand(original,memory);let a=null,source="core";const advancedReasoning=(typeof globalThis!=="undefined"&&globalThis.QuorionReasoning)?globalThis.QuorionReasoning.solve(original,frame,memory,knowledge):null;if(advancedReasoning){a=advancedReasoning.answer;source="quorion-reasoning";}const reasoning=conversationReasoning(n,frame,memory);if(!a&&reasoning){a=reasoning;source="reasoning";}const f=[...frame.facts].reverse().find(x=>x.type==="name");
 const currentName=f;
+if(!a&&identityQuestion(n))a="من کوریونم؛ هسته زبان هوشمند همین گفت‌وگوهام.";
+if(!a&&presenceStatement(n))a=frame.style.warmth>=2?"آره عشقم، منم اینجام کنارت ❤️":"آره رفیق، منم اینجام کنارت.";
+if(!a&&/چه\s*خبر/.test(n)){const social=socialQuestion(n);if(social==="news"){a=wordCompose("news",frame.style,memory);source="conversation-social";}}
 if(!a&&currentName&&parseNameStatement(n))a="باشه، اسمت "+currentName.value+" یادم موند.";
 if(!a&&currentName&&(n==="نه"||n.startsWith("نه ")||n==="نخیر"||n.startsWith("نخیر ")))a="باشه، پس اسمت "+currentName.value+" است.";
 if(!a&&(frame.semantic.speechAct==="correction"||(frame.semantic.denialAct&&frame.previousAssistant))){const prev=clean(frame.previousAssistant||""),prevAsked=prev&&/[؟?]$/.test(prev),currentRejectsQuestion=frame.semantic.challenge||frame.semantic.correction||frame.semantic.denialAct;if(prevAsked&&currentRejectsQuestion)a="متوجه شدم؛ سؤال یا فرضی که در پاسخ قبلی اضافه کردم موردنظر تو نبود. از اینجا خودِ منظورت رو دنبال می‌کنم.";else if(frame.previousAssistant)a="متوجه شدم؛ پاسخ قبلی با منظورت جور نبود. این بار معنای حرفت رو مبنا می‌گیرم.";else a="متوجه شدم؛ منظورت رو اصلاح کردم."}
@@ -118,8 +128,8 @@ if(!a){const sm=semanticMeaning(n);if(sm.speechAct==="address"||sm.affection||sm
 if(!a&&frame.previousAssistant&&frame.semantic.speechAct==="question"&&frame.semantic.denialAct)a="باشه، سؤال قبلی رو کنار می‌ذارم و به حرف اصلی خودت توجه می‌کنم.";
 if(!a&&frame.semantic.speechAct==="greeting"){if(frame.repeatedUser)a="سلام دوباره.";else a="سلام، خوش اومدی."}
 if(!a&&frame.intent==="greeting"){if(frame.repeatedUser){const greetings=["سلام دوباره.","سلام 🙂","آره، سلام.","سلام، اینجام."],prior=new Set((memory||[]).filter(x=>x.role==="assistant").map(x=>clean(x.text)));a=greetings.find(x=>!prior.has(clean(x)))||"سلام دوباره."}else a=wordCompose("greeting",frame.style,memory)||"سلام 😄"}
-if(!a&&frame.intent==="thanks")a=wordCompose("thanks",frame.style,memory)||"قربونت ❤️";if(!a&&frame.intent==="wellbeing")a=wordCompose("wellbeing",frame.style,memory)||"خوبم، مرسی که پرسیدی. تو چطوری؟";if(!a){const k=retrieve(n);if(k){a=k.answer;source="knowledge"}}
-if(!a){const social=socialQuestion(n);if(social==="news")a=wordCompose("news",frame.style,memory);else if(social==="where")a=wordCompose("where",frame.style,memory)}
+if(!a&&frame.intent==="thanks")a=wordCompose("thanks",frame.style,memory)||"قربونت ❤️";if(!a&&frame.intent==="wellbeing")a=wordCompose("wellbeing",frame.style,memory)||"خوبم، مرسی که پرسیدی. تو چطوری؟";if(!a){const social=socialQuestion(n);if(social==="news")a=wordCompose("news",frame.style,memory);else if(social==="where")a=wordCompose("where",frame.style,memory)}
+if(!a){const k=retrieve(n);if(k&&["question","what","why","how","when"].includes(frame.intent)){a=k.answer;source="knowledge"}}
 if(!a&&frame.intent==="what")a="می‌فهمم درباره «"+(frame.topic||"این موضوع")+"» می‌پرسی؛ برای جواب دقیق باید دانش مرتبط با همون مفهوم رو داشته باشم.";
 if(!a&&frame.intent==="why")a="برای اینکه دقیق جواب بدم، موضوعی که می‌خوای علتش رو بررسی کنم مشخص کن.";
 if(!a&&frame.intent==="how")a="روش انجامش رو می‌تونم مرحله‌به‌مرحله بررسی کنم؛ دقیقاً چه کاری منظورت هست؟";
