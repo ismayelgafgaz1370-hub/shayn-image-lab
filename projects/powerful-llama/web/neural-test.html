@@ -40,7 +40,8 @@ form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border
     input.value=""; add("user",q); status.textContent="مدل در حال محاسبه...";
     await new Promise(requestAnimationFrame);
     try{
-      const out=PowerfulTransformer.generate(q,model,80,0);
+      if(!window.PowerfulTransformer||typeof window.PowerfulTransformer.generate!=="function") throw new Error("Transformer runtime failed to load");
+      const out=window.PowerfulTransformer.generate(q,model,80,0);
       add("model",out||"(خروجی خالی)");
       status.textContent="پاسخ مستقیماً از Transformer خام.";
     }catch(err){add("model","خطای اجرای مدل: "+err.message);status.textContent="اجرای مدل ناموفق بود.";console.error(err)}
