@@ -82,7 +82,11 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp -R projects/powerful-llama/web/. _site/
+          mkdir -p _site/neural
+          cp projects/powerful-llama/neural/transformer.js _site/neural/transformer.js
           cp /tmp/model-artifact/powerful-llama-trained-v4.json _site/powerful-llama-trained-v4.json
+          test -s _site/neural/transformer.js
+          test -s _site/powerful-llama-trained-v4.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: './_site'
