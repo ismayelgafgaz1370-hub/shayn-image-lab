@@ -33,7 +33,7 @@ jobs:
         run: node projects/powerful-llama/remote-engine/engine-api.test.js
       - name: Build clean train and validation corpus
         run: |
-          python rm -rf /tmp/powerful-llama-corpus && python projects/powerful-llama/neural/corpus_v8.py --outdir /tmp/powerful-llama-corpus --heldout 0.12 --intent-cap 0.15 \
+          rm -rf /tmp/powerful-llama-corpus && python projects/powerful-llama/neural/corpus_v8.py --outdir /tmp/powerful-llama-corpus --heldout 0.12 --intent-cap 0.15 \
             projects/powerful-llama/neural/dataset-v4-shard-*.jsonl \
             projects/powerful-llama/neural/dataset-v5-shard-*.jsonl \
             projects/powerful-llama/neural/dataset-v6-shard-*.jsonl
@@ -58,7 +58,7 @@ jobs:
           PY
       - name: Raw Transformer benchmark
         run: |
-          python projects/powerful-llama/neural/bench.py --model /tmp/powerful-llama-trained-v3.json
+          python projects/powerful-llama/neural/bench.py --model /tmp/powerful-llama-trained-v4.json
       - name: Publish trained model artifact
         uses: actions/upload-artifact@v4
         with:
@@ -70,12 +70,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Download trained neural model
+        uses: actions/download-artifact@v4
+        with:
+          pattern: powerful-llama-trained-model-${{ github.run_id }}
+          path: /tmp/model-artifact
+          merge-multiple: true
       - uses: actions/configure-pages@v5
       - name: Prepare Pages site
         run: |
           rm -rf _site
           mkdir -p _site
           cp -R projects/powerful-llama/web/. _site/
+          cp /tmp/model-artifact/powerful-llama-trained-v4.json _site/powerful-llama-trained-v4.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: './_site'
