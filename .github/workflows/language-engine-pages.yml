@@ -34,6 +34,9 @@ jobs:
       - name: Build clean train and validation corpus
         run: |
           rm -rf /tmp/powerful-llama-corpus && python projects/powerful-llama/neural/corpus_v8.py --outdir /tmp/powerful-llama-corpus --heldout 0.12 --intent-cap 0.15 \
+            projects/powerful-llama/neural/dataset-v1-shard-*.jsonl \
+            projects/powerful-llama/neural/dataset-v2-shard-*.jsonl \
+            projects/powerful-llama/neural/dataset-v3-shard-*.jsonl \
             projects/powerful-llama/neural/dataset-v4-shard-*.jsonl \
             projects/powerful-llama/neural/dataset-v5-shard-*.jsonl \
             projects/powerful-llama/neural/dataset-v6-shard-*.jsonl
@@ -44,16 +47,16 @@ jobs:
             --train /tmp/powerful-llama-corpus/train.jsonl \
             --val /tmp/powerful-llama-corpus/val_surface.jsonl \
             --out /tmp/powerful-llama-trained-v4.json \
-            --vocab-size 1600 --dim 192 --heads 6 --layers 4 --context 96 \
-            --steps 10000 --lr 0.0003 --batch 16 --aug-punct 0.25
+            --vocab-size 3000 --dim 256 --heads 8 --layers 6 --context 128 \
+            --steps 20000 --lr 0.0003 --batch 16 --aug-punct 0.25
           python - <<'PY'
           import json
           p="/tmp/powerful-llama-trained-v4.json"
           x=json.load(open(p,encoding="utf-8"))
           assert x["status"]=="trained-from-scratch"
           assert x["format"]==3 and x["tokenizer"]=="bpe-from-scratch"
-          assert x["trained_steps"]==10000 and x["validation_loss"]>=0
-          assert x["dim"]==192 and x["layers"]==4 and x["heads"]==6
+          assert x["trained_steps"]==20000 and x["validation_loss"]>=0
+          assert x["dim"]==256 and x["layers"]==6 and x["heads"]==8
           print("MODEL OK", "vocab=",len(x["vocab"]), "train_loss=",x["training_loss"], "val_loss=",x["validation_loss"])
           PY
       - name: Raw Transformer benchmark
