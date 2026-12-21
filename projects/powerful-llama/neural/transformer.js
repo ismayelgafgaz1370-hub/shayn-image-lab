@@ -10,47 +10,48 @@ function rope(x,pos){const d=x.length,h=d>>1,o=new Array(d);for(let j=0;j<h;j++)
 function split(x,h,pos){const d=x.length/h;return Array.from({length:h},(_,i)=>rope(x.slice(i*d,(i+1)*d),pos))}
 function merge(hs){let o=[];for(const h of hs)o=o.concat(h);return o}
 function forward(ids,p){
-  // Keep the JS reference implementation structurally identical to the
-  // exported-weight scalar parity implementation. This avoids hidden
-  // differences from helper-level slicing/merging while remaining portable.
-  let x=ids.map(i=>p.emb[i].slice());
-  const heads=p.heads, hd=p.dim/heads;
-  for(const b of p.blocks){
-    const z=x.map(v=>rms(v,b.norm1_g));
-    const q=z.map(v=>mv(b.Wq,v)), k=z.map(v=>mv(b.Wk,v)), v=z.map(v=>mv(b.Wv,v));
-    const att=[];
-    for(let i=0;i<x.length;i++){
-      const qh=new Array(heads);
-      for(let h=0;h<heads;h++) qh[h]=rope(q[i].slice(h*hd,(h+1)*hd),i);
-      const merged=[];
-      for(let h=0;h<heads++){
-        const scores=[];
-        for(let j=0;j<=i;j++){
-          const kh=rope(k[j].slice(h*hd,(h+1)*hd),j);
-          let score=0;
-          for(let d=0;d<hd;d++) score+=qh[h][d]*kh[d];
+  let x=ids.map(function(i){return p.emb[i].slice();});
+  var heads=p.heads, hd=p.dim/heads, bi, i, h, j, d;
+  for(bi=0;bi<p.blocks.length;bi++){
+    var bl=p.blocks[bi];
+    var z=x.map(function(v){return rms(v,bl.norm1_g);});
+    var q=z.map(function(v){return mv(bl.Wq,v);});
+    var k=z.map(function(v){return mv(bl.Wk,v);});
+    var v=z.map(function(v){return mv(bl.Wv,v);});
+    var att=[];
+    for(i=0;i<x.length;i++){
+      var merged=[];
+      var qh=[];
+      for(h=0;h<heads;h++) qh[h]=rope(q[i].slice(h*hd,(h+1)*hd),i);
+      for(h=0;h<heads;h++){
+        var scores=[];
+        for(j=0;j<=i;j++){
+          var kh=rope(k[j].slice(h*hd,(h+1)*hd),j);
+          var score=0;
+          for(d=0;d<hd;d++) score+=qh[h][d]*kh[d];
           scores.push(score/Math.sqrt(hd));
         }
-        const probs=softmax(scores), y=new Array(hd).fill(0);
-        for(let j=0;j<=i;j++){
-          const vh=v[j].slice(h*hd,(h+1)*hd);
-          for(let d=0;d<hd;d++) y[d]+=probs[j]*vh[d];
+        var probs=softmax(scores);
+        var y=new Array(hd).fill(0);
+        for(j=0;j<=i;j++){
+          var vh=v[j].slice(h*hd,(h+1)*hd);
+          for(d=0;d<hd;d++) y[d]+=probs[j]*vh[d];
         }
-        for(const value of y) merged.push(value);
+        merged=merged.concat(y);
       }
-      const y=mv(b.Wo,merged);
-      att.push(y.map((value,d)=>value+x[i][d]));
+      var oy=mv(bl.Wo,merged);
+      att.push(oy.map(function(value,idx){return value+x[i][idx];}));
     }
-    x=att.map(vv=>{
-      const zz=rms(vv,b.norm2_g);
-      const a=mv(b.W1,zz), c=mv(b.W3,zz);
-      const gated=a.map((value,i)=>silu(value)*c[i]);
-      const y=mv(b.W2,gated);
-      return y.map((value,i)=>value+vv[i]);
+    x=att.map(function(vv){
+      var zz=rms(vv,bl.norm2_g);
+      var aa=mv(bl.W1,zz), cc=mv(bl.W3,zz);
+      var gated=aa.map(function(value,idx){return silu(value)*cc[idx];});
+      var yy=mv(bl.W2,gated);
+      return yy.map(function(value,idx){return value+vv[idx];});
     });
   }
-  const h=x.map(v=>rms(v,p.finalNormG));
-  return {hidden:h,logits:mv(p.lmHead,h[h.length-1])};
+  var hstate=x.map(function(v){return rms(v,p.finalNormG);});
+  return {hidden:hstate,logits:mv(p.lmHead,hstate[hstate.length-1])};
 }
 function tokenList(tok){return tok.vocab||[...(tok.specials||[]),...(tok.tokens||[])]}
 const MARK="▁",WS_RE=/[ \t\r\f\v\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]/g;
