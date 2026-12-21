@@ -26,7 +26,7 @@ class LlamaBlock(nn.Module):
         z=self.n1(x); B,T,D=z.shape
         q=rope(self.q(z).view(B,T,self.h,self.hd).transpose(1,2)); k=rope(self.k(z).view(B,T,self.h,self.hd).transpose(1,2)); v=self.v(z).view(B,T,self.h,self.hd).transpose(1,2)
         a=(q@k.transpose(-2,-1))/math.sqrt(self.hd); mask=torch.triu(torch.ones(T,T,device=x.device,dtype=torch.bool),1); a=a.masked_fill(mask,-1e9)
-        y=(F.softmax(a.float(),-1).to(a.dtype)@v).transpose(1,2).contiguous().view(B,T,D); x=x+self.o(y)
+        y=(F.softmax(a,-1)@v).transpose(1,2).contiguous().view(B,T,D); x=x+self.o(y)
         z=self.n2(x); return x+self.w2(F.silu(self.w1(z))*self.w3(z))
 class LlamaModel(nn.Module):
     def __init__(self,vocab,d,h,layers,ctx):
