@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تست مستقیم مغز عصبی</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f5f5f5;margin:0;padding:20px}
+main{max-width:760px;margin:auto;background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px #0001}
+h1{margin-top:0}.note{color:#666}.chat{min-height:280px;border:1px solid #ddd;border-radius:12px;padding:12px;margin:15px 0}
+.msg{padding:10px 12px;margin:8px 0;border-radius:12px;white-space:pre-wrap}.user{background:#eee}.model{background:#e8f4ff}
+form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:16px}button{padding:0 18px;border:0;border-radius:10px;font-size:16px;cursor:pointer}
+.status{margin-top:12px;color:#666;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>🧠 تست مستقیم مغز عصبی</h1>
+<p class="note">این صفحه مستقیماً Transformer آموزش‌دیده را اجرا می‌کند؛ پاسخ Quorion یا موتور Rule-based در این تست دخالت ندارد.</p>
+<div id="chat" class="chat"></div>
+<form id="form"><input id="message" autocomplete="off" placeholder="مثلاً: سلام"><button>تست</button></form>
+<div id="status" class="status">در حال بارگذاری مدل...</div>
+</main>
+<script src="neural/transformer.js"></script>
+<script>
+(function(){
+  const chat=document.getElementById("chat"), form=document.getElementById("form"), input=document.getElementById("message"), status=document.getElementById("status");
+  let model=null;
+  function add(cls,text){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+  async function load(){
+    try{
+      const r=await fetch("powerful-llama-trained-v4.json?neural_test=1",{cache:"no-store"});
+      if(!r.ok) throw new Error("model HTTP "+r.status);
+      model=await r.json();
+      status.textContent="مدل عصبی آماده است — تست مستقیم فعال شد.";
+    }catch(e){status.textContent="خطا در بارگذاری مدل: "+e.message;console.error(e)}
+  }
+  form.addEventListener("submit",async e=>{
+    e.preventDefault(); const q=input.value.trim(); if(!q||!model)return;
+    input.value=""; add("user",q); status.textContent="مدل در حال محاسبه...";
+    await new Promise(requestAnimationFrame);
+    try{
+      const out=PowerfulTransformer.generate(q,model,80,0);
+      add("model",out||"(خروجی خالی)");
+      status.textContent="پاسخ مستقیماً از Transformer خام.";
+    }catch(err){add("model","خطای اجرای مدل: "+err.message);status.textContent="اجرای مدل ناموفق بود.";console.error(err)}
+  });
+  load();
+})();
+</script>
+</body>
+</html>
