@@ -10,13 +10,47 @@ function rope(x,pos){const d=x.length,h=d>>1,o=new Array(d);for(let j=0;j<h;j++)
 function split(x,h,pos){const d=x.length/h;return Array.from({length:h},(_,i)=>rope(x.slice(i*d,(i+1)*d),pos))}
 function merge(hs){let o=[];for(const h of hs)o=o.concat(h);return o}
 function forward(ids,p){
- let X=ids.map(i=>p.emb[i].slice());
- for(const b of p.blocks){
-  const z=X.map(x=>rms(x,b.norm1_g)),q=z.map(x=>mv(b.Wq,x)),k=z.map(x=>mv(b.Wk,x)),v=z.map(x=>mv(b.Wv,x)),att=[];
-  for(let i=0;i<X.length;i++){const qh=split(q[i],p.heads,i),heads=[];for(let h=0;h<p.heads;h++){const sc=[];for(let j=0;j<=i;j++)sc.push(dot(qh[h],split(k[j],p.heads,j)[h])/Math.sqrt(qh[h].length));const pr=softmax(sc),y=new Array(qh[h].length).fill(0);for(let j=0;j<=i;j++){const vv=split(v[j],p.heads,j)[h];for(let d=0;d<y.length;d++)y[d]+=pr[j]*vv[d]}heads.push(y)}const y=mv(b.Wo,merge(heads));att.push(y.map((v,d)=>v+X[i][d]))}
-  X=att.map(x=>{const z=rms(x,b.norm2_g),a=mv(b.W1,z),c=mv(b.W3,z);return mv(b.W2,a.map((v,i)=>silu(v)*c[i])).map((v,i)=>v+x[i])})
- }
- const h=X.map(x=>rms(x,p.finalNormG));return{hidden:h,logits:mv(p.lmHead,h[h.length-1])}
+  // Keep the JS reference implementation structurally identical to the
+  // exported-weight scalar parity implementation. This avoids hidden
+  // differences from helper-level slicing/merging while remaining portable.
+  let x=ids.map(i=>p.emb[i].slice());
+  const heads=p.heads, hd=p.dim/heads;
+  for(const b of p.blocks){
+    const z=x.map(v=>rms(v,b.norm1_g));
+    const q=z.map(v=>mv(b.Wq,v)), k=z.map(v=>mv(b.Wk,v)), v=z.map(v=>mv(b.Wv,v));
+    const att=[];
+    for(let i=0;i<x.length;i++){
+      const qh=new Array(heads);
+      for(let h=0;h<heads;h++) qh[h]=rope(q[i].slice(h*hd,(h+1)*hd),i);
+      const merged=[];
+      for(let h=0;h<heads++){
+        const scores=[];
+        for(let j=0;j<=i;j++){
+          const kh=rope(k[j].slice(h*hd,(h+1)*hd),j);
+          let score=0;
+          for(let d=0;d<hd;d++) score+=qh[h][d]*kh[d];
+          scores.push(score/Math.sqrt(hd));
+        }
+        const probs=softmax(scores), y=new Array(hd).fill(0);
+        for(let j=0;j<=i;j++){
+          const vh=v[j].slice(h*hd,(h+1)*hd);
+          for(let d=0;d<hd;d++) y[d]+=probs[j]*vh[d];
+        }
+        for(const value of y) merged.push(value);
+      }
+      const y=mv(b.Wo,merged);
+      att.push(y.map((value,d)=>value+x[i][d]));
+    }
+    x=att.map(vv=>{
+      const zz=rms(vv,b.norm2_g);
+      const a=mv(b.W1,zz), c=mv(b.W3,zz);
+      const gated=a.map((value,i)=>silu(value)*c[i]);
+      const y=mv(b.W2,gated);
+      return y.map((value,i)=>value+vv[i]);
+    });
+  }
+  const h=x.map(v=>rms(v,p.finalNormG));
+  return {hidden:h,logits:mv(p.lmHead,h[h.length-1])};
 }
 function tokenList(tok){return tok.vocab||[...(tok.specials||[]),...(tok.tokens||[])]}
 const MARK="▁",WS_RE=/[ \t\r\f\v\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]/g;
