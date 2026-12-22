@@ -1,0 +1,52 @@
+name: Import Powerful LLaMA final ZIP
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'powerful-llama-final.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and install ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s powerful-llama-final.zip
+          rm -rf /tmp/powerful-llama-final
+          mkdir -p /tmp/powerful-llama-final
+          unzip -q powerful-llama-final.zip -d /tmp/powerful-llama-final
+          root=/tmp/powerful-llama-final
+          if [ -d "$root/projects/powerful-llama" ]; then
+            source="$root"
+          else
+            dirs=( "$root"/* )
+            if [ "${#dirs[@]}" -eq 1 ] && [ -d "${dirs[0]}/projects/powerful-llama" ]; then
+              source="${dirs[0]}"
+            else
+              source="$root"
+            fi
+          fi
+          if [ -d "$source/projects/powerful-llama" ]; then
+            rm -rf projects/powerful-llama
+          fi
+          cp -a "$source/." .
+          test -d projects/powerful-llama
+          test -f projects/powerful-llama/neural/transformer.js
+          test -f projects/powerful-llama/web/neural-test.html || true
+      - name: Commit imported project
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f powerful-llama-final.zip
+          rm -f .github/workflows/import-powerful-llama-final.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Import Powerful LLaMA final project"
+          git push origin main
