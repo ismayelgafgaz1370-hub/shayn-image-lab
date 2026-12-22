@@ -1,0 +1,60 @@
+name: Restore stable Powerful LLaMA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/restore-stable-llama.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download pinned stable model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          curl -L --fail \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/ismayelgafgaz1370-hub/shayn-image-lab/actions/artifacts/17496242647/zip" \
+            -o /tmp/stable-model.zip
+          rm -rf /tmp/stable-model
+          mkdir -p /tmp/stable-model
+          unzip -q /tmp/stable-model.zip -d /tmp/stable-model
+          test -f /tmp/stable-model/powerful-llama-trained.json
+
+      - name: Prepare Pages site
+        run: |
+          rm -rf _site
+          mkdir -p _site/neural
+          cp -R projects/powerful-llama/web/. _site/
+          cp projects/powerful-llama/neural/transformer.js _site/neural/transformer.js
+          cp /tmp/stable-model/powerful-llama-trained.json _site/powerful-llama-trained-v4.json
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy stable model
+        id: deployment
+        uses: actions/deploy-pages@v4
