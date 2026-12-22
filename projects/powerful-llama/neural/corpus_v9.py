@@ -53,6 +53,14 @@ ADDR=ADDR+[" عزیزم"," دوست عزیز"," آقا"," خانم"," همکار
 TAIL=["","!"]
 HOW=HOW+["حال و احوال؟","خوش می‌گذره؟","سرحالی؟","حالت خوبه؟","اوضاع خوبه؟","چه حال چه خبر؟","امروز چطوری؟","همه چی خوبه؟"]
 PRE=PRE+["راستش ","ببخشید، ","یه لحظه، ","اول بگو ","خب بگو "]
+CHAT_PARAPHRASES=[
+    ("سلام عشقم","سلام! خوشحالم که اومدی."),("سلام نفسم","سلام! خوشحالم که اومدی."),("سلام داداش","سلام! خوش اومدی."),
+    ("خوبی نفسم؟","خوبم، ممنون. تو چطوری؟"),("خوبی عشقم؟","خوبم، ممنون. تو چطوری؟"),("حالت خوبه داداش؟","خوبم، ممنون. تو چطوری؟"),
+    ("فدات شم","قربانت، خوشحالم که اینجایی."),("دمت گرم","خواهش می‌کنم."),("مرسی داداش","خواهش می‌کنم."),
+    ("کجایی؟","من یک مدل زبانی هستم و مکان فیزیکی ندارم."),("الان کجایی؟","من یک مدل زبانی هستم و مکان فیزیکی ندارم."),
+    ("تو کجایی زندگی می‌کنی؟","من مکان فیزیکی ندارم؛ یک مدل زبانی هستم."),
+]
+
 NEW_IDENT=[("می‌شه اسمتو بهم بگی؟","اسم من کوریون است."),("با چه اسمی باید صدات بزنم؟","اسم من کوریون است."),("افتخار آشنایی با کی رو دارم؟","اسم من کوریون است."),
  ("دقیقا دارم با چه چیزی صحبت می‌کنم؟","من کوریون هستم، یک مدل زبانی کوچک."),("یکم درباره خودت بگو.","من کوریون هستم، یک مدل زبانی کوچک."),
  ("پشت این صفحه یه آدم نشسته؟","من انسان نیستم؛ یک مدل زبانی کوچک هستم.")]
@@ -110,7 +118,7 @@ def conversation(seed=11):
         if kind=="n": return sg.nonce_word(rng) if rng.random()<.6 else rng.choice(sg.entity_pool(pool,sg.NAMES))
         if kind=="c": return sg.nonce_word(rng) if rng.random()<.6 else rng.choice(sg.entity_pool(pool,cities))
         return rng.choice(sg.COLORS)
-    for i in range(7000):
+    for i in range(10000):
         si=rng.randrange(3); ss,qs,t,kind=SLOTS[si]; pool="unseen_entity" if i%12==0 else "train"
         e=fill(kind,pool); turns=[rng.choice(ss).format(e),rng.choice(ack)]
         if rng.random()<.3: turns+=[rng.choice(HOW),rng.choice(HOW_R)]
@@ -123,6 +131,10 @@ def conversation(seed=11):
         s0,q,t=NEW_CTX[i%2]; e=sg.nonce_word(rng)
         ev["newwording_context"].append({"input":prompt([s0.format(e),rng.choice(ack),q]),"target":t.format(e),"intent":"context"})
     ev["newwording_identity"]=[{"input":prompt([q]),"target":a,"intent":"identity"} for q,a in NEW_IDENT]
+    # Natural colloquial Persian variants: training-only paraphrases, never runtime rules.
+    for i,(q,t) in enumerate(CHAT_PARAPHRASES):
+        for k in range(8):
+            add("conversation_paraphrase",[i,k],[q],t if k%2==0 else t.replace("!","."),[t,t.replace("!","."),t],hold=999999)
     return tr,ev
 
 def loose(s): return norm_key(s)
