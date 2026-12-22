@@ -17,7 +17,7 @@ def rope(x):
     c,s=ang.cos()[None,None,:,:],ang.sin()[None,None,:,:]
     a,b=x[...,:h],x[...,h:]; return torch.cat((a*c-b*s,a*s+b*c),-1)
 class LlamaBlock(nn.Module):
-    def __init__(self,d,h,mult=4):
+    def __init__(self,d,h,mult=4,dropout=0.0):
         super().__init__(); assert d%h==0; self.h=h; self.hd=d//h
         self.n1=RMSNorm(d); self.q=nn.Linear(d,d,bias=False); self.k=nn.Linear(d,d,bias=False); self.v=nn.Linear(d,d,bias=False); self.o=nn.Linear(d,d,bias=False)
         self.n2=RMSNorm(d); hidden=mult*d
@@ -26,12 +26,12 @@ class LlamaBlock(nn.Module):
         z=self.n1(x); B,T,D=z.shape
         q=rope(self.q(z).view(B,T,self.h,self.hd).transpose(1,2)); k=rope(self.k(z).view(B,T,self.h,self.hd).transpose(1,2)); v=self.v(z).view(B,T,self.h,self.hd).transpose(1,2)
         a=(q@k.transpose(-2,-1))/math.sqrt(self.hd); mask=torch.triu(torch.ones(T,T,device=x.device,dtype=torch.bool),1); a=a.masked_fill(mask,-1e9)
-        y=(F.softmax(a,-1)@v).transpose(1,2).contiguous().view(B,T,D); x=x+self.o(y)
-        z=self.n2(x); return x+self.w2(F.silu(self.w1(z))*self.w3(z))
+        y=(F.softmax(a,-1)@v).transpose(1,2).contiguous().view(B,T,D); x=x+self.drop(self.o(y))
+        z=self.n2(x); return x+self.drop(self.w2(F.silu(self.w1(z))*self.w3(z)))
 class LlamaModel(nn.Module):
-    def __init__(self,vocab,d,h,layers,ctx):
+    def __init__(self,vocab,d,h,layers,ctx,dropout=0.0):
         super().__init__(); self.d=d; self.h=h; self.ctx=ctx; self.emb=nn.Embedding(vocab,d)
-        self.blocks=nn.ModuleList([LlamaBlock(d,h) for _ in range(layers)]); self.norm=RMSNorm(d); self.head=nn.Linear(d,vocab,bias=False)
+        self.blocks=nn.ModuleList([LlamaBlock(d,h,dropout=dropout) for _ in range(layers)]); self.norm=RMSNorm(d); self.head=nn.Linear(d,vocab,bias=False)
     def forward(self,x):
         z=self.emb(x)
         for b in self.blocks:z=b(z)

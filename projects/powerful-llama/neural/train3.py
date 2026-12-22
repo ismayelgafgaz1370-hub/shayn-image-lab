@@ -32,7 +32,7 @@ def evaluate(model,data,device,pad,batch_size):
  with torch.no_grad():
   for s in range(0,len(data[0]),batch_size):
    idx=list(range(s,min(s+batch_size,len(data[0]))));X,Y,M=batch(data,idx,pad);X=X.to(device);Y=Y.to(device);M=M.to(device);z=model(X)
-   f=F.cross_entropy(z.reshape(-1,z.size(-1)),Y.reshape(-1),ignore_index=pad,reduction="none").view_as(Y);ls+=float(f[M].sum());tot+=int(M.sum());correct+=int((z.argmax(-1)[M]==Y[M]).sum())
+   f=F.cross_entropy(z.reshape(-1,z.size(-1)),Y.reshape(-1),ignore_index=pad,reduction="none",label_smoothing=0.0).view_as(Y);ls+=float(f[M].sum());tot+=int(M.sum());correct+=int((z.argmax(-1)[M]==Y[M]).sum())
  return ls/max(1,tot),correct/max(1,tot)
 def lr_at(step,total,base,warm):
  if step<=warm:return base*step/max(1,warm)
@@ -40,7 +40,7 @@ def lr_at(step,total,base,warm):
 def main():
  ap=argparse.ArgumentParser()
  for n in ("train","val","out","tokenizer"):ap.add_argument("--"+n,required=True)
- ap.add_argument("--vocab-size",type=int,default=3000);ap.add_argument("--dim",type=int,default=256);ap.add_argument("--heads",type=int,default=8);ap.add_argument("--layers",type=int,default=6);ap.add_argument("--context",type=int,default=128);ap.add_argument("--steps",type=int,default=20000);ap.add_argument("--lr",type=float,default=3e-4);ap.add_argument("--batch",type=int,default=16);ap.add_argument("--accum",type=int,default=1);ap.add_argument("--warmup",type=int,default=500);ap.add_argument("--wd",type=float,default=.05);ap.add_argument("--seed",type=int,default=7);ap.add_argument("--ckpt")
+ ap.add_argument("--vocab-size",type=int,default=3000);ap.add_argument("--dim",type=int,default=256);ap.add_argument("--heads",type=int,default=8);ap.add_argument("--layers",type=int,default=6);ap.add_argument("--context",type=int,default=128);ap.add_argument("--steps",type=int,default=20000);ap.add_argument("--lr",type=float,default=3e-4);ap.add_argument("--batch",type=int,default=16);ap.add_argument("--accum",type=int,default=1);ap.add_argument("--warmup",type=int,default=1500);ap.add_argument("--wd",type=float,default=.05);ap.add_argument("--dropout",type=float,default=.05);ap.add_argument("--label-smoothing",type=float,default=.03);ap.add_argument("--seed",type=int,default=7);ap.add_argument("--ckpt")
  a=ap.parse_args();random.seed(a.seed);torch.manual_seed(a.seed);tr=read_rows(a.train);va=read_rows(a.val)
  if not tr:raise SystemExit("ERROR: empty training corpus")
  if os.path.exists(a.tokenizer):tok=load_tokenizer(json.loads(Path(a.tokenizer).read_text(encoding="utf-8")))
@@ -48,7 +48,7 @@ def main():
  if not isinstance(tok,BPETokenizerV2):raise SystemExit("ERROR: tokenizer must be v2")
  td,sktr=examples(tr,tok,a.context);vd,skva=examples(va,tok,a.context)
  if not td[0]:raise SystemExit("ERROR: no trainable examples")
- dev=torch.device("cuda" if torch.cuda.is_available() else "cpu");m=LlamaModel(len(tok.vocab),a.dim,a.heads,a.layers,a.context).to(dev);init_llama(m,a.layers)
+ dev=torch.device("cuda" if torch.cuda.is_available() else "cpu");m=LlamaModel(len(tok.vocab),a.dim,a.heads,a.layers,a.context,dropout=a.dropout).to(dev);init_llama(m,a.layers)
  opt=torch.optim.AdamW(m.parameters(),lr=a.lr,betas=(.9,.95),weight_decay=a.wd);step=0;order=[];rng=random.Random(a.seed)
  while step<a.steps:
   m.train();opt.zero_grad();acc=0.
@@ -56,7 +56,7 @@ def main():
    if len(order)<min(a.batch,len(td[0])):order=list(range(len(td[0])));rng.shuffle(order)
    idx=[order.pop() for _ in range(min(a.batch,len(td[0])))]
    X,Y,M=batch(td,idx,tok.pad);X=X.to(dev);Y=Y.to(dev);M=M.to(dev);z=m(X)
-   loss=F.cross_entropy(z.reshape(-1,z.size(-1)),Y.reshape(-1),ignore_index=tok.pad,reduction="none").view_as(Y);loss=loss[M].mean()/max(1,a.accum);loss.backward();acc+=float(loss.detach().cpu())
+   loss=F.cross_entropy(z.reshape(-1,z.size(-1)),Y.reshape(-1),ignore_index=tok.pad,reduction="none",label_smoothing=a.label_smoothing).view_as(Y);loss=loss[M].mean()/max(1,a.accum);loss.backward();acc+=float(loss.detach().cpu())
   torch.nn.utils.clip_grad_norm_(m.parameters(),1.0)
   for g in opt.param_groups:g["lr"]=lr_at(step+1,a.steps,a.lr,a.warmup)
   opt.step();step+=1
