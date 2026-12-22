@@ -21,7 +21,7 @@ form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border
 <form id="form"><input id="message" autocomplete="off" placeholder="مثلاً: سلام"><button>تست</button></form>
 <div id="status" class="status">در حال آماده‌سازی دانلود مدل...</div><progress id="progress" max="100" value="0" style="width:100%;margin-top:8px"></progress><div id="progressText" class="status">۰٪</div>
 </main>
-<script src="neural/transformer.js"></script>
+<script src="neural/transformer.js?v=restore-20261222"></script>
 <script>
 (function(){
   const chat=document.getElementById("chat"), form=document.getElementById("form"), input=document.getElementById("message"), status=document.getElementById("status"), progress=document.getElementById("progress"), progressText=document.getElementById("progressText"), button=form.querySelector("button");
@@ -68,4 +68,3 @@ form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border
 </script>
 </body>
 </html>
-<!-- stable runtime deployment -->
