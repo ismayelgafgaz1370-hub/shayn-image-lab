@@ -165,3 +165,5 @@ def main():
     assert audit["train_test_overlap"]==0
     (out/"audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=1),encoding="utf-8"); print(json.dumps(audit,ensure_ascii=False))
 if __name__=="__main__": main()
+
+# Trigger v9 neural retraining after workflow correction.
