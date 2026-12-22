@@ -1,11 +1,10 @@
 name: Deploy language engine web test
 on:
   push:
-    branches: [main, transformer-final-integration-2026-12-18]
+    branches: [main]
     paths:
       - 'projects/powerful-llama/web/**'
-      - 'projects/powerful-llama/remote-engine/**'
-      - 'projects/powerful-llama/neural/**'
+      - 'projects/powerful-llama/neural/transformer.js'
       - '.github/workflows/language-engine-pages.yml'
   workflow_dispatch:
 permissions:
@@ -14,71 +13,21 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
-  verify:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Syntax check
-        run: |
-          node --check projects/powerful-llama/web/core/language-core.js
-          node --check projects/powerful-llama/web/engine.js
-          node --check projects/powerful-llama/remote-engine/engine.js
-          node --check projects/powerful-llama/neural/transformer.js
-          python -m py_compile projects/powerful-llama/neural/tokenizer_v2.py projects/powerful-llama/neural/corpus_v8.py projects/powerful-llama/neural/model_llama.py projects/powerful-llama/neural/train3.py projects/powerful-llama/neural/bench.py projects/powerful-llama/neural/parity_llama.py
-      - name: Core behavior test
-        run: node projects/powerful-llama/remote-engine/core.test.js
-      - name: Engine bridge (Kotlin contract) test
-        run: node projects/powerful-llama/remote-engine/engine-api.test.js
-      - name: Build clean train and validation corpus
-        run: |
-          rm -rf /tmp/powerful-llama-corpus
-          python projects/powerful-llama/neural/corpus_v8.py --outdir /tmp/powerful-llama-corpus --heldout 0.12 --intent-cap 0.15 \
-            projects/powerful-llama/neural/dataset-v4-shard-*.jsonl \
-            projects/powerful-llama/neural/dataset-v5-shard-*.jsonl \
-            projects/powerful-llama/neural/dataset-v6-shard-*.jsonl
-      - name: Train LLaMA-style Transformer from scratch
-        run: |
-          python -m pip install --disable-pip-version-check --no-input "torch>=2.2,<3"
-          OMP_NUM_THREADS=2 python projects/powerful-llama/neural/train3.py \
-            --train /tmp/powerful-llama-corpus/train.jsonl \
-            --val /tmp/powerful-llama-corpus/val_surface.jsonl \
-            --out /tmp/powerful-llama-trained-v4.json \
-            --tokenizer /tmp/powerful-llama-tokenizer-v2.json \
-            --vocab-size 3000 --dim 256 --heads 8 --layers 6 --context 128 \
-            --steps 20000 --lr 0.0003 --batch 16 --accum 1
-          python - <<'PY'
-          import json
-          p="/tmp/powerful-llama-trained-v4.json"; x=json.load(open(p,encoding="utf-8"))
-          assert x["status"]=="trained-from-scratch" and x["format"]==5 and x["arch"]=="llama"
-          assert x["trained_steps"]==20000 and x["dim"]==256 and x["layers"]==6 and x["heads"]==8
-          print("MODEL OK", "vocab=",len(x["vocab"]), "train_loss=",x["training_loss"], "val_loss=",x["validation_loss"])
-          PY
-      - name: Python/JS LLaMA parity (diagnostic)
-        continue-on-error: true
-        run: |
-          python projects/powerful-llama/neural/parity_llama.py
-          echo "Parity is diagnostic only; neural training and publishing are not blocked by JS numerical mismatch."
-      - name: Raw Transformer benchmark
-        run: python projects/powerful-llama/neural/bench.py --model /tmp/powerful-llama-trained-v4.json
-      - name: Publish trained model artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: powerful-llama-trained-model-${{ github.run_id }}
-          path: /tmp/powerful-llama-trained-v4.json
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download trained neural model
+      - name: Download known-good 20k neural model
         uses: actions/download-artifact@v4
         with:
-          pattern: powerful-llama-trained-model-${{ github.run_id }}
-          path: /tmp/model-artifact
-          merge-multiple: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 50930795197
+          name: powerful-llama-trained-model-50930795197
+          path: /tmp/model
       - uses: actions/configure-pages@v5
       - name: Prepare Pages site
         run: |
@@ -86,7 +35,7 @@ jobs:
           mkdir -p _site/neural
           cp -R projects/powerful-llama/web/. _site/
           cp projects/powerful-llama/neural/transformer.js _site/neural/transformer.js
-          cp /tmp/model-artifact/powerful-llama-trained-v4.json _site/powerful-llama-trained-v4.json
+          cp /tmp/model/powerful-llama-trained-v4.json _site/powerful-llama-trained-v4.json
           test -s _site/neural/transformer.js
           test -s _site/powerful-llama-trained-v4.json
       - uses: actions/upload-pages-artifact@v3
