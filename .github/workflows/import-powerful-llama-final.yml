@@ -18,6 +18,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s powerful-llama-final.zip
+          cp .github/workflows/language-engine-pages.yml /tmp/language-engine-pages.yml
           rm -rf /tmp/powerful-llama-final
           mkdir -p /tmp/powerful-llama-final
           unzip -q powerful-llama-final.zip -d /tmp/powerful-llama-final
@@ -36,6 +37,7 @@ jobs:
             rm -rf projects/powerful-llama
           fi
           cp -a "$source/." .
+          cp /tmp/language-engine-pages.yml .github/workflows/language-engine-pages.yml
           test -d projects/powerful-llama
           test -f projects/powerful-llama/neural/transformer.js
           test -f projects/powerful-llama/web/neural-test.html || true
