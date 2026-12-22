@@ -33,7 +33,14 @@ jobs:
             -o /tmp/stable-model.zip
           rm -rf /tmp/stable-model
           mkdir -p /tmp/stable-model
-          unzip -q /tmp/stable-model.zip -d /tmp/stable-model
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          z = zipfile.ZipFile("/tmp/stable-model.zip")
+          names = z.namelist()
+          print("ARTIFACT_FILES", names)
+          z.extractall("/tmp/stable-model")
+          PY
           MODEL=$(find /tmp/stable-model -type f -name "powerful-llama-trained.json" -print -quit)
           test -n "$MODEL"
           cp "$MODEL" /tmp/powerful-llama-trained.json
