@@ -21,6 +21,7 @@ import argparse,glob,hashlib,json,re,unicodedata
 from collections import Counter,defaultdict
 from pathlib import Path
 import skills_gen
+import conversation_boost
 
 def norm_key(s):
     s=unicodedata.normalize("NFC",str(s)).replace("\u200c","").replace("\u064a","\u06cc").replace("\u0643","\u06a9")
@@ -47,7 +48,7 @@ def load_old(paths):
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--outdir",required=True); ap.add_argument("--heldout",type=float,default=.12); ap.add_argument("--intent-cap",type=float,default=.15)
-    ap.add_argument("--skills-train",type=int,default=7000); ap.add_argument("--skills-eval",type=int,default=700); ap.add_argument("--no-skills",action="store_true"); ap.add_argument("paths",nargs="*")
+    ap.add_argument("--skills-train",type=int,default=7000); ap.add_argument("--skills-eval",type=int,default=700); ap.add_argument("--conversation-train",type=int,default=6000); ap.add_argument("--conversation-eval",type=int,default=900); ap.add_argument("--no-skills",action="store_true"); ap.add_argument("paths",nargs="*")
     a=ap.parse_args(); out=Path(a.outdir); out.mkdir(parents=True,exist_ok=True)
     paths=a.paths or sorted(glob.glob(str(Path(__file__).parent/"dataset-v*-shard-*.jsonl"))); rows=load_old(paths); audit={"unique_pairs":len(rows)}
     tg=defaultdict(set)
@@ -69,6 +70,19 @@ def main():
     for r in tr: valid_targets[r["intent"]].add(r["target"])
     for r in va: r["valid_targets"]=sorted(valid_targets[r["intent"]]|{r["target"]})
     train=list(tr); evals={}
+    # Add a dedicated high-quality conversational pool. Keep paraphrase groups together
+    # so the validation set measures generalisation rather than memorisation.
+    conv=conversation_boost.generate(a.conversation_train+a.conversation_eval)
+    conv_groups=defaultdict(list)
+    for r in conv: conv_groups["conv|"+norm_key(r["input"])].append(r)
+    conv_train=[]; conv_val=[]
+    for g,rs in sorted(conv_groups.items()):
+        (conv_val if h01("conv|"+g)<(a.conversation_eval/max(1,a.conversation_train+a.conversation_eval)) else conv_train).extend(rs)
+    conv_train=conv_train[:a.conversation_train]
+    conv_val=conv_val[:a.conversation_eval]
+    train+=conv_train
+    evals["conversation"]=conv_val
+    audit["conversation_train"]=len(conv_train); audit["conversation_eval"]=len(conv_val)
     if not a.no_skills:
         st=skills_gen.generate("train",a.skills_train,0); train+=st
         evals={"unseen_combo":skills_gen.generate("unseen_combo",a.skills_eval,9),"unseen_entity":skills_gen.generate("unseen_entity",a.skills_eval,9)}
@@ -83,7 +97,11 @@ def main():
     def dump(name,rs): Path(out/name).write_text("\n".join(json.dumps(x,ensure_ascii=False) for x in rs)+"\n",encoding="utf-8")
     dump("train.jsonl",train); dump("val_surface.jsonl",va)
     for k,v in evals.items(): dump(f"skills_{k}.jsonl",v)
-    audit["train_total"]=len(train); audit["train_by_intent_top"]=dict(Counter(r["intent"] for r in train).most_common(8))
+    # Final cross-source leakage guard for validation prompts.
+    train_keys={norm_key(r["input"]) for r in train}
+    for k in list(evals):
+        evals[k]=[r for r in evals[k] if norm_key(r["input"]) not in train_keys]
+    audit["train_total"]=len(train); audit["train_by_intent_top"]=dict(Counter(r["intent"] for r in train).most_common(10)); audit["final_eval_sizes"]={k:len(v) for k,v in evals.items()}
     (out/"audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=1),encoding="utf-8"); print(json.dumps(audit,ensure_ascii=False,indent=1))
 
 if __name__=="__main__": main()
