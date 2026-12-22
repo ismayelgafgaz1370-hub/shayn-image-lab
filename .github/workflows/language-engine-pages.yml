@@ -47,12 +47,13 @@ jobs:
             --out /tmp/powerful-llama-trained-v4.json \
             --tokenizer /tmp/powerful-llama-tokenizer-v2.json \
             --vocab-size 3000 --dim 256 --heads 8 --layers 6 --context 128 \
-            --steps 20000 --lr 0.0003 --batch 16 --accum 1
+            --steps 25000 --lr 0.0003 --batch 16 --accum 1 \
+            --warmup 750 --wd 0.05 --dropout 0.05 --aug-punct 0.25
           python - <<'PY'
           import json
           p="/tmp/powerful-llama-trained-v4.json"; x=json.load(open(p,encoding="utf-8"))
           assert x["status"]=="trained-from-scratch" and x["format"]==5 and x["arch"]=="llama"
-          assert x["trained_steps"]==20000 and x["dim"]==256 and x["layers"]==6 and x["heads"]==8
+          assert x["trained_steps"]==25000 and x["dim"]==256 and x["layers"]==6 and x["heads"]==8
           print("MODEL OK", "vocab=",len(x["vocab"]), "train_loss=",x["training_loss"], "val_loss=",x["validation_loss"])
           PY
       - name: Python/JS LLaMA parity (diagnostic)
