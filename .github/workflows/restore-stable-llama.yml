@@ -3,8 +3,6 @@ name: Restore stable Powerful LLaMA
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/restore-stable-llama.yml"
   workflow_dispatch:
 
 permissions:
