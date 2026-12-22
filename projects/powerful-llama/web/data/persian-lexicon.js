@@ -209,7 +209,7 @@ entries:[
 ["ولی","ولی","conjunction","ایجاد تقابل میان دو گزاره",["اما"],[],["منطق","گفت‌وگو"],["ولی {x}"]],
 ["و","و","conjunction","پیوند دو جزء یا گزاره",["همچنین"],[],["منطق","دستور"],["{x} و {y}"]],
 ["یا","یا","conjunction","بیان انتخاب یا گزینه",["یا اینکه"],[],["منطق","انتخاب"],["{x} یا {y}"]]
-].map(([word,root,pos,meaning,synonyms,antonyms,concepts,patterns])=>({word,root,pos,meaning,synonyms,antonyms,concepts,patterns})).concat(expansion);
+].map(([word,root,pos,meaning,synonyms,antonyms,concepts,patterns])=>({word,root,pos,meaning,synonyms,antonyms,concepts,patterns})).concat(expansion),
 
 
 morphology:{

@@ -3,6 +3,7 @@ import argparse,json,torch
 from pathlib import Path
 from tokenizer_v2 import BPETokenizerV2
 from model_llama import LlamaModel
+from chat_format import from_text
 def load_model(path):
  x=json.loads(Path(path).read_text(encoding="utf-8"));tok=BPETokenizerV2(x["tokenizer_model"]);m=LlamaModel(len(x["vocab"]),x["dim"],x["heads"],x["layers"],x["context"])
  with torch.no_grad():
@@ -12,7 +13,7 @@ def load_model(path):
    for mod,key in [(b.q,"Wq"),(b.k,"Wk"),(b.v,"Wv"),(b.o,"Wo"),(b.w1,"W1"),(b.w3,"W3"),(b.w2,"W2")]:mod.weight.copy_(torch.tensor(p[key]))
  return m,tok
 def generate(m,tok,prompt,max_new=60):
- ids=[tok.bos]+tok.encode(prompt)+[tok.sep];out=[]
+ ids=[tok.bos]+tok.encode(from_text(prompt))+[tok.sep];out=[]
  for _ in range(max_new):
   with torch.no_grad():n=int(m(torch.tensor([ids[-m.ctx:]]))[0,-1].argmax())
   ids.append(n)

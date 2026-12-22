@@ -5,7 +5,7 @@ capacity increase: clean target-only loss, RoPE/RMSNorm/SwiGLU, tied embeddings,
 cosine LR, AdamW, gradient clipping, training-only dropout, and punctuation
 robustness augmentation. No pretrained weights or external LLM are used.
 """
-import argparse,json,math,os,random,re
+import argparse,json,math,os,random,re,time
 from pathlib import Path
 import torch
 import torch.nn.functional as F
@@ -70,6 +70,7 @@ def main():
     ap.add_argument("--steps",type=int,default=25000);ap.add_argument("--lr",type=float,default=3e-4);ap.add_argument("--batch",type=int,default=16)
     ap.add_argument("--accum",type=int,default=1);ap.add_argument("--warmup",type=int,default=750);ap.add_argument("--wd",type=float,default=.05)
     ap.add_argument("--dropout",type=float,default=.05);ap.add_argument("--aug-punct",type=float,default=.25);ap.add_argument("--seed",type=int,default=7)
+    ap.add_argument("--checkpoint");ap.add_argument("--time-limit",type=float,default=0)
     a=ap.parse_args();random.seed(a.seed);torch.manual_seed(a.seed)
     tr=read_rows(a.train);va=read_rows(a.val)
     if not tr:raise SystemExit("ERROR: empty training corpus")
@@ -83,7 +84,12 @@ def main():
     dev=torch.device("cuda" if torch.cuda.is_available() else "cpu")
     m=LlamaModel(len(tok.vocab),a.dim,a.heads,a.layers,a.context,dropout=a.dropout).to(dev);init_llama(m,a.layers)
     opt=torch.optim.AdamW(m.parameters(),lr=a.lr,betas=(.9,.95),weight_decay=a.wd)
-    step=0;order=[];rng=random.Random(a.seed);last=0.
+    step=0;order=[];rng=random.Random(a.seed);last=0.;t0=time.time()
+    if a.checkpoint and os.path.exists(a.checkpoint):
+        c=torch.load(a.checkpoint,weights_only=False,map_location=dev);m.load_state_dict(c["model"]);opt.load_state_dict(c["opt"])
+        step,order,last=c["step"],c["order"],c["loss"];rng.setstate(c["rng"]);torch.set_rng_state(c["torch_rng"])
+    def save_ck():
+        if a.checkpoint:torch.save({"model":m.state_dict(),"opt":opt.state_dict(),"step":step,"order":order,"loss":last,"rng":rng.getstate(),"torch_rng":torch.get_rng_state()},a.checkpoint)
     while step<a.steps:
         m.train();opt.zero_grad();acc=0.
         for _ in range(max(1,a.accum)):
@@ -97,7 +103,9 @@ def main():
         opt.step();step+=1;last=acc
         if step==1 or step%max(1,a.steps//10)==0 or step==a.steps:
             vl,va1=evaluate(m,vd,dev,tok.pad,a.batch);print(f"step={step} train_loss={last:.4f} val_loss={vl:.4f} val_acc={va1:.4f}",flush=True)
-    vl,va1=evaluate(m,vd,dev,tok.pad,a.batch)
+        if a.time_limit and time.time()-t0>a.time_limit and step<a.steps:
+            save_ck();print(f"PAUSED step={step} loss={last:.4f}");return
+    save_ck();vl,va1=evaluate(m,vd,dev,tok.pad,a.batch)
     Path(a.out).write_text(json.dumps(export_llama(m,tok,a.context,a.steps,last,vl),ensure_ascii=False),encoding="utf-8")
     print(f"trained={len(tr)} val={len(va)} skipped={sktr}/{skva} vocab={len(tok.vocab)} params={sum(p.numel() for p in m.parameters())} val_loss={vl:.4f} val_acc={va1:.4f} device={dev} dropout={a.dropout} aug_punct={a.aug_punct}")
 

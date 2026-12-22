@@ -30,7 +30,7 @@ form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border
   async function load(){
     button.disabled=true; input.disabled=true;
     try{
-      const r=await fetch("powerful-llama-trained-v4.json?neural_test=2",{cache:"force-cache"});
+      const r=await fetch("powerful-llama-trained-v4.json?neural_test=3",{cache:"no-cache"});
       if(!r.ok) throw new Error("model HTTP "+r.status);
       const total=Number(r.headers.get("content-length"))||0;
       if(!r.body){model=await r.json();}
@@ -58,7 +58,7 @@ form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border
     await new Promise(requestAnimationFrame);
     try{
       if(!window.PowerfulTransformer||typeof window.PowerfulTransformer.generate!=="function") throw new Error("Transformer runtime failed to load");
-      const out=window.PowerfulTransformer.generate(q,model,80,0);
+      const out=window.PowerfulTransformer.generate("کاربر: "+q+"\nدستیار:",model,48);
       add("model",out||"(خروجی خالی)");
       status.textContent="پاسخ مستقیماً از Transformer خام.";
     }catch(err){add("model","خطای اجرای مدل: "+err.message);status.textContent="اجرای مدل ناموفق بود.";console.error(err)}

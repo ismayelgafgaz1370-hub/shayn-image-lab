@@ -20,7 +20,7 @@ Segmentation contract (must stay identical in transformer.js; checked by parity.
   5. a symbol that is not in the vocabulary is replaced by its UTF-8 bytes "<0xHH>".
 """
 from collections import Counter
-import json,re,unicodedata
+import heapq,json,re,unicodedata
 
 SPECIAL=["<pad>","<bos>","<eos>","<sep>","<unk>"]
 BYTES=["<0x%02X>"%i for i in range(256)]
@@ -48,27 +48,32 @@ def train_bpe(texts,vocab_size=1200,min_freq=2):
         for w in pieces(t): words[tuple(w)]+=1
     seqs=[(list(w),n) for w,n in words.items()]
     chars=set(c for s,_ in seqs for c in s)-{"\n"}|{"\n"}
-    base=set(chars); vocab=set(base); merges=[]; banned=set()
+    base=set(chars); vocab=set(base); merges=[]
     budget=vocab_size-len(SPECIAL)-len(BYTES)
-    while len(vocab)<budget:
-        pairs=Counter()
-        for s,n in seqs:
-            for a,b in zip(s,s[1:]): pairs[(a,b)]+=n
-        best=None
-        for pair,n in sorted(pairs.items(),key=lambda kv:(-kv[1],kv[0])):
-            if n<min_freq: break
-            if pair in banned or pair[0]+pair[1] in vocab: banned.add(pair); continue
-            best=pair; break
-        if best is None: break
-        tok=best[0]+best[1]; merges.append(list(best)); vocab.add(tok)
-        new=[]
-        for s,n in seqs:
-            o=[]; i=0
-            while i<len(s):
-                if i+1<len(s) and (s[i],s[i+1])==best: o.append(tok); i+=2
-                else: o.append(s[i]); i+=1
-            new.append((o,n))
-        seqs=new
+    # incremental pair counts (same choice rule: highest count, then smallest pair)
+    pairs=Counter(); where={}
+    def count(i,sign):
+        sym,n=seqs[i]
+        for p in zip(sym,sym[1:]):
+            pairs[p]+=sign*n
+            if sign>0: where.setdefault(p,set()).add(i)
+    for i in range(len(seqs)): count(i,1)
+    heap=[(-n,p) for p,n in pairs.items()]; heapq.heapify(heap)
+    while len(vocab)<budget and heap:
+        neg,best=heapq.heappop(heap)
+        if pairs[best]!=-neg: continue
+        if -neg<min_freq: break
+        if best[0]+best[1] in vocab: continue
+        tok=best[0]+best[1]; merges.append(list(best)); vocab.add(tok); touched=set()
+        for i in list(where.get(best,())):
+            s,n=seqs[i]; o=[]; j=0; hit=False
+            while j<len(s):
+                if j+1<len(s) and (s[j],s[j+1])==best: o.append(tok); j+=2; hit=True
+                else: o.append(s[j]); j+=1
+            if not hit: continue
+            touched.update(zip(s,s[1:])); count(i,-1); seqs[i]=(o,n); count(i,1); touched.update(zip(o,o[1:]))
+        for p in touched:
+            if pairs[p]>0: heapq.heappush(heap,(-pairs[p],p))
     return {"version":2,"specials":SPECIAL,"tokens":BYTES+sorted(vocab,key=lambda x:(len(x),x)),"merges":merges,"byte_fallback":True}
 
 class BPETokenizerV2:
