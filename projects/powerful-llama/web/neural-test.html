@@ -25,7 +25,7 @@ form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border
 <script>
 (function(){
   const chat=document.getElementById("chat"), form=document.getElementById("form"), input=document.getElementById("message"), status=document.getElementById("status");
-  let model=null;
+  let model=null; const history=[];
   function add(cls,text){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
   async function load(){
     try{
@@ -37,13 +37,13 @@ form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border
   }
   form.addEventListener("submit",async e=>{
     e.preventDefault(); const q=input.value.trim(); if(!q||!model)return;
-    input.value=""; add("user",q); status.textContent="مدل در حال محاسبه...";
+    input.value=""; add("user",q); history.push({role:"user",text:q}); status.textContent="مدل در حال محاسبه...";
     await new Promise(requestAnimationFrame);
     try{
       if(!window.PowerfulTransformer||typeof window.PowerfulTransformer.generate!=="function") throw new Error("Transformer runtime failed to load");
       const out=window.PowerfulTransformer.generate(q,model,80,0);
       add("model",out||"(خروجی خالی)");
-      status.textContent="پاسخ مستقیماً از Transformer خام.";
+      status.textContent="پاسخ از Transformer آموزش‌دیده + تولید نمونه‌ای کنترل‌شده؛ بدون Rule-based.";
     }catch(err){add("model","خطای اجرای مدل: "+err.message);status.textContent="اجرای مدل ناموفق بود.";console.error(err)}
   });
   load();
