@@ -19,7 +19,7 @@ def rope(x):
 class LlamaBlock(nn.Module):
     def __init__(self,d,h,mult=4,dropout=0.0):
         super().__init__(); assert d%h==0; self.h=h; self.hd=d//h
-        self.n1=RMSNorm(d); self.q=nn.Linear(d,d,bias=False); self.k=nn.Linear(d,d,bias=False); self.v=nn.Linear(d,d,bias=False); self.o=nn.Linear(d,d,bias=False)
+        self.drop=nn.Dropout(dropout); self.n1=RMSNorm(d); self.q=nn.Linear(d,d,bias=False); self.k=nn.Linear(d,d,bias=False); self.v=nn.Linear(d,d,bias=False); self.o=nn.Linear(d,d,bias=False)
         self.n2=RMSNorm(d); hidden=mult*d
         self.w1=nn.Linear(d,hidden,bias=False); self.w3=nn.Linear(d,hidden,bias=False); self.w2=nn.Linear(hidden,d,bias=False)
     def forward(self,x):
