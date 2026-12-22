@@ -25,7 +25,7 @@ def augment_punctuation(rows,prob,seed):
     if prob<=0:return rows
     rng=random.Random(seed); out=list(rows)
     for r in rows:
-        s=re.sub(r"[؟?!.,،؛:]+\\s*$","",r["input"]).strip()
+        s=re.sub(r"[؟?!.,،؛:]+\s*$","",r["input"]).strip()
         if s and s!=r["input"] and rng.random()<prob:
             out.append({"input":s,"target":r["target"]})
     return out
@@ -76,7 +76,7 @@ def main():
     tr=augment_punctuation(tr,a.aug_punct,a.seed)
     if os.path.exists(a.tokenizer):tok=load_tokenizer(json.loads(Path(a.tokenizer).read_text(encoding="utf-8")))
     else:
-        tok=BPETokenizerV2(train_bpe([r["input"]+"\\n"+r["target"] for r in tr],a.vocab_size));tok.save(a.tokenizer)
+        tok=BPETokenizerV2(train_bpe([r["input"]+"\n"+r["target"] for r in tr],a.vocab_size));tok.save(a.tokenizer)
     if not isinstance(tok,BPETokenizerV2):raise SystemExit("ERROR: tokenizer must be v2")
     td,sktr=examples(tr,tok,a.context);vd,skva=examples(va,tok,a.context)
     if not td[0]:raise SystemExit("ERROR: no trainable examples")
