@@ -1,12 +1,5 @@
 name: Deploy language engine web test
 on:
-  push:
-    branches: [main, transformer-final-integration-2026-12-18]
-    paths:
-      - 'projects/powerful-llama/web/**'
-      - 'projects/powerful-llama/remote-engine/**'
-      - 'projects/powerful-llama/neural/**'
-      - '.github/workflows/language-engine-pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
