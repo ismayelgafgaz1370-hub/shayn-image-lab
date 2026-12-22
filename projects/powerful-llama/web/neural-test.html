@@ -41,7 +41,9 @@ form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border
     await new Promise(requestAnimationFrame);
     try{
       if(!window.PowerfulTransformer||typeof window.PowerfulTransformer.generate!=="function") throw new Error("Transformer runtime failed to load");
-      const out=window.PowerfulTransformer.generate(q,model,80,0);
+      const context=history.slice(-6).map(m=>(m.role==="user"?"کاربر: ":"دستیار: ")+m.text).join("\n");
+      const prompt=context+"\nکاربر: "+q+"\nدستیار:";
+      const out=window.PowerfulTransformer.generate(prompt,model,80,{temperature:0.68,topK:32,topP:0.9,repetitionPenalty:1.1});
       add("model",out||"(خروجی خالی)");
       status.textContent="پاسخ از Transformer آموزش‌دیده + تولید نمونه‌ای کنترل‌شده؛ بدون Rule-based.";
     }catch(err){add("model","خطای اجرای مدل: "+err.message);status.textContent="اجرای مدل ناموفق بود.";console.error(err)}
