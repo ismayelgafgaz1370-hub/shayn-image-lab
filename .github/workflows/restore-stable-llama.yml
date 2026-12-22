@@ -41,7 +41,7 @@ jobs:
           print("ARTIFACT_FILES", names)
           z.extractall("/tmp/stable-model")
           PY
-          MODEL=$(find /tmp/stable-model -type f -name "powerful-llama-trained.json" -print -quit)
+          MODEL=$(find /tmp/stable-model -type f -name "powerful-llama-trained-v4.json" -print -quit)
           test -n "$MODEL"
           cp "$MODEL" /tmp/powerful-llama-trained.json
 
