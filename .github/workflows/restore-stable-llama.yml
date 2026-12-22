@@ -34,7 +34,9 @@ jobs:
           rm -rf /tmp/stable-model
           mkdir -p /tmp/stable-model
           unzip -q /tmp/stable-model.zip -d /tmp/stable-model
-          test -f /tmp/stable-model/powerful-llama-trained.json
+          MODEL=$(find /tmp/stable-model -type f -name "powerful-llama-trained.json" -print -quit)
+          test -n "$MODEL"
+          cp "$MODEL" /tmp/powerful-llama-trained.json
 
       - name: Prepare Pages site
         run: |
@@ -42,7 +44,7 @@ jobs:
           mkdir -p _site/neural
           cp -R projects/powerful-llama/web/. _site/
           cp projects/powerful-llama/neural/transformer.js _site/neural/transformer.js
-          cp /tmp/stable-model/powerful-llama-trained.json _site/powerful-llama-trained-v4.json
+          cp /tmp/powerful-llama-trained.json _site/powerful-llama-trained-v4.json
           touch _site/.nojekyll
 
       - name: Configure Pages
