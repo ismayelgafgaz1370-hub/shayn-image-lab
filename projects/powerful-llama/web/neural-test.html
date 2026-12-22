@@ -19,20 +19,37 @@ form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border
 <p class="note">این صفحه مستقیماً Transformer آموزش‌دیده را اجرا می‌کند؛ پاسخ Quorion یا موتور Rule-based در این تست دخالت ندارد.</p>
 <div id="chat" class="chat"></div>
 <form id="form"><input id="message" autocomplete="off" placeholder="مثلاً: سلام"><button>تست</button></form>
-<div id="status" class="status">در حال بارگذاری مدل...</div>
+<div id="status" class="status">در حال آماده‌سازی دانلود مدل...</div><progress id="progress" max="100" value="0" style="width:100%;margin-top:8px"></progress><div id="progressText" class="status">۰٪</div>
 </main>
 <script src="neural/transformer.js"></script>
 <script>
 (function(){
-  const chat=document.getElementById("chat"), form=document.getElementById("form"), input=document.getElementById("message"), status=document.getElementById("status");
+  const chat=document.getElementById("chat"), form=document.getElementById("form"), input=document.getElementById("message"), status=document.getElementById("status"), progress=document.getElementById("progress"), progressText=document.getElementById("progressText"), button=form.querySelector("button");
   let model=null;
   function add(cls,text){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
   async function load(){
+    button.disabled=true; input.disabled=true;
     try{
-      const r=await fetch("powerful-llama-trained-v4.json?neural_test=1",{cache:"no-store"});
+      const r=await fetch("powerful-llama-trained-v4.json?neural_test=2",{cache:"force-cache"});
       if(!r.ok) throw new Error("model HTTP "+r.status);
-      model=await r.json();
+      const total=Number(r.headers.get("content-length"))||0;
+      if(!r.body){model=await r.json();}
+      else{
+        const reader=r.body.getReader(), chunks=[]; let loaded=0;
+        while(true){
+          const part=await reader.read(); if(part.done)break;
+          chunks.push(part.value); loaded+=part.value.length;
+          if(total){const pct=Math.min(99,Math.round(loaded/total*100));progress.value=pct;progressText.textContent=pct+"٪ — "+(loaded/1048576).toFixed(1)+" از "+(total/1048576).toFixed(1)+" مگابایت";}
+          else progressText.textContent=(loaded/1048576).toFixed(1)+" مگابایت دریافت شد";
+        }
+        const bytes=new Uint8Array(loaded); let offset=0;
+        for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
+        status.textContent="دانلود کامل شد؛ در حال پردازش مدل...";
+        model=JSON.parse(new TextDecoder().decode(bytes));
+      }
+      progress.value=100; progressText.textContent="۱۰۰٪ — مدل بارگذاری شد";
       status.textContent="مدل عصبی آماده است — تست مستقیم فعال شد.";
+      button.disabled=false; input.disabled=false;
     }catch(e){status.textContent="خطا در بارگذاری مدل: "+e.message;console.error(e)}
   }
   form.addEventListener("submit",async e=>{
