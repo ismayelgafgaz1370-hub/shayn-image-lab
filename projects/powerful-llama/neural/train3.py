@@ -67,9 +67,9 @@ def main():
     for n in ("train","val","out","tokenizer"):ap.add_argument("--"+n,required=True)
     ap.add_argument("--vocab-size",type=int,default=3000);ap.add_argument("--dim",type=int,default=256)
     ap.add_argument("--heads",type=int,default=8);ap.add_argument("--layers",type=int,default=6);ap.add_argument("--context",type=int,default=128)
-    ap.add_argument("--steps",type=int,default=25000);ap.add_argument("--lr",type=float,default=3e-4);ap.add_argument("--batch",type=int,default=16)
-    ap.add_argument("--accum",type=int,default=1);ap.add_argument("--warmup",type=int,default=750);ap.add_argument("--wd",type=float,default=.05)
-    ap.add_argument("--dropout",type=float,default=.05);ap.add_argument("--aug-punct",type=float,default=.25);ap.add_argument("--seed",type=int,default=7)
+    ap.add_argument("--steps",type=int,default=100000);ap.add_argument("--lr",type=float,default=3e-4);ap.add_argument("--batch",type=int,default=16)
+    ap.add_argument("--accum",type=int,default=4);ap.add_argument("--warmup",type=int,default=750);ap.add_argument("--wd",type=float,default=.05)
+    ap.add_argument("--dropout",type=float,default=.08);ap.add_argument("--aug-punct",type=float,default=.25);ap.add_argument("--seed",type=int,default=7)
     ap.add_argument("--checkpoint");ap.add_argument("--time-limit",type=float,default=0)
     a=ap.parse_args();random.seed(a.seed);torch.manual_seed(a.seed)
     tr=read_rows(a.train);va=read_rows(a.val)
@@ -84,7 +84,7 @@ def main():
     dev=torch.device("cuda" if torch.cuda.is_available() else "cpu")
     m=LlamaModel(len(tok.vocab),a.dim,a.heads,a.layers,a.context,dropout=a.dropout).to(dev);init_llama(m,a.layers)
     opt=torch.optim.AdamW(m.parameters(),lr=a.lr,betas=(.9,.95),weight_decay=a.wd)
-    step=0;order=[];rng=random.Random(a.seed);last=0.;t0=time.time()
+    step=0;order=[];rng=random.Random(a.seed);last=0.;t0=time.time();best_val=float("inf");bad=0
     if a.checkpoint and os.path.exists(a.checkpoint):
         c=torch.load(a.checkpoint,weights_only=False,map_location=dev);m.load_state_dict(c["model"]);opt.load_state_dict(c["opt"])
         step,order,last=c["step"],c["order"],c["loss"];rng.setstate(c["rng"]);torch.set_rng_state(c["torch_rng"])
@@ -103,6 +103,10 @@ def main():
         opt.step();step+=1;last=acc
         if step==1 or step%max(1,a.steps//10)==0 or step==a.steps:
             vl,va1=evaluate(m,vd,dev,tok.pad,a.batch);print(f"step={step} train_loss={last:.4f} val_loss={vl:.4f} val_acc={va1:.4f}",flush=True)
+            if vl < best_val - 1e-4: best_val=vl; bad=0
+            else: bad+=1
+            if step >= max(20000,a.steps//3) and bad >= 8:
+                save_ck(); print(f"EARLY_STOP step={step} val_loss={vl:.4f} best={best_val:.4f}"); break
         if a.time_limit and time.time()-t0>a.time_limit and step<a.steps:
             save_ck();print(f"PAUSED step={step} loss={last:.4f}");return
     save_ck();vl,va1=evaluate(m,vd,dev,tok.pad,a.batch)
