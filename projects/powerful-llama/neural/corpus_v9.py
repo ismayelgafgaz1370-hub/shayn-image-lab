@@ -98,7 +98,7 @@ def conversation(seed=11):
     # arithmetic: the operand PAIR is held out, so a test sum is never trained under any wording
     digits=[fa,str]
     for op,temps,new in (("sum",SUM_T,NEW_SUM),("diff",DIFF_T,NEW_DIFF)):
-        for a,b in itertools.product(range(21),range(21)):
+        for a,b in itertools.product(range(51),range(51)):
             if op=="diff" and b>a: continue
             res=a+b if op=="sum" else a-b
             held=h("pair",op,a,b)%8==0
@@ -107,7 +107,7 @@ def conversation(seed=11):
                 ev["math_"+op].append({"input":prompt([t.format(fa(a),fa(b))]),"target":ANS[0].format(fa(res)),"intent":"math"})
                 for t in new: ev["newwording_math"].append({"input":prompt([t.format(fa(a),fa(b))]),"target":ANS[0].format(fa(res)),"intent":"math"})
             else:
-                for k,t in enumerate(rng.sample(temps,4)):
+                for k,t in enumerate(rng.sample(temps,min(5,len(temps)))):
                     d=digits[k==3]
                     tr.append({"input":prompt([t.format(d(a),d(b))]),"target":rng.choice(ANS).format(fa(res)),"intent":"math","quality":"synthetic"})
     SLOTS=[(["من {} هستم.","اسمم {} است.","بهم می‌گن {}."],["اسم من چیست؟","اسمم چی بود؟","من کی هستم؟"],"اسم شما {} است.","n"),
@@ -154,6 +154,11 @@ def main():
         kept.append(r)
     kept=[dict(r,input=from_text(r["input"])) for r in kept]
     ctr,ev=conversation()
+    # Add compositional in-context reasoning to TRAIN, not only to evaluation.
+    # This is essential: the model must learn a reusable relation/logic procedure,
+    # rather than merely see the held-out reasoning tasks at test time.
+    skill_train=sg.generate("train",12000,17)
+    ctr.extend({"input":prompt([r["input"]]),"target":r["target"],"intent":r["intent"],"quality":"synthetic-reasoning"} for r in skill_train)
     for k in ("unseen_combo","unseen_entity"): ev["reasoning_"+k]=[dict(r,input=from_text(r["input"])) for r in read(old/f"skills_{k}.jsonl")]
     # test keys first; then one training row per loosely-normalised input, never a test input
     test_keys={loose(r["input"]) for v in ev.values() for r in v}
