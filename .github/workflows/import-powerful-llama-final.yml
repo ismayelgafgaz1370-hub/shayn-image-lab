@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'powerful-llama-final.zip'
+      - '.github/workflows/import-powerful-llama-final.yml'
   workflow_dispatch:
 permissions:
   contents: write
