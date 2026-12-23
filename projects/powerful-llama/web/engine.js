@@ -3,9 +3,43 @@ let neuralModel=null,neuralLoading=null;
 function add(t,r){const e=document.createElement("div");e.className="msg "+r;e.textContent=t;chat.appendChild(e);chat.scrollTop=chat.scrollHeight}
 async function loadNeuralModel(){if(neuralModel)return neuralModel;if(neuralLoading)return neuralLoading;if(!window.PowerfulTransformer)throw new Error("Transformer runtime failed to load");neuralLoading=fetch("powerful-llama-trained-v4.json?neural=llama-v3",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("model HTTP "+r.status);return r.json()}).then(m=>{if(m.format!==5||m.arch!=="llama")throw new Error("Neural model format is not LLaMA format 5");neuralModel=m;status.textContent="کوریون عصبی: آماده";return m}).finally(()=>{neuralLoading=null});return neuralLoading}
 function fallback(text){const r=PowerfulLanguageCore.respond(String(text||"").trim(),memory);memory.push({role:"user",text:String(text||"").trim()},{role:"assistant",text:r.reply});return r.reply}
-async function respondWithQuorion(text){const prompt=String(text||"").trim(),model=await loadNeuralModel(),history=memory.slice(-8).map(x=>x.role==="user"?"کاربر: "+x.text:"دستیار: "+x.text).join("\n");const p=history?history+"\nکاربر: "+prompt+"\nدستیار:":"کاربر: "+prompt+"\nدستیار:";let reply=String(window.PowerfulTransformer.generate(p,model,80)||"").trim();reply=reply.replace(/^(?:کاربر|دستیار)\s*:\s*/,"").trim();if(!reply)reply=fallback(prompt);memory.push({role:"user",text:prompt},{role:"assistant",text:reply});return reply}
-async function sendMessage(){const text=input.value.trim();if(!text)return false;add(text,"user");input.value="";input.focus();status.textContent="کوریون عصبی: در حال فکر...";try{add(await respondWithQuorion(text),"engine");status.textContent="کوریون عصبی: آماده"}catch(e){console.error(e);try{add(fallback(text),"engine");status.textContent="کوریون: حالت پشتیبان"}catch(_){add("خطای هسته زبان: "+e.message,"engine");status.textContent="هسته: خطای runtime"}}return true}
-window.quorionRespond=text=>respondWithQuorion(text);window.quorionReset=()=>memory.length=0;window.PowerfulEngineReady=true;window.PowerfulNeuralQuorionReady=false;loadNeuralModel().then(()=>window.PowerfulNeuralQuorionReady=true).catch(e=>console.warn(e));
+function cleanNeuralCandidate(reply,prompt,history){
+  let r=String(reply||"").replace(/^(?:کاربر|دستیار)\\s*:\\s*/,"").trim();
+  if(!r)return null;
+  if(/(?:^|\\n)(?:کاربر|دستیار)\\s*:/u.test(r))return null;
+  if(r.length>1200)return null;
+  const previous=new Set((history||[]).filter(x=>x.role==="assistant").map(x=>String(x.text||"").trim()));
+  if(previous.has(r))return null;
+  if(/^(?:پاسخ مستقیماً از Transformer خام|knowledge not registered|پاسخ ناشناخته)$/i.test(r))return null;
+  return r;
+}
+async function neuralCandidate(prompt,history){
+  try{
+    const model=await loadNeuralModel();
+    const h=(history||[]).slice(-8).map(x=>x.role==="user"?"کاربر: "+x.text:"دستیار: "+x.text).join("\\n");
+    const p=(h?h+"\\n":"")+"کاربر: "+prompt+"\\nدستیار:";
+    return cleanNeuralCandidate(window.PowerfulTransformer.generate(p,model,80,{temperature:0.62,topK:32,topP:0.9,repetitionPenalty:1.15}),prompt,history);
+  }catch(e){console.warn("Neural candidate unavailable",e);return null}
+}
+async function respondWithQuorion(text){
+  const prompt=String(text||"").trim();
+  if(!prompt)return "";
+  const core=PowerfulLanguageCore.respond(prompt,memory);
+  let reply=core.reply;
+  // The language/reasoning core is the verifier and first responder.
+  // The neural model is an optional candidate only when the core lacks knowledge.
+  if(core.needsKnowledge){
+    const candidate=await neuralCandidate(prompt,memory);
+    if(candidate){
+      // Never let the small neural model override a deterministic calculation,
+      // contradiction check, identity/context answer, or a known knowledge hit.
+      const blocked=/^(?:حاصلش|نه؛|بله؛|دربارهٔ این موضوع تناقض|تو |من کوریونم|باشه، اسمت|هنوز اسمت)/;
+      if(!blocked.test(candidate) && candidate.length>=2) reply=candidate;
+    }
+  }
+  memory.push({role:"user",text:prompt},{role:"assistant",text:reply});
+  return reply;
+}
 function historyFrom(s){try{const a=JSON.parse(s||"[]");return Array.isArray(a)?a.filter(x=>x&&typeof x.text==="string").map(x=>({role:x.role==="assistant"?"assistant":"user",text:x.text})):[]}catch(e){return[]}}
 function structured(fn){try{const r=fn();return JSON.stringify({ok:r.ok!==false,reply:r.reply,needsKnowledge:!!r.needsKnowledge,frame:r.frame,source:r.source,engine:r.engine})}catch(e){return JSON.stringify({ok:false,error:{code:"ENGINE_ERROR",message:String(e.message||e)}})}}
 window.quorionRespond=function(text){return respondWithQuorion(text)};
