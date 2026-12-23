@@ -4,9 +4,9 @@ function add(t,r){const e=document.createElement("div");e.className="msg "+r;e.t
 async function loadNeuralModel(){if(neuralModel)return neuralModel;if(neuralLoading)return neuralLoading;if(!window.PowerfulTransformer)throw new Error("Transformer runtime failed to load");neuralLoading=fetch("powerful-llama-trained-v4.json?neural=llama-v3",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("model HTTP "+r.status);return r.json()}).then(m=>{if(m.format!==5||m.arch!=="llama")throw new Error("Neural model format is not LLaMA format 5");neuralModel=m;status.textContent="کوریون عصبی: آماده";return m}).finally(()=>{neuralLoading=null});return neuralLoading}
 function fallback(text){const r=PowerfulLanguageCore.respond(String(text||"").trim(),memory);memory.push({role:"user",text:String(text||"").trim()},{role:"assistant",text:r.reply});return r.reply}
 function cleanNeuralCandidate(reply,prompt,history){
-  let r=String(reply||"").replace(/^(?:کاربر|دستیار)\\s*:\\s*/,"").trim();
+  let r=String(reply||"").replace(/^(?:کاربر|دستیار)\s*:\s*/,"").trim();
   if(!r)return null;
-  if(/(?:^|\\n)(?:کاربر|دستیار)\\s*:/u.test(r))return null;
+  if(/(?:^|\n)(?:کاربر|دستیار)\s*:/u.test(r))return null;
   if(r.length>1200)return null;
   const previous=new Set((history||[]).filter(x=>x.role==="assistant").map(x=>String(x.text||"").trim()));
   if(previous.has(r))return null;
@@ -16,8 +16,8 @@ function cleanNeuralCandidate(reply,prompt,history){
 async function neuralCandidate(prompt,history){
   try{
     const model=await loadNeuralModel();
-    const h=(history||[]).slice(-8).map(x=>x.role==="user"?"کاربر: "+x.text:"دستیار: "+x.text).join("\\n");
-    const p=(h?h+"\\n":"")+"کاربر: "+prompt+"\\nدستیار:";
+    const h=(history||[]).slice(-8).map(x=>x.role==="user"?"کاربر: "+x.text:"دستیار: "+x.text).join("\n");
+    const p=(h?h+"\n":"")+"کاربر: "+prompt+"\nدستیار:";
     return cleanNeuralCandidate(window.PowerfulTransformer.generate(p,model,80,{temperature:0.62,topK:32,topP:0.9,repetitionPenalty:1.15}),prompt,history);
   }catch(e){console.warn("Neural candidate unavailable",e);return null}
 }
@@ -48,4 +48,23 @@ window.quorionRespondEx=function(text,historyJson){return structured(()=>Powerfu
 window.quorionRespondWithEvidenceEx=function(text,evidence,historyJson){return structured(()=>PowerfulLanguageCore.respondWithEvidence(String(text||"").trim(),historyFrom(historyJson),String(evidence||"")))};
 window.quorionRespondWithEvidence=function(text,evidence){const prompt=String(text||"").trim();const r=PowerfulLanguageCore.respondWithEvidence(prompt,memory,String(evidence||""));memory.push({role:"user",text:prompt},{role:"assistant",text:r.reply});return r.reply};
 
+async function sendMessage(){
+  const text=input.value.trim();
+  if(!text)return false;
+  add(text,"user");
+  input.value="";
+  input.focus();
+  status.textContent="کوریون عصبی: در حال فکر...";
+  try{
+    const reply=await respondWithQuorion(text);
+    add(reply||"پاسخی تولید نشد.","engine");
+    status.textContent="کوریون عصبی: آماده";
+  }catch(e){
+    console.error(e);
+    const reply=fallback(text);
+    add(reply,"engine");
+    status.textContent="کوریون: حالت پشتیبان";
+  }
+  return true;
+}
 window.PowerfulEngineReady=true;window.PowerfulNeuralQuorionReady=false;window.sendMessage=sendMessage;loadNeuralModel().then(()=>window.PowerfulNeuralQuorionReady=true).catch(()=>{});add("سلام! اینجا مستقیماً با مغز عصبی کوریون گفتگو می‌کنی.","engine");
