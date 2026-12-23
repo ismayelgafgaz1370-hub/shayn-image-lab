@@ -8,47 +8,35 @@
 body{font-family:system-ui,sans-serif;background:#f5f5f5;margin:0;padding:20px}
 main{max-width:760px;margin:auto;background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px #0001}
 h1{margin-top:0}.note{color:#666}.chat{min-height:280px;border:1px solid #ddd;border-radius:12px;padding:12px;margin:15px 0}
-.msg{padding:10px 12px;margin:8px 0;border-radius:12px;white-space:pre-wrap}.user{background:#eee}.model{background:#e8f4ff}
+.msg{padding:10px 12px;margin:8px 0;border-radius:12px;white-space:pre-wrap}.user{background:#eee}.engine{background:#e8f4ff}
 form{display:flex;gap:8px}input{flex:1;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:16px}button{padding:0 18px;border:0;border-radius:10px;font-size:16px;cursor:pointer}
 .status{margin-top:12px;color:#666;font-size:14px}
 </style>
 </head>
 <body>
 <main>
-<h1>🧠 تست مستقیم مغز عصبی</h1>
-<p class="note">این صفحه مستقیماً Transformer آموزش‌دیده را اجرا می‌کند؛ پاسخ Quorion یا موتور Rule-based در این تست دخالت ندارد.</p>
+<h1>🧠 تست مغز عصبی</h1>
+<p class="note">همان مسیر واحد گفت‌وگو را تست می‌کند: فهم، context، reasoning و Transformer؛ بدون مسیر جداگانه و بدون پاسخ‌های ثابت صفحه.</p>
 <div id="chat" class="chat"></div>
-<form id="form"><input id="message" autocomplete="off" placeholder="مثلاً: سلام"><button>تست</button></form>
-<div id="status" class="status">در حال بارگذاری مدل...</div>
+<form id="form"><input id="message" autocomplete="off" placeholder="مثلاً: سلام"><button id="send" type="submit">ارسال</button></form>
+<div id="status" class="status">در حال بارگذاری مغز عصبی...</div>
 </main>
-<script src="neural/transformer.js"></script>
+<script src="data/knowledge-shard-0001.js?v=8"></script>
+<script src="data/knowledge-shard-0002.js?v=1.0"></script>
+<script src="data/knowledge-atlas-0003.js?v=1"></script>
+<script src="data/knowledge-graph-0004.js?v=1"></script>
+<script src="data/persian-lexicon.js?v=1.0.0"></script>
+<script src="core/reasoning-core.js?v=2"></script>
+<script src="core/language-core.js?v=8.0"></script>
+<script src="../neural/transformer.js?v=2"></script>
+<script src="engine.js?v=8.0"></script>
 <script>
 (function(){
-  const chat=document.getElementById("chat"), form=document.getElementById("form"), input=document.getElementById("message"), status=document.getElementById("status");
-  let model=null; const history=[];
-  function add(cls,text){const d=document.createElement("div");d.className="msg "+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
-  async function load(){
-    try{
-      const r=await fetch("powerful-llama-trained-v4.json?neural_test=1",{cache:"no-store"});
-      if(!r.ok) throw new Error("model HTTP "+r.status);
-      model=await r.json();
-      status.textContent="مدل عصبی آماده است — تست مستقیم فعال شد.";
-    }catch(e){status.textContent="خطا در بارگذاری مدل: "+e.message;console.error(e)}
-  }
-  form.addEventListener("submit",async e=>{
-    e.preventDefault(); const q=input.value.trim(); if(!q||!model)return;
-    input.value=""; add("user",q); history.push({role:"user",text:q}); status.textContent="مدل در حال محاسبه...";
-    await new Promise(requestAnimationFrame);
-    try{
-      if(!window.PowerfulTransformer||typeof window.PowerfulTransformer.generate!=="function") throw new Error("Transformer runtime failed to load");
-      const context=history.slice(-6).map(m=>(m.role==="user"?"کاربر: ":"دستیار: ")+m.text).join("\n");
-      const prompt=context+"\nکاربر: "+q+"\nدستیار:";
-      const out=window.PowerfulTransformer.generate(prompt,model,80,{temperature:0.68,topK:32,topP:0.9,repetitionPenalty:1.1});
-      add("model",out||"(خروجی خالی)");
-      status.textContent="پاسخ از Transformer آموزش‌دیده + تولید نمونه‌ای کنترل‌شده؛ بدون Rule-based.";
-    }catch(err){add("model","خطای اجرای مدل: "+err.message);status.textContent="اجرای مدل ناموفق بود.";console.error(err)}
-  });
-  load();
+  const form=document.getElementById("form"), input=document.getElementById("message"), status=document.getElementById("status");
+  form.addEventListener("submit",function(e){e.preventDefault();if(typeof window.sendMessage==="function")window.sendMessage();else status.textContent="هسته: بارگذاری نشد"});
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+  window.addEventListener("error",function(e){status.textContent="هسته: خطای JavaScript";console.error(e.error||e.message)});
+  setTimeout(function(){status.textContent=window.PowerfulEngineReady?"هسته واحد: آماده گفتگو":"هسته: بارگذاری نشد"},0);
 })();
 </script>
 </body>
