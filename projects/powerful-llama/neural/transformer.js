@@ -1,4 +1,4 @@
-/* Powerful LLaMA raw runtime: format-5 RMSNorm + RoPE + SwiGLU. */
+/* Powerful LLaMA raw runtime: format-5 RMSNorm + RoPE + SwiGLU + GQA. */
 (function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.PowerfulTransformer=factory();})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
 function dot(a,b){let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s}
@@ -11,7 +11,7 @@ function split(x,h,pos){const d=x.length/h;return Array.from({length:h},(_,i)=>r
 function merge(hs){let o=[];for(const h of hs)o=o.concat(h);return o}
 function forward(ids,p){
   let x=ids.map(function(i){return p.emb[i].slice();});
-  var heads=p.heads, hd=p.dim/heads, bi, i, h, j, d;
+  var heads=p.heads, kvHeads=p.kv_heads||heads, hd=p.dim/heads, kvRepeat=heads/kvHeads, bi, i, h, j, d;
   for(bi=0;bi<p.blocks.length;bi++){
     var bl=p.blocks[bi];
     var z=x.map(function(v){return rms(v,bl.norm1_g);});
@@ -26,7 +26,7 @@ function forward(ids,p){
       for(h=0;h<heads;h++){
         var scores=[];
         for(j=0;j<=i;j++){
-          var kh=rope(k[j].slice(h*hd,(h+1)*hd),j);
+          var kh=rope(k[j].slice((Math.floor(h/kvRepeat))*hd,(Math.floor(h/kvRepeat)+1)*hd),j);
           var score=0;
           for(d=0;d<hd;d++) score+=qh[h][d]*kh[d];
           scores.push(score/Math.sqrt(hd));
@@ -34,7 +34,7 @@ function forward(ids,p){
         var probs=softmax(scores);
         var y=new Array(hd).fill(0);
         for(j=0;j<=i;j++){
-          var vh=v[j].slice(h*hd,(h+1)*hd);
+          var vh=v[j].slice((Math.floor(h/kvRepeat))*hd,(Math.floor(h/kvRepeat)+1)*hd);
           for(d=0;d<hd;d++) y[d]+=probs[j]*vh[d];
         }
         merged=merged.concat(y);
