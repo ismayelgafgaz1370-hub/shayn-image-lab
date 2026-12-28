@@ -47,8 +47,16 @@ def load_transfer(model, path):
             src=ck["blocks"][i]
             b.n1.weight.copy_(torch.tensor(src["norm1_g"]))
             b.n2.weight.copy_(torch.tensor(src["norm2_g"]))
-            for name,key in (("q","Wq"),("k","Wk"),("v","Wv"),("o","Wo")):
-                getattr(b,name).weight.copy_(torch.tensor(src[key]))
+            b.q.weight.copy_(torch.tensor(src["Wq"]))
+            b.o.weight.copy_(torch.tensor(src["Wo"]))
+            # Convert old MHA K/V projections (8 heads) to GQA (2 KV heads)
+            # by mean-pooling each group of query heads.
+            for name,key in (("k","Wk"),("v","Wv")):
+                old_w=torch.tensor(src[key])
+                old_h=old_w.shape[0]//model.h
+                groups=model.h//b.kv_heads
+                pooled=old_w.view(model.h,old_h,old_w.shape[1]).view(b.kv_heads,groups,old_h,old_w.shape[1]).mean(1)
+                getattr(b,name).weight.copy_(pooled.reshape(b.kv_heads*old_h,old_w.shape[1]))
             w1=torch.tensor(src["W1"]); w3=torch.tensor(src["W3"]); w2=torch.tensor(src["W2"])
             h=w1.shape[0]
             b.w1.weight[:h].copy_(w1); b.w3.weight[:h].copy_(w3); b.w2.weight[:,:h].copy_(w2)
@@ -59,7 +67,7 @@ def load_transfer(model, path):
 def main():
  ap=argparse.ArgumentParser()
  for n in ("train","val","out","tokenizer"):ap.add_argument("--"+n,required=True)
- ap.add_argument("--vocab-size",type=int,default=3000);ap.add_argument("--dim",type=int,default=256);ap.add_argument("--heads",type=int,default=8);ap.add_argument("--kv-heads",type=int,default=2);ap.add_argument("--ffn-hidden",type=int,default=2096);ap.add_argument("--init-model");ap.add_argument("--layers",type=int,default=6);ap.add_argument("--context",type=int,default=160);ap.add_argument("--steps",type=int,default=40000);ap.add_argument("--lr",type=float,default=2.5e-4);ap.add_argument("--batch",type=int,default=16);ap.add_argument("--accum",type=int,default=1);ap.add_argument("--warmup",type=int,default=1500);ap.add_argument("--wd",type=float,default=.05);ap.add_argument("--dropout",type=float,default=.05);ap.add_argument("--label-smoothing",type=float,default=.03);ap.add_argument("--seed",type=int,default=7);ap.add_argument("--target-params",type=int,default=12000000);ap.add_argument("--ckpt")
+ ap.add_argument("--vocab-size",type=int,default=3000);ap.add_argument("--dim",type=int,default=256);ap.add_argument("--heads",type=int,default=8);ap.add_argument("--kv-heads",type=int,default=2);ap.add_argument("--ffn-hidden",type=int,default=2096);ap.add_argument("--init-model");ap.add_argument("--layers",type=int,default=6);ap.add_argument("--context",type=int,default=160);ap.add_argument("--steps",type=int,default=40000);ap.add_argument("--lr",type=float,default=2.5e-4);ap.add_argument("--batch",type=int,default=16);ap.add_argument("--accum",type=int,default=1);ap.add_argument("--warmup",type=int,default=1500);ap.add_argument("--wd",type=float,default=.05);ap.add_argument("--dropout",type=float,default=.05);ap.add_argument("--label-smoothing",type=float,default=.03);ap.add_argument("--seed",type=int,default=7);ap.add_argument("--target-params",type=int,default=11609344);ap.add_argument("--ckpt")
  a=ap.parse_args();random.seed(a.seed);torch.manual_seed(a.seed);tr=read_rows(a.train);va=read_rows(a.val)
  if not tr:raise SystemExit("ERROR: empty training corpus")
  if os.path.exists(a.tokenizer):tok=load_tokenizer(json.loads(Path(a.tokenizer).read_text(encoding="utf-8")))
