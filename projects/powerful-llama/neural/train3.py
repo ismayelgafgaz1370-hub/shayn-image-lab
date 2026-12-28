@@ -1,4 +1,4 @@
-"""Train the ~12M-parameter LLaMA-style Powerful Transformer from random initialization."""
+"""Train the ~12M-parameter LLaMA-style Powerful Transformer, optionally transferring the trained 7M base."""
 import argparse,hashlib,json,math,os,random
 from pathlib import Path
 import torch
