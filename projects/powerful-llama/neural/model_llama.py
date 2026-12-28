@@ -29,8 +29,8 @@ class LlamaBlock(nn.Module):
         y=(F.softmax(a,-1)@v).transpose(1,2).contiguous().view(B,T,D); x=x+self.drop(self.o(y))
         z=self.n2(x); return x+self.drop(self.w2(F.silu(self.w1(z))*self.w3(z)))
 class LlamaModel(nn.Module):
-    def __init__(self,vocab,d,h,layers,ctx,dropout=0.0):
-        super().__init__(); self.d=d; self.h=h; self.ctx=ctx; self.emb=nn.Embedding(vocab,d)
+    def __init__(self,vocab,d=324,h=9,layers=6,ctx=160,dropout=0.0):
+        super().__init__(); assert d%h==0; self.d=d; self.h=h; self.ctx=ctx; self.emb=nn.Embedding(vocab,d)
         self.blocks=nn.ModuleList([LlamaBlock(d,h,dropout=dropout) for _ in range(layers)]); self.norm=RMSNorm(d); self.head=nn.Linear(d,vocab,bias=False)
     def forward(self,x):
         z=self.emb(x)
