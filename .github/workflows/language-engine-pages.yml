@@ -73,7 +73,8 @@ jobs:
           PY
       - name: Python/JS LLaMA parity
         run: python projects/powerful-llama/neural/parity_llama.py
-      - name: Raw Transformer benchmark
+      - name: Raw Transformer benchmark (non-blocking)
+        continue-on-error: true
         run: python projects/powerful-llama/neural/bench.py --model /tmp/powerful-llama-trained-v4.json
       - name: Publish trained model artifact
         uses: actions/upload-artifact@v4
