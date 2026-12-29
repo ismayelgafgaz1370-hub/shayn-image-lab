@@ -55,19 +55,23 @@ def scalar_forward(ids, p):
         v = [mv(b["Wv"], v) for v in z]
         att = []
         heads = p["heads"]
+        kv_heads = p.get("kv_heads", heads)
         hd = p["dim"] // heads
+        kv_repeat = heads // kv_heads
         for i in range(len(x)):
             qh = [rope(q[i][h * hd:(h + 1) * hd], i) for h in range(heads)]
             merged = []
             for h in range(heads):
                 scores = []
                 for j in range(i + 1):
-                    kh = rope(k[j][h * hd:(h + 1) * hd], j)
+                    kv_h = h // kv_repeat
+                    kh = rope(k[j][kv_h * hd:(kv_h + 1) * hd], j)
                     scores.append(sum(qh[h][d] * kh[d] for d in range(hd)) / math.sqrt(hd))
                 probs = softmax(scores)
                 y = [0.0] * hd
                 for j in range(i + 1):
-                    vh = v[j][h * hd:(h + 1) * hd]
+                    kv_h = h // kv_repeat
+                    vh = v[j][kv_h * hd:(kv_h + 1) * hd]
                     for d in range(hd):
                         y[d] += probs[j] * vh[d]
                 merged.extend(y)
