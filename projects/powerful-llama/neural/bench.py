@@ -4,7 +4,7 @@ from pathlib import Path
 from tokenizer_v2 import BPETokenizerV2
 from model_llama import LlamaModel
 def load_model(path):
- x=json.loads(Path(path).read_text(encoding="utf-8"));tok=BPETokenizerV2(x["tokenizer_model"]);m=LlamaModel(len(x["vocab"]),x["dim"],x["heads"],x["layers"],x["context"])
+ x=json.loads(Path(path).read_text(encoding="utf-8"));tok=BPETokenizerV2(x["tokenizer_model"]);m=LlamaModel(len(x["vocab"]),x["dim"],x["heads"],x["layers"],x["context"],kv_heads=x.get("kv_heads",x["heads"]),ffn_hidden=x.get("ffn_hidden",1024))
  with torch.no_grad():
   m.emb.weight.copy_(torch.tensor(x["emb"]));m.head.weight.copy_(torch.tensor(x["lmHead"]));m.norm.weight.copy_(torch.tensor(x["finalNormG"]))
   for b,p in zip(m.blocks,x["blocks"]):
