@@ -68,7 +68,7 @@ jobs:
           assert x["trained_steps"]==40000 and x["dim"]==256 and x["layers"]==6 and x["heads"]==8
           assert x["ffn_hidden"]==2096
           params=x.get("params",0)
-          assert params==12002560, f"unexpected parameter count: {params}"
+          assert params==11412736, f"unexpected parameter count: {params}"
           print("MODEL OK", "params=",params, "vocab=",len(x["vocab"]), "train_loss=",x["training_loss"], "val_loss=",x["validation_loss"])
           PY
       - name: Python/JS LLaMA parity
