@@ -17,4 +17,16 @@ assert.strictEqual(call("quorionRespondWithEvidenceEx",null,undefined,undefined)
 const big="الف ".repeat(20000);assert.doesNotThrow(()=>window.quorionRespondEx(big,"[]"));
 const ev="x\nنتایج جستجو:\n- قیمت دلار | S | https://s\n  قیمت دلار امروز ۶۰ هزار تومان است.\n- دیگر | T | https://t\n  متن بی‌ربط درباره هوا و آب و خاک زمین.\n";
 r=call("quorionRespondWithEvidenceEx","قیمت دلار امروز چنده؟",ev,"[]");assert.ok(r.reply.includes("۶۰ هزار"),r.reply);
+// Persian identity, wellbeing, and remembered-location regression tests.
+let coreReply=global.PowerfulLanguageCore.respond("اسم من آرش است",[]);
+assert.ok(coreReply.reply.includes("آرش"),"name statement should be extracted: "+coreReply.reply);
+const identityHistory=[{role:"user",text:"اسم من آرش است"},{role:"assistant",text:coreReply.reply}];
+coreReply=global.PowerfulLanguageCore.respond("اسم من چیه؟",identityHistory);
+assert.ok(coreReply.reply.includes("آرش"),"name question should use conversation context: "+coreReply.reply);
+coreReply=global.PowerfulLanguageCore.respond("تو خوبی؟",[]);
+assert.strictEqual(coreReply.needsKnowledge,false,"wellbeing question must not fall through to knowledge fallback");
+assert.ok(!coreReply.reply.includes("داده کافی"),"wellbeing response should be conversational: "+coreReply.reply);
+const locationHistory=[...identityHistory,{role:"user",text:"من در تهران زندگی میکنم"}];
+coreReply=global.PowerfulLanguageCore.respond("من کجا زندگی می‌کنم؟",locationHistory);
+assert.ok(coreReply.reply.includes("تهران"),"remembered location should be available: "+coreReply.reply);
 console.log("ENGINE API PASS");
