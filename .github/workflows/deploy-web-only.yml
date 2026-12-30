@@ -5,6 +5,10 @@ on:
     paths:
       - 'projects/powerful-llama/web/**'
       - 'projects/powerful-llama/remote-engine/**'
+  workflow_run:
+    workflows: ["Deploy language engine web test"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
