@@ -22,6 +22,7 @@ from collections import Counter,defaultdict
 from pathlib import Path
 import skills_gen
 import conversation_boost
+import context_boost
 
 def norm_key(s):
     s=unicodedata.normalize("NFC",str(s)).replace("\u200c","").replace("\u064a","\u06cc").replace("\u0643","\u06a9")
@@ -48,7 +49,7 @@ def load_old(paths):
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--outdir",required=True); ap.add_argument("--heldout",type=float,default=.12); ap.add_argument("--intent-cap",type=float,default=.15)
-    ap.add_argument("--skills-train",type=int,default=7000); ap.add_argument("--skills-eval",type=int,default=700); ap.add_argument("--conversation-train",type=int,default=6000); ap.add_argument("--conversation-eval",type=int,default=900); ap.add_argument("--no-skills",action="store_true"); ap.add_argument("paths",nargs="*")
+    ap.add_argument("--skills-train",type=int,default=7000); ap.add_argument("--skills-eval",type=int,default=700); ap.add_argument("--conversation-train",type=int,default=6000); ap.add_argument("--conversation-eval",type=int,default=900); ap.add_argument("--context-train",type=int,default=5000); ap.add_argument("--context-eval",type=int,default=700); ap.add_argument("--no-skills",action="store_true"); ap.add_argument("paths",nargs="*")
     a=ap.parse_args(); out=Path(a.outdir); out.mkdir(parents=True,exist_ok=True)
     paths=a.paths or sorted(glob.glob(str(Path(__file__).parent/"dataset-v*-shard-*.jsonl"))); rows=load_old(paths); audit={"unique_pairs":len(rows)}
     tg=defaultdict(set)
@@ -81,6 +82,12 @@ def main():
     conv_train=conv_train[:a.conversation_train]
     conv_val=conv_val[:a.conversation_eval]
     train+=conv_train
+    ctx=context_boost.generate(a.context_train+a.context_eval)
+    split=max(1,int(len(ctx)*a.context_eval/max(1,a.context_train+a.context_eval)))
+    ctx_val=ctx[:split][:a.context_eval]; ctx_train=ctx[split:][:a.context_train]
+    train+=ctx_train
+    evals["context"]=ctx_val
+    audit["context_train"]=len(ctx_train); audit["context_eval"]=len(ctx_val)
     evals["conversation"]=conv_val
     audit["conversation_train"]=len(conv_train); audit["conversation_eval"]=len(conv_val)
     if not a.no_skills:
