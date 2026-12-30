@@ -16,7 +16,7 @@ function cleanNeuralCandidate(reply,prompt,history){
 async function neuralCandidate(prompt,history){
   try{
     const model=await loadNeuralModel();
-    // Use the full 1024-token model context instead of a fixed message window.\n    // The character budget leaves room for BPE expansion while preserving more prior turns.\n    const budget=Math.max(1200,Math.floor((Number(model.context)||1024)*3.2));\n    const all=(history||[]).map(x=>x.role==="user"?"کاربر: "+x.text:"دستیار: "+x.text).join("\n");\n    const h=all.length>budget?all.slice(-budget):all;\n    const p=(h?h+"\n":"")+"کاربر: "+prompt+"\nدستیار:";
+    // Build the history window in TOKENS, not characters, so the 1024-token\n    // model context is actually respected regardless of Persian BPE tokenization.\n    const tok=model.tokenizer_model;\n    const limit=Math.max(64,Number(model.context)||1024);\n    const all=(history||[]).map(x=>x.role==="user"?"کاربر: "+x.text:"دستیار: "+x.text).join("\n");\n    const q="کاربر: "+prompt+"\nدستیار:";\n    const qTokens=window.PowerfulTransformer.encode(q,tok);\n    const maxHistory=Math.max(0,limit-qTokens.length-1);\n    const hTokens=window.PowerfulTransformer.encode(all,tok);\n    const h=hTokens.length>maxHistory?hTokens.slice(-maxHistory):hTokens;\n    const hText=h.length?window.PowerfulTransformer.decode(h,tok)+"\n":"";\n    const p=hText+q;
     return cleanNeuralCandidate(window.PowerfulTransformer.generate(p,model,80,{temperature:0.62,topK:32,topP:0.9,repetitionPenalty:1.15}),prompt,history);
   }catch(e){console.warn("Neural candidate unavailable",e);return null}
 }
