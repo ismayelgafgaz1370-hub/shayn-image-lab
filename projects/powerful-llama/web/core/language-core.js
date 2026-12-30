@@ -41,7 +41,7 @@ function parseNameStatement(input){
   const q=clean(input);
   // Extract the name phrase first, then strip a trailing copula. This keeps
   // the latest name stable across natural forms such as "اسم من نیما هست".
-  const stripCopula=v=>String(v||"").trim().replace(/\\s+(?:هستم|هست|است|ام|م)$/,"").trim();
+  const stripCopula=v=>String(v||"").trim().replace(/\s+(?:هستم|هست|است|ام|م)$/,"").trim();
   if(/^(?:اسم|نام)\s+(?:تو|شما)\s*(?:چی|چیه|چیست|کدوم|کدام)\s*[؟?]*$/.test(q))return null;
   if(/^(?:اسم|نام)\s*(?:من|م)\s*(?:چی|چیه|چیست|کدوم|کدام|کی)\s*[؟?]*$/.test(q))return null;
   if(/^(?:اسمم|نامم)\s*(?:چی|چیه|چیست|کدوم|کدام|کی)\s*[؟?]*$/.test(q))return null;
