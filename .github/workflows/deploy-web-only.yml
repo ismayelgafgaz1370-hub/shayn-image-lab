@@ -19,6 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Syntax and Persian conversation regression tests
+        run: |
+          node --check projects/powerful-llama/web/core/language-core.js
+          node --check projects/powerful-llama/web/engine.js
+          node --check projects/powerful-llama/remote-engine/engine.js
+          node projects/powerful-llama/remote-engine/engine-api.test.js
       - name: Download latest successful trained model artifact
         id: model
         env:
