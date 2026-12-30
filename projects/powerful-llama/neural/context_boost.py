@@ -157,23 +157,82 @@ def generate(n=5000, seed=41):
     names=["سارا","نیما","آرش","رضا","مینا","علی","نگار"]
     colors=["آبی","سبز","قرمز","بنفش","مشکی"]
     cities=["تهران","شیراز","تبریز","رشت","اصفهان"]
-    for i in range(n*2):
-      if len(rows)>=n: break
-      if i < n:
-        p,t=templates[i%len(templates)]
-        rows.append({"input":p,"target":t,"intent":"multi_turn_context","quality":"curated-context"})
+    # Build a large, content-rich pool rather than repeating a few fixed prompts.
+    # Each scenario varies entities, wording, turn distance, distractors, updates,
+    # references and relations so the model learns the underlying context operation.
+    pool=[]
+    people=["سارا","نیما","آرش","رضا","مینا","علی","نگار","امیر"]
+    places=["تهران","شیراز","تبریز","رشت","اصفهان","کرج","مشهد"]
+    foods=["پیتزا","قرمه‌سبزی","کباب","پاستا","آش"]
+    colors2=["آبی","سبز","قرمز","بنفش","مشکی","زرد"]
+    jobs=["برنامه‌نویسی","طراحی","تدریس","مهندسی","فروش"]
+    hobbies=["گیتار","فوتبال","کتاب‌خوانی","نقاشی","شنا"]
+    times=["هشت صبح","ده صبح","سه بعدازظهر","پنج عصر","نه شب"]
+    objects=["کتاب","کلید","کیف","گوشی","لپ‌تاپ"]
+    locations=["روی میز","داخل کشو","کنار در","داخل کیف","روی قفسه"]
+    projects=["آذر","سپهر","باران","نوا","پارس"]
+    topics=["فروشگاه اینترنتی","اپلیکیشن موبایل","پردازش متن","تحلیل داده","اتوماسیون"]
+    for person in people:
+      for city in places:
+        pool.append((f"کاربر: اسم من {person} است.\\nدستیار: متوجه شدم.\\nکاربر: فعلاً درباره آب‌وهوا صحبت کنیم.\\nدستیار: باشه.\\nکاربر: اسمم را یادت هست؟\\nدستیار:",f"بله، {person}."))
+        pool.append((f"کاربر: من در {city} زندگی می‌کنم.\\nدستیار: فهمیدم.\\nکاربر: امروز درباره یک موضوع دیگر حرف زدیم.\\nدستیار: درست است.\\nکاربر: حالا شهر محل زندگی‌ام کجاست؟\\nدستیار:",f"{city}."))
+      for food in foods:
+        pool.append((f"کاربر: غذای مورد علاقه من {food} است.\\nدستیار: ثبت شد.\\nکاربر: امروز درباره فیلم صحبت کردیم.\\nدستیار: آره.\\nکاربر: غذای مورد علاقه‌ام چی بود؟\\nدستیار:",f"{food}."))
+      for color in colors2:
+        pool.append((f"کاربر: من رنگ {color} را ترجیح می‌دهم.\\nدستیار: متوجه شدم.\\nکاربر: موضوع دیگری را هم گفتیم و بعد برگشتیم به ترجیحاتم.\\nدستیار: باشه.\\nکاربر: کدام رنگ را ترجیح می‌دهم؟\\nدستیار:",f"{color}."))
+      for job in jobs:
+        pool.append((f"کاربر: شغل من {job} است.\\nدستیار: فهمیدم.\\nکاربر: اسمم {person} است و شغلم را هم گفتم.\\nدستیار: بله.\\nکاربر: شغلم چیست؟\\nدستیار:",f"{job}."))
+      for hobby in hobbies:
+        pool.append((f"کاربر: من به {hobby} علاقه دارم.\\nدستیار: جالب است.\\nکاربر: بین چند موضوع دیگر صحبت کردیم.\\nدستیار: درست است.\\nکاربر: به چه کاری علاقه دارم؟\\nدستیار:",f"{hobby}."))
+    for obj,loc in zip(objects,locations):
+      pool.append((f"کاربر: {obj} را {loc} گذاشتم.\\nدستیار: باشه.\\nکاربر: بعد درباره خرید صحبت کردیم.\\nدستیار: متوجه شدم.\\nکاربر: {obj} کجاست؟\\nدستیار:",loc+"."))
+    for project,topic in zip(projects,topics):
+      pool.append((f"کاربر: پروژه {project} درباره {topic} است.\\nدستیار: فهمیدم.\\nکاربر: بعد درباره یک موضوع دیگر صحبت کردیم.\\nدستیار: بله.\\nکاربر: پروژه {project} درباره چیست؟\\nدستیار:",topic+"."))
+    # State updates: the correct answer is the latest value, not the first one seen.
+    for old,new in zip(places,places[1:]):
+      pool.append((f"کاربر: من در {old} زندگی می‌کنم.\\nدستیار: متوجه شدم.\\nکاربر: یک اصلاح: از امروز در {new} زندگی می‌کنم.\\nدستیار: اطلاعات جدید ثبت شد.\\nکاربر: الان کجا زندگی می‌کنم؟\\nدستیار:",new+"."))
+    for old,new in zip(colors2,colors2[1:]):
+      pool.append((f"کاربر: قبلاً {old} را ترجیح می‌دادم.\\nدستیار: باشه.\\nکاربر: سلیقه‌ام تغییر کرده؛ حالا {new} را ترجیح می‌دهم.\\nدستیار: تغییر را فهمیدم.\\nکاربر: الان چه رنگی را ترجیح می‌دهم؟\\nدستیار:",new+"."))
+    # Cross-turn composition: answer requires combining two earlier facts.
+    for person in people:
+      for city,job in zip(places,jobs):
+        pool.append((f"کاربر: اسم من {person} است.\\nدستیار: خوشبختم.\\nکاربر: من در {city} زندگی می‌کنم و شغلم {job} است.\\nدستیار: متوجه شدم.\\nکاربر: اسم و شغلم را با هم بگو.\\nدستیار:",f"اسمت {person} است و شغلت {job}."))
+    # Pronoun/reference resolution and temporal references.
+    for person,city in zip(people,places):
+      pool.append((f"کاربر: {person} فردا به {city} می‌رود.\\nدستیار: متوجه شدم.\\nکاربر: او فردا کجا می‌رود؟\\nدستیار:",city+"."))
+    for t in times:
+      pool.append((f"کاربر: قرارمان ساعت {t} است.\\nدستیار: ثبت شد.\\nکاربر: بعد درباره موضوع دیگری حرف زدیم.\\nدستیار: باشه.\\nکاربر: قرارمان چه ساعتی بود؟\\nدستیار:",t+"."))
+    # Ordered events and simple temporal composition.
+    events=[("خرید","ورزش","مطالعه"),("صبحانه","کار","استراحت"),("جلسه","ناهار","بازگشت")]
+    for a,b,d in events:
+      pool.append((f"کاربر: اول {a} را انجام می‌دهم، بعد {b} و در پایان {d}.\\nدستیار: ترتیب را فهمیدم.\\nکاربر: بعد از {a} چه کاری است؟\\nدستیار:",b+"."))
+      pool.append((f"کاربر: اول {a} را انجام دادم، بعد {b} و در پایان {d}.\\nدستیار: متوجه شدم.\\nکاربر: آخرین کاری که انجام دادم چه بود؟\\nدستیار:",d+"."))
+    # Distractor turns: unrelated information sits between the fact and the query.
+    distractors=["هوا امروز خنک است.","این موضوع جالب بود.","بعداً درباره آن صحبت می‌کنیم.","باشه، ادامه بده.","متوجه شدم."]
+    for person in people:
+      for d in distractors:
+        pool.append((f"کاربر: اسم من {person} است.\\nدستیار: متوجه شدم.\\nکاربر: {d}\\nدستیار: باشه.\\nکاربر: اسم من چیست؟\\nدستیار:",person+"."))
+    # Vary surface forms while preserving the same underlying operation.
+    surface=["چی بود؟","یادت هست؟","میشه بگی؟","قبلاً چی گفتم؟","الان مقدار درستش چیه؟","من قبلاً درباره‌اش چی گفتم؟"]
+    for person in people:
+      for q in surface:
+        pool.append((f"کاربر: اسم من {person} است.\\nدستیار: یادم ماند.\\nکاربر: {q}\\nدستیار:",person+"."))
+    # Keep curated examples, then add the rich pool and sample deterministically.
+    all_contexts=templates+pool
+    for i in range(n):
+      p,t=all_contexts[i%len(all_contexts)]
+      rows.append({"input":p,"target":t,"intent":"multi_turn_context","quality":"rich-context"})
+    # Add a smaller paraphrase layer with randomized entities for surface diversity.
+    for i in range(min(n//2, 3000)):
+      q,a,r=rng.choice(paraphrases)
+      if "{next}" in r:
+        day,nextday=rng.choice(days); inp=(q+"\\nدستیار: متوجه شدم.\\nکاربر: "+a).format(day=day); target=r.format(next=nextday)
+      elif "{name}" in q:
+        name=rng.choice(names); inp=(q+"\\nدستیار: متوجه شدم.\\nکاربر: "+a).format(name=name); target=r.format(name=name)
+      elif "{color}" in q:
+        color=rng.choice(colors); inp=(q+"\\nدستیار: متوجه شدم.\\nکاربر: "+a).format(color=color); target=r.format(color=color)
       else:
-        q,a,r=rng.choice(paraphrases)
-        if "{next}" in r:
-          day,nextday=rng.choice(days)
-          inp=(q+"\nدستیار: متوجه شدم.\nکاربر: "+a).format(day=day)
-          target=r.format(next=nextday)
-        elif "{name}" in q:
-          name=rng.choice(names); inp=(q+"\nدستیار: متوجه شدم.\nکاربر: "+a).format(name=name); target=r.format(name=name)
-        elif "{color}" in q:
-          color=rng.choice(colors); inp=(q+"\nدستیار: متوجه شدم.\nکاربر: "+a).format(color=color); target=r.format(color=color)
-        else:
-          city=rng.choice(cities); inp=(q+"\nدستیار: متوجه شدم.\nکاربر: "+a).format(city=city); target=r.format(city=city)
-        rows.append({"input":inp,"target":target,"intent":"multi_turn_context","quality":"generated-context"})
+        city=rng.choice(cities); inp=(q+"\\nدستیار: متوجه شدم.\\nکاربر: "+a).format(city=city); target=r.format(city=city)
+      rows.append({"input":inp,"target":target,"intent":"multi_turn_context","quality":"paraphrased-context"})
     rng.shuffle(rows)
     return rows[:n]
