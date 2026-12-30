@@ -43,3 +43,26 @@ assert.ok(g.reply.includes("۹۷٬۰۰۰")&&g.source==="shayn-evidence"&&!g.need
 assert.ok(core.respondWithEvidence("۲+۳ چند میشه؟",[],ev).reply.includes("5"));
 assert.strictEqual(core.respondWithEvidence("قیمت بیت کوین الان چنده؟",[],"منبعی برنگشت").needsKnowledge,true);
 console.log("REGRESSION PASS");
+
+const punctuationCases=[
+  ["خوبی؟","question",true],
+  ["واقعاً!","exclamation",false],
+  ["واقعاً...","ellipsis",false],
+  ["واقعاً؟!","mixed",true]
+];
+for(const [q,key,expected] of punctuationCases){
+  const r=core.respond(q,[]);
+  assert.strictEqual(!!r.frame.semantic.punctuation[key],expected,"punctuation "+q);
+}
+const mood=core.respond("امروز حالم بده",[]);
+assert.strictEqual(mood.frame.semantic.speechAct,"mood_statement");
+assert.strictEqual(mood.frame.semantic.moodPolarity,"negative");
+assert.ok(!/خوشحالم حالت خوبه/.test(mood.reply));
+const typo=core.respond("حام بده",[]);
+assert.strictEqual(typo.frame.normalized,"حال بده");
+assert.strictEqual(typo.frame.semantic.moodPolarity,"negative");
+const nameMemory=[];
+core.respond("ارش",nameMemory); nameMemory.push({role:"user",text:"ارش"},{role:"assistant",text:"باشه"});
+const named=core.respond("الان من کیم؟",nameMemory);
+assert.ok(named.reply.includes("ارش"),"contextual identity recall failed");
+console.log("PUNCTUATION/MOOD/CONTEXT PASS");
