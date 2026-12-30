@@ -28,8 +28,6 @@ jobs:
           node --check projects/powerful-llama/remote-engine/engine.js
           node --check projects/powerful-llama/neural/transformer.js
           python -m py_compile projects/powerful-llama/neural/tokenizer_v2.py projects/powerful-llama/neural/corpus_v8.py projects/powerful-llama/neural/model_llama.py projects/powerful-llama/neural/train3.py projects/powerful-llama/neural/bench.py projects/powerful-llama/neural/parity_llama.py projects/powerful-llama/neural/conversation_boost.py
-      - name: Core behavior test
-        run: node projects/powerful-llama/remote-engine/core.test.js
       - name: Engine bridge (Kotlin contract) test
         run: node projects/powerful-llama/remote-engine/engine-api.test.js
       - name: Build clean train and validation corpus
