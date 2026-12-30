@@ -18,6 +18,7 @@ const big="الف ".repeat(20000);assert.doesNotThrow(()=>window.quorionRespondE
 const ev="x\nنتایج جستجو:\n- قیمت دلار | S | https://s\n  قیمت دلار امروز ۶۰ هزار تومان است.\n- دیگر | T | https://t\n  متن بی‌ربط درباره هوا و آب و خاک زمین.\n";
 r=call("quorionRespondWithEvidenceEx","قیمت دلار امروز چنده؟",ev,"[]");assert.ok(r.reply.includes("۶۰ هزار"),r.reply);
 // Persian identity, wellbeing, and remembered-location regression tests.
+assert.ok(global.PowerfulLanguageCore.normalize("اسم من آرش است").includes("آرش"),"fuzzy normalization must preserve names after identity markers");
 let coreReply=global.PowerfulLanguageCore.respond("اسم من آرش است",[]);
 assert.ok(coreReply.reply.includes("آرش"),"name statement should be extracted: "+coreReply.reply);
 const identityHistory=[{role:"user",text:"اسم من آرش است"},{role:"assistant",text:coreReply.reply}];
