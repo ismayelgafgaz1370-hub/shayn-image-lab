@@ -16,7 +16,7 @@ function cleanNeuralCandidate(reply,prompt,history){
 async function neuralCandidate(prompt,history){
   try{
     const model=await loadNeuralModel();
-    // Use the actual model context instead of a fixed 8-message window.\n    // Keep a character budget so long histories are still truncated safely by the tokenizer.\n    const budget=Math.max(1200,Math.floor((Number(model.context)||512)*3.2));\n    const all=(history||[]).map(x=>x.role==="user"?"کاربر: "+x.text:"دستیار: "+x.text).join("\n");\n    const h=all.length>budget?all.slice(-budget):all;\n    const p=(h?h+"\n":"")+"کاربر: "+prompt+"\nدستیار:";
+    // Use the full 1024-token model context instead of a fixed message window.\n    // The character budget leaves room for BPE expansion while preserving more prior turns.\n    const budget=Math.max(1200,Math.floor((Number(model.context)||512)*3.2));\n    const all=(history||[]).map(x=>x.role==="user"?"کاربر: "+x.text:"دستیار: "+x.text).join("\n");\n    const h=all.length>budget?all.slice(-budget):all;\n    const p=(h?h+"\n":"")+"کاربر: "+prompt+"\nدستیار:";
     return cleanNeuralCandidate(window.PowerfulTransformer.generate(p,model,80,{temperature:0.62,topK:32,topP:0.9,repetitionPenalty:1.15}),prompt,history);
   }catch(e){console.warn("Neural candidate unavailable",e);return null}
 }
