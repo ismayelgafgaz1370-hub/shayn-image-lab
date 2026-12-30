@@ -1,0 +1,60 @@
+name: Deploy language engine web only
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/powerful-llama/web/**'
+      - 'projects/powerful-llama/remote-engine/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download latest successful trained model artifact
+        id: model
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/\${{ github.repository }}"
+          runs="$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api/actions/workflows/language-engine-pages.yml/runs?status=success&per_page=30")"
+          run_id="$(python -c 'import json,sys; d=json.load(sys.stdin); print(next((str(r["id"]) for r in d.get("workflow_runs",[]) if r.get("head_branch")=="main" and r.get("conclusion")=="success"),""))' <<< "$runs")"
+          test -n "$run_id"
+          artifacts="$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api/actions/runs/$run_id/artifacts?per_page=100")"
+          artifact_id="$(python -c 'import json,sys; d=json.load(sys.stdin); print(next((str(a["id"]) for a in d.get("artifacts",[]) if a.get("name","").startswith("powerful-llama-trained-model-") and not a.get("expired")), ""))' <<< "$artifacts")"
+          test -n "$artifact_id"
+          mkdir -p /tmp/model-artifact
+          curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api/actions/artifacts/$artifact_id/zip" -o /tmp/model.zip
+          unzip -oq /tmp/model.zip -d /tmp/model-artifact
+          model_path="$(find /tmp/model-artifact -name 'powerful-llama-trained-v4.json' -type f -print -quit)"
+          test -n "$model_path" && test -s "$model_path"
+          cp "$model_path" /tmp/powerful-llama-trained-v4.json
+          echo "source_run=$run_id" >> "$GITHUB_OUTPUT"
+          echo "Using trained model from workflow run $run_id"
+      - uses: actions/configure-pages@v5
+      - name: Prepare Pages site
+        run: |
+          rm -rf _site
+          mkdir -p _site/neural
+          cp -R projects/powerful-llama/web/. _site/
+          cp projects/powerful-llama/neural/transformer.js _site/neural/transformer.js
+          cp /tmp/powerful-llama-trained-v4.json _site/powerful-llama-trained-v4.json
+          test -s _site/neural/transformer.js
+          test -s _site/powerful-llama-trained-v4.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: './_site'
+          name: github-pages-web-\${{ github.run_id }}-\${{ github.run_attempt }}
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-web-\${{ github.run_id }}-\${{ github.run_attempt }}
