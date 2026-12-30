@@ -39,8 +39,8 @@ function retrieve(n,knowledgeSet=knowledge){
 function arithmetic(s){const n=normalize(s);let m=n.match(/([\d.]+)\s*(?:\+|جمع با|به علاوه)\s*([\d.]+)/);if(m)return +m[1]+ +m[2];m=n.match(/([\d.]+)\s*(?:-|منهای)\s*([\d.]+)/);if(m)return +m[1]- +m[2];m=n.match(/([\d.]+)\s*(?:\*|×|ضربدر|ضرب در)\s*([\d.]+)/);if(m)return +m[1]* +m[2];m=n.match(/([\d.]+)\s*(?:\/|÷|تقسیم بر|تقسیم)\s*([\d.]+)/);if(m&&+m[2]!==0)return +m[1]/+m[2];m=n.match(/([\d.]+)\s*(?:درصد|٪)\s*(?:از)?\s*([\d.]+)/);if(m)return +m[1]*+m[2]/100;return null}
 function parseNameStatement(input){
   const q=clean(input);
-  const stripCopula=v=>String(v||"").trim().replace(/\s+(?:هستم|هست|است|ام|م)$/,"").trim();
-  const valid=v=>{const x=stripCopula(v).replace(/(?:ه)$/,"").trim();return x&&!/^(?:چی|چیه|چیست|کدام|کدوم|کی)$/.test(x)?x:null};
+  const stripCopula=v=>String(v||"").trim().replace(/\s+(?:هستم|هست|است|ام|م)$/,"").replace(/است$/,"").trim();
+  const valid=v=>{const x=stripCopula(v);return x&&!/^(?:چی|چیه|چیست|کدام|کدوم|کی)$/.test(x)?x:null};
   if(/^(?:اسم|نام)\s+(?:تو|شما)\s*(?:چی|چیه|چیست|کدوم|کدام)\s*[؟?]*$/.test(q))return null;
   if(/^(?:اسم|نام)\s*(?:من|م)\s*(?:چی|چیه|چیست|کدام|کدوم|کی)\s*[؟?]*$/.test(q))return null;
   if(/^(?:اسمم|نامم)\s*(?:چی|چیه|چیست|کدام|کدوم|کی)\s*[؟?]*$/.test(q))return null;
