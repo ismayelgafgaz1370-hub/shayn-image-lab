@@ -20,7 +20,7 @@ function fuzzyNormalize(x){
   return parts.map(p=>{
     if(!p||/^\s+$/.test(p))return p;
     const preserveName=(prev2==="اسم"||prev2==="نام")&&prev1==="من"||prev1==="اسمم"||prev1==="نامم"||prev2==="من"&&(prev1==="اسمم"||prev1==="نامم");
-    if(preserveName){prev2=prev1;prev1=p;return p}
+    if(preserveName||vocab.has(p)){cache.set(p,p);prev2=prev1;prev1=p;return p}
     if(cache.has(p)){const cached=cache.get(p);prev2=prev1;prev1=p;return cached}
     if(p.length<3){prev2=prev1;prev1=p;return p}
     const isLatin=/^[A-Za-z]+$/.test(p),isPersian=/^[\u0600-\u06FF\u200c-]+$/.test(p);
