@@ -27,10 +27,10 @@ assert.ok(coreReply.reply.includes("آرش"),"name question should use conversat
 coreReply=global.PowerfulLanguageCore.respond("تو خوبی؟",[]);
 assert.strictEqual(coreReply.needsKnowledge,false,"wellbeing question must not fall through to knowledge fallback");
 assert.ok(!coreReply.reply.includes("داده کافی"),"wellbeing response should be conversational: "+coreReply.reply);
-coreReply=global.PowerfulLanguageCore.respond("من در تهران زندگی میکنم",identityHistory);
+coreReply=global.PowerfulLanguageCore.respond("من در تهران زندگی می‌کنم",identityHistory);
 assert.strictEqual(coreReply.needsKnowledge,false,"new location statement should be acknowledged without neural fallback");
 assert.ok(coreReply.reply.includes("تهران"),"location statement should be acknowledged: "+coreReply.reply);
-const locationHistory=[...identityHistory,{role:"user",text:"من در تهران زندگی میکنم"}];
+const locationHistory=[...identityHistory,{role:"user",text:"من در تهران زندگی می‌کنم"}];
 coreReply=global.PowerfulLanguageCore.respond("من کجا زندگی می‌کنم؟",locationHistory);
 assert.ok(coreReply.reply.includes("تهران"),"remembered location should be available: "+coreReply.reply);
 console.log("ENGINE API PASS");
