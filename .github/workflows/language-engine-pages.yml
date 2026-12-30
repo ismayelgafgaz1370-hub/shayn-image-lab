@@ -65,7 +65,7 @@ jobs:
           import json
           p="/tmp/powerful-llama-trained-v4.json"; x=json.load(open(p,encoding="utf-8"))
           assert x["status"]=="trained" and x["init_mode"]=="transfer-from-7m" and x["format"]==5 and x["arch"]=="llama"
-          assert x["trained_steps"]==40000 and x["context"]==512 and x["dim"]==256 and x["layers"]==6 and x["heads"]==8
+          assert x["trained_steps"]==40000 and x["context"]==1024 and x["dim"]==256 and x["layers"]==6 and x["heads"]==8
           assert x["ffn_hidden"]==2096
           params=x.get("params",0)
           assert params==11412736, f"unexpected parameter count: {params}"
