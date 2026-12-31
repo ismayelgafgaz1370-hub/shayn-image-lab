@@ -42,10 +42,10 @@ def init_llama(model,layers):
     for b in model.blocks:
         nn.init.normal_(b.o.weight,0.,0.02/math.sqrt(2*layers)); nn.init.normal_(b.w2.weight,0.,0.02/math.sqrt(2*layers))
     model.head.weight=model.emb.weight
-def export_llama(model,tok,ctx,steps,train_loss,val_loss):
+def export_llama(model,tok,ctx,steps,train_loss,val_loss,init_mode="random"):
     params=sum(p.numel() for p in model.parameters())
     def mat(w): return w.detach().cpu().tolist()
     blocks=[]
     for b in model.blocks:
         blocks.append({"heads":b.h,"kv_heads":b.kv_heads,"norm1_g":mat(b.n1.weight),"norm2_g":mat(b.n2.weight),"Wq":mat(b.q.weight),"Wk":mat(b.k.weight),"Wv":mat(b.v.weight),"Wo":mat(b.o.weight),"W1":mat(b.w1.weight),"W3":mat(b.w3.weight),"W2":mat(b.w2.weight)})
-    return {"format":5,"arch":"llama","type":"causal-transformer","tokenizer":"bpe-from-scratch-v2","tokenizer_model":tok.model,"vocab":tok.vocab,"dim":model.d,"heads":model.h,"kv_heads":model.blocks[0].kv_heads,"layers":len(model.blocks),"ffn_hidden":model.blocks[0].w1.out_features,"context":ctx,"emb":mat(model.emb.weight),"blocks":blocks,"finalNormG":mat(model.norm.weight),"lmHead":mat(model.head.weight),"trained_steps":steps,"training_loss":train_loss,"validation_loss":val_loss,"params":params,"status":"trained","init_mode":"transfer-from-7m"}
+    return {"format":5,"arch":"llama","type":"causal-transformer","tokenizer":"bpe-from-scratch-v2","tokenizer_model":tok.model,"vocab":tok.vocab,"dim":model.d,"heads":model.h,"kv_heads":model.blocks[0].kv_heads,"layers":len(model.blocks),"ffn_hidden":model.blocks[0].w1.out_features,"context":ctx,"emb":mat(model.emb.weight),"blocks":blocks,"finalNormG":mat(model.norm.weight),"lmHead":mat(model.head.weight),"trained_steps":steps,"training_loss":train_loss,"validation_loss":val_loss,"params":params,"status":"trained","init_mode":init_mode}
