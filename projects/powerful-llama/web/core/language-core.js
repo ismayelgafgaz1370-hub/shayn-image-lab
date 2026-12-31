@@ -68,6 +68,7 @@ function parseNameStatement(input){
   if(/^(?:اسمم|نامم)\s*(?:چی|چیه|چیست|کدام|کدوم|کی)\s*[؟?]*$/.test(q))return null;
   const patterns=[
     /^من\s+(?:اسمم|نامم)\s+(.+?)\s*[؟?]*$/,
+    /^من\s+(.+?)\s+(?:هستم|م)\s*[؟?]*$/,
     /^(?:اسمم|نامم)\s+(.+?)\s*[؟?]*$/,
     /^(?:اسم|نام)\s+(?:من|م)\s+(.+?)\s*[؟?]*$/,
     /^یادت\s+(?:بمونه|باشه)\s+(?:اسم|نام)\s+(?:من\s*)?(.+?)\s*[؟?]*$/
@@ -77,7 +78,7 @@ function parseNameStatement(input){
 }
 function isBareNameCandidate(n){const q=clean(n);if(!q||q.length<2||q.length>40)return false;if(/[؟?!.,،؛:]/.test(q))return false;if(/\s/.test(q))return q.split(/\s+/).length<=3;return /^[\p{L}\u200c-]+$/u.test(q)}
 function extractNameValue(n){return parseNameStatement(n)}
-function facts(memory){const out=[];let prevSelfNameQ=false;for(const e of memory||[]){if(e.role!=="user")continue;const n=clean(e.text);let name=extractNameValue(n);if(!name&&prevSelfNameQ){const mm=n.match(/^من\s+(\S+)\s+هستم$/);if(mm)name=mm[1];else if(isBareNameCandidate(n))name=n.trim()}prevSelfNameQ=/^(?:من کیم|من کی هستم|اسمم چی(?:ه|ست)|اسم من چی(?:ه|ست)|نامم چی(?:ه|ست)|نام من چی(?:ه|ست))\s*[؟?]*$/.test(n);if(!name){const sd=n.match(/^من\s+(\S+)\s+هستم$/);if(sd&&!lexeme(sd[1]).roles.length)out.push({type:"self",value:sd[1]})}if(name)out.push({type:"name",value:name});else if(n==="نه"||n.startsWith("نه ")){const tail=n.replace(/^نه\s*/,"").split(/[,،]/)[0].trim();const candidate=tail.split(/\s+/)[0];if(candidate&&!/^(?:اسمم|نامم|من|تو|اون|این|چیه|چی|پس)$/.test(candidate))out.push({type:"name",value:candidate});}const mm=n.match(/^من\s+(.+?)\s+زندگی\s+(?:می\s+کنم|میکنم)$/);if(mm){const place=mm[1].replace(/^در\s+/,"").trim();if(place&&!/^(?:کجا|کجایی|کدام(?:\s+شهر)?|چه\s+شهری)$/.test(place))out.push({type:"location",value:place})}}return out}
+function facts(memory){const out=[];let prevSelfNameQ=false;for(const e of memory||[]){if(e.role!=="user")continue;const n=clean(e.text);let name=extractNameValue(n);if(!name&&prevSelfNameQ){const mm=n.match(/^من\s+(\S+)\s+هستم$/);if(mm)name=mm[1];else if(isBareNameCandidate(n))name=n.trim()}prevSelfNameQ=/^(?:من کیم|من کی هستم|اسمم چی(?:ه|ست)|اسم من چی(?:ه|ست)|نامم چی(?:ه|ست)|نام من چی(?:ه|ست))\s*[؟?]*$/.test(n);if(!name){const sd=n.match(/^من\s+(\S+)\s+هستم$/);if(sd&&!lexeme(sd[1]).roles.length)out.push({type:"self",value:sd[1]})}if(name)out.push({type:"name",value:name});else if(n==="نه"||n.startsWith("نه ")){const tail=n.replace(/^نه\s*/,"").split(/[,،]/)[0].trim();const candidate=tail.split(/\s+/)[0];if(candidate&&!/^(?:اسمم|نامم|من|تو|اون|این|چیه|چی|پس)$/.test(candidate))out.push({type:"name",value:candidate});}const mm=n.match(/^(?:و\s+|اما\s+|خب\s+)?من\s+(.+?)\s+زندگی\s+(?:می\s+کنم|میکنم)$/);if(mm){const place=mm[1].replace(/^در\s+/,"").trim();if(place&&!/^(?:کجا|کجایی|کدام(?:\s+شهر)?|چه\s+شهری)$/.test(place))out.push({type:"location",value:place})}}return out}
 function wellbeingQuestion(n){const ts=tokens(n),status=new Set(["حال","حالت","اوضاع","وضع","وضعیت","احوال","احوالت","شرایط"]),ask=new Set(["چطوره","چطوری","چه‌طوری","چه‌جوری","چه‌طور","چه‌طوره","خوبه","خوبی","خوب هستی","خوب هست"]);const hasStatus=ts.some(x=>status.has(x)||x.startsWith("حال")||x.startsWith("اوضاع")||x.startsWith("احوال"));const hasAsk=ts.some(x=>ask.has(x)||x.startsWith("چطور")||x.startsWith("چه‌طور")||x.startsWith("چه‌جور")||x==="خوبی");return(hasStatus&&hasAsk)||ts.includes("خوبی")||ts.includes("چطوری")||ts.includes("چه‌طوری")||ts.includes("چه‌جوری")}
 function socialQuestion(n){const ts=tokens(n),q=clean(n);const news=["خبر","خبری","چه خبر","چه‌خبر","چه خبرا","چه خبرها"];const where=["کجایی","کجا هستی","کجا هستی","کجاست"];return news.some(x=>q===x||q.includes(x))?"news":where.some(x=>q===x||q.includes(x))?"where":null}
 function intent(n){if(/^(سلام|درود|صبح بخیر|شب بخیر|سلامتی|خسته نباشی)/.test(n))return"greeting";if(/^(ممنون|مرسی|متشکرم|دمت گرم|فدات)/.test(n))return"thanks";if(wellbeingQuestion(n))return"wellbeing";if(/^(عشق|عزیزم|نفسم|گلم|جونم|رفیق|داداش|داش)$/.test(n))return"affection";if(/^(چرا|به چه دلیل)/.test(n))return"why";if(/^(چطور|چه جوری|چجوری)/.test(n))return"how";if(/^(چی|چه چیزی|چیه|کدوم|کدام)/.test(n))return"what";if(/^(کجا|کجاست|کجایی)/.test(n))return"where";if(/^(کی|چه زمانی|چه موقع)/.test(n))return"when";if(/\?$/.test(n)||/^(آیا|میشه|می‌شه)/.test(n))return"question";if(/^(من|اسمم|نامم)/.test(n))return"self";return"statement"}
@@ -104,10 +105,26 @@ function understand(message,memory){const original=String(message??"");const n=c
 function previousKnowledge(message,memory,knowledgeSet=knowledge){const users=(memory||[]).filter(x=>x.role==="user");if(users.length<2)return null;const n=clean(message),prev=clean(users.at(-2).text);if(/^(?:پس|بنابراین|یعنی|خب پس|پس چرا)(?![\u0600-\u06FF\w])/.test(n)||/^(?:چرا|چطور|چه جوری|چجوری)\s+(?:شب|روز|این|اون|همین)/.test(n)){const k=retrieve(prev,knowledgeSet);if(k)return k}return null}
 function stem(x){return x.replace(/ها$|ان$/,"").trim()}
 function logicAnswer(n){let m=n.match(/اگر\s+همه\s+(.+?)\s+(?:هستند|هستن|هست)\s+و\s+(.+?)\s+یک\s+(.+?)\s+(?:است|هست)/);if(m&&stem(m[1])===stem(m[3]))return m[2].trim()+" هم "+m[1].trim()+" است.";m=n.match(/(.+?)\s+از\s+(.+?)\s+بلندقدتره\s+و\s+(.+?)\s+از\s+(.+?)\s+بلندقدتره/);if(m&&stem(m[2])===stem(m[3]))return m[4].trim()+" از همه کوتاه‌تره.";return null}
-function relativeDay(n){if(!/فردا/.test(n))return null;const days=["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"],d=new Date();d.setDate(d.getDate()+1);return"فردا "+days[d.getDay()]+" است."}
+function relativeDay(n,memory=[]){
+  if(!/فردا/.test(n))return null;
+  const days=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+  const users=(memory||[]).filter(x=>x.role==="user").map(x=>clean(x.text)).reverse();
+  for(const u of users){
+    const m=u.match(/(?:امروز)\s*(?:روز)?\s*(شنبه|یکشنبه|دوشنبه|سه‌شنبه|چهارشنبه|پنجشنبه|جمعه)\s*(?:است|هست)?/);
+    if(m){
+      const idx=days.indexOf(m[1]);
+      return idx>=0?"فردا "+days[(idx+1)%7]+" است.":null;
+    }
+  }
+  const d=new Date();d.setDate(d.getDate()+1);
+  const jsDays=["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"];
+  return"فردا "+jsDays[d.getDay()]+" است.";
+}
 
 function conversationReasoning(n,frame,memory,knowledgeSet=knowledge){
   const q=clean(n), factsNow=frame.facts||[], allFacts=(frame.semanticMemory&&frame.semanticMemory.facts)||[];
+  const dayAnswer=relativeDay(q,memory);
+  if(dayAnswer && /فردا/.test(q)) return dayAnswer;
   const nameFacts=allFacts.filter(x=>x.type==="name");
   const locationFacts=allFacts.filter(x=>x.type==="location");
   if(/^(?:(?:من|اسم من)\s+)?(?:کجا\s+زندگی\s+(?:می\s+کنم|میکنم)|کجا\s+ساکنم|کجا\s+زندگی\s+دارم)\s*[؟?]*$/.test(q)&&locationFacts.length){
