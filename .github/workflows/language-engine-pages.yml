@@ -1,11 +1,8 @@
 name: Deploy language engine web test
 # Context-1024 training deployment trigger
-# Trigger deployment after removing the obsolete core behavior gate.
 on:
   push:
     branches: [main, transformer-final-integration-2026-12-18]
-    # Expensive model training runs only when neural training code/data changes.
-    # Web/runtime fixes use deploy-web-only.yml and reuse the latest trained artifact.
     paths:
       - 'projects/powerful-llama/neural/**'
   workflow_dispatch:
@@ -34,14 +31,14 @@ jobs:
       - name: Build clean train and validation corpus
         run: |
           rm -rf /tmp/powerful-llama-corpus
-          python projects/powerful-llama/neural/corpus_v8.py --outdir /tmp/powerful-llama-corpus --heldout 0.12 --intent-cap 0.15 --skills-train 6000 --skills-eval 700 --conversation-train 6000 --conversation-eval 900 --context-train 5000 --context-eval 700             projects/powerful-llama/neural/dataset-v4-shard-*.jsonl             projects/powerful-llama/neural/dataset-v5-shard-*.jsonl             projects/powerful-llama/neural/dataset-v6-shard-*.jsonl
-      - name: Download trained 7M base artifact
+          python projects/powerful-llama/neural/corpus_v8.py --outdir /tmp/powerful-llama-corpus --heldout 0.12 --intent-cap 0.15 --skills-train 6000 --skills-eval 700 --conversation-train 6000 --conversation-eval 900 --context-train 5000 --context-eval 700 projects/powerful-llama/neural/dataset-v4-shard-*.jsonl projects/powerful-llama/neural/dataset-v5-shard-*.jsonl projects/powerful-llama/neural/dataset-v6-shard-*.jsonl
+      - name: Download 7M tokenizer artifact
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           rm -rf /tmp/powerful-llama-7m
           mkdir -p /tmp/powerful-llama-7m
-          curl -fL --retry 3             -H "Authorization: Bearer $GH_TOKEN"             -H "Accept: application/vnd.github+json"             "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17663846124/zip"             -o /tmp/powerful-llama-7m/model.zip
+          curl -fL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17663846124/zip" -o /tmp/powerful-llama-7m/model.zip
           unzip -o /tmp/powerful-llama-7m/model.zip -d /tmp/powerful-llama-7m
           test -s /tmp/powerful-llama-7m/powerful-llama-trained-v4.json
           python - <<'PY'
@@ -51,19 +48,19 @@ jobs:
           assert x["format"]==5 and x["arch"]=="llama"
           assert x["dim"]==256 and x["heads"]==8 and x["layers"]==6
           assert len(x["vocab"])==3000
-          assert len(x["blocks"][0]["W1"])==1024
-          print("7M BASE OK", "steps=",x["trained_steps"], "vocab=",len(x["vocab"]))
           with open("/tmp/powerful-llama-7m/tokenizer-v2.json","w",encoding="utf-8") as f:
               json.dump(x["tokenizer_model"],f,ensure_ascii=False)
+          print("TOKENIZER OK", "vocab=",len(x["vocab"]))
           PY
-      - name: Train 33M Transformer with GQA
+      - name: Train 33M Transformer from scratch with GQA
         run: |
           python -m pip install --disable-pip-version-check --no-input "torch>=2.2,<3"
-          OMP_NUM_THREADS=2 python projects/powerful-llama/neural/train3.py             --train /tmp/powerful-llama-corpus/train.jsonl             --val /tmp/powerful-llama-corpus/val_surface.jsonl             --out /tmp/powerful-llama-trained-v4.json             --tokenizer /tmp/powerful-llama-7m/tokenizer-v2.json             --init-model /tmp/powerful-llama-7m/powerful-llama-trained-v4.json             --vocab-size 3000 --dim 384 --heads 12 --kv-heads 3 --ffn-hidden 3072 --layers 8 --context 1024 --target-params 33571200             --steps 40000 --lr 0.00025 --batch 16 --accum 1 --warmup 1500 --wd 0.05 --dropout 0.05 --label-smoothing 0.03
+          OMP_NUM_THREADS=2 python projects/powerful-llama/neural/train3.py --train /tmp/powerful-llama-corpus/train.jsonl --val /tmp/powerful-llama-corpus/val_surface.jsonl --out /tmp/powerful-llama-trained-v4.json --tokenizer /tmp/powerful-llama-7m/tokenizer-v2.json --vocab-size 3000 --dim 384 --heads 12 --kv-heads 3 --ffn-hidden 3072 --layers 8 --context 1024 --target-params 33571200 --steps 40000 --lr 0.00025 --batch 16 --accum 1 --warmup 1500 --wd 0.05 --dropout 0.05 --label-smoothing 0.03
           python - <<'PY'
           import json
-          p="/tmp/powerful-llama-trained-v4.json"; x=json.load(open(p,encoding="utf-8"))
-          assert x["status"]=="trained" and x["init_mode"]=="transfer-from-7m" and x["format"]==5 and x["arch"]=="llama"
+          p="/tmp/powerful-llama-trained-v4.json"
+          x=json.load(open(p,encoding="utf-8"))
+          assert x["status"]=="trained" and x["init_mode"]=="random" and x["format"]==5 and x["arch"]=="llama"
           assert x["trained_steps"]==40000 and x["context"]==1024 and x["dim"]==384 and x["layers"]==8 and x["heads"]==12 and x["kv_heads"]==3
           assert x["ffn_hidden"]==3072
           params=x.get("params",0)
