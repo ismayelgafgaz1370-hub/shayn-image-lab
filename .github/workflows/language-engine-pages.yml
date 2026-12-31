@@ -56,18 +56,18 @@ jobs:
           with open("/tmp/powerful-llama-7m/tokenizer-v2.json","w",encoding="utf-8") as f:
               json.dump(x["tokenizer_model"],f,ensure_ascii=False)
           PY
-      - name: Train 12M Transformer by transferring 7M weights
+      - name: Train 33M Transformer with GQA
         run: |
           python -m pip install --disable-pip-version-check --no-input "torch>=2.2,<3"
-          OMP_NUM_THREADS=2 python projects/powerful-llama/neural/train3.py             --train /tmp/powerful-llama-corpus/train.jsonl             --val /tmp/powerful-llama-corpus/val_surface.jsonl             --out /tmp/powerful-llama-trained-v4.json             --tokenizer /tmp/powerful-llama-7m/tokenizer-v2.json             --init-model /tmp/powerful-llama-7m/powerful-llama-trained-v4.json             --vocab-size 3000 --dim 256 --heads 8 --ffn-hidden 2096 --layers 6 --context 1024             --steps 40000 --lr 0.00025 --batch 16 --accum 1 --warmup 1500 --wd 0.05 --dropout 0.05 --label-smoothing 0.03
+          OMP_NUM_THREADS=2 python projects/powerful-llama/neural/train3.py             --train /tmp/powerful-llama-corpus/train.jsonl             --val /tmp/powerful-llama-corpus/val_surface.jsonl             --out /tmp/powerful-llama-trained-v4.json             --tokenizer /tmp/powerful-llama-7m/tokenizer-v2.json             --init-model /tmp/powerful-llama-7m/powerful-llama-trained-v4.json             --vocab-size 3000 --dim 384 --heads 12 --kv-heads 3 --ffn-hidden 3072 --layers 8 --context 1024 --target-params 33571200             --steps 40000 --lr 0.00025 --batch 16 --accum 1 --warmup 1500 --wd 0.05 --dropout 0.05 --label-smoothing 0.03
           python - <<'PY'
           import json
           p="/tmp/powerful-llama-trained-v4.json"; x=json.load(open(p,encoding="utf-8"))
           assert x["status"]=="trained" and x["init_mode"]=="transfer-from-7m" and x["format"]==5 and x["arch"]=="llama"
-          assert x["trained_steps"]==40000 and x["context"]==1024 and x["dim"]==256 and x["layers"]==6 and x["heads"]==8
-          assert x["ffn_hidden"]==2096
+          assert x["trained_steps"]==40000 and x["context"]==1024 and x["dim"]==384 and x["layers"]==8 and x["heads"]==12 and x["kv_heads"]==3
+          assert x["ffn_hidden"]==3072
           params=x.get("params",0)
-          assert params==11412736, f"unexpected parameter count: {params}"
+          assert params==33571200, f"unexpected parameter count: {params}"
           print("MODEL OK", "params=",params, "vocab=",len(x["vocab"]), "train_loss=",x["training_loss"], "val_loss=",x["validation_loss"])
           PY
       - name: Python/JS LLaMA parity
