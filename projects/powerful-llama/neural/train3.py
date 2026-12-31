@@ -1,6 +1,6 @@
 """Train the 33M-parameter LLaMA-style Powerful Transformer with GQA."""
 import argparse,hashlib,json,math,os,random
-# 33M GQA training path: dim=384, heads=12, kv_heads=3, layers=8, ffn_hidden=3200.
+# 33M GQA training path: dim=384, heads=12, kv_heads=3, layers=8, ffn_hidden=3200.\n# Verified parameter target: 33,598,848.
 from pathlib import Path
 import torch
 import torch.nn.functional as F
