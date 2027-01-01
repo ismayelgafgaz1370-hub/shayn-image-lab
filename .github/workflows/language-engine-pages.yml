@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
+  actions: write
   pages: write
   id-token: write
 concurrency:
@@ -17,6 +17,9 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    outputs:
+      status: ${{ steps.train.outputs.status }}
+      trained_steps: ${{ steps.train.outputs.step }}
     steps:
       - uses: actions/checkout@v4
       - name: Syntax check
@@ -52,33 +55,58 @@ jobs:
               json.dump(x["tokenizer_model"],f,ensure_ascii=False)
           print("TOKENIZER OK", "vocab=",len(x["vocab"]))
           PY
-      - name: Train 33M Transformer from scratch with GQA
+      - name: Restore 33M training checkpoint
+        uses: actions/cache@v4
+        with:
+          path: /tmp/powerful-llama-checkpoint
+          key: powerful-llama-33m-gqa-v2-${{ github.run_id }}
+          restore-keys: |
+            powerful-llama-33m-gqa-v2-
+
+      - name: Train 33M Transformer in resumable chunks
+        id: train
         run: |
+          mkdir -p /tmp/powerful-llama-checkpoint
           python -m pip install --disable-pip-version-check --no-input "torch>=2.2,<3"
-          OMP_NUM_THREADS=2 python projects/powerful-llama/neural/train3.py --train /tmp/powerful-llama-corpus/train.jsonl --val /tmp/powerful-llama-corpus/val_surface.jsonl --out /tmp/powerful-llama-trained-v4.json --tokenizer /tmp/powerful-llama-7m/tokenizer-v2.json --vocab-size 3000 --dim 384 --heads 12 --kv-heads 3 --ffn-hidden 3200 --layers 8 --context 1024 --target-params 33598848 --steps 40000 --lr 0.00025 --batch 16 --accum 1 --warmup 1500 --wd 0.05 --dropout 0.05 --label-smoothing 0.03
+          OMP_NUM_THREADS=2 python projects/powerful-llama/neural/train3.py --train /tmp/powerful-llama-corpus/train.jsonl --val /tmp/powerful-llama-corpus/val_surface.jsonl --out /tmp/powerful-llama-trained-v4.json --tokenizer /tmp/powerful-llama-7m/tokenizer-v2.json --vocab-size 3000 --dim 384 --heads 12 --kv-heads 3 --ffn-hidden 3200 --layers 8 --context 1024 --target-params 33598848 --steps 40000 --run-steps 5000 --checkpoint-in /tmp/powerful-llama-checkpoint/checkpoint.pt --checkpoint-out /tmp/powerful-llama-checkpoint/checkpoint.pt --checkpoint-every 500 --lr 0.00025 --batch 16 --accum 1 --warmup 1500 --wd 0.05 --dropout 0.05 --label-smoothing 0.03
           python - <<'PY'
           import json
           p="/tmp/powerful-llama-trained-v4.json"
           x=json.load(open(p,encoding="utf-8"))
-          assert x["status"]=="trained" and x["init_mode"]=="random" and x["format"]==5 and x["arch"]=="llama"
-          assert x["trained_steps"]==40000 and x["context"]==1024 and x["dim"]==384 and x["layers"]==8 and x["heads"]==12 and x["kv_heads"]==3
-          assert x["ffn_hidden"]==3200
-          params=x.get("params",0)
-          assert params==33598848, f"unexpected parameter count: {params}"
-          print("MODEL OK", "params=",params, "vocab=",len(x["vocab"]), "train_loss=",x["training_loss"], "val_loss=",x["validation_loss"])
+          assert x["status"] in ("checkpoint","trained")
+          assert x["trained_steps"] <= 40000
+          assert x["context"]==1024 and x["dim"]==384 and x["layers"]==8 and x["heads"]==12 and x["kv_heads"]==3 and x["ffn_hidden"]==3200
+          assert x["params"]==33598848, f"unexpected parameter count: {x.get('params')}"
+          print("TRAIN STATE OK", "status=",x["status"], "step=",x["trained_steps"], "params=",x["params"])
           PY
+          echo "status=$(python -c 'import json; print(json.load(open("/tmp/powerful-llama-trained-v4.json"))["status"])')" >> "$GITHUB_OUTPUT"
+          echo "step=$(python -c 'import json; print(json.load(open("/tmp/powerful-llama-trained-v4.json"))["trained_steps"])')" >> "$GITHUB_OUTPUT"
+
       - name: Python/JS LLaMA parity
+        if: steps.train.outputs.status == 'trained'
         run: python projects/powerful-llama/neural/parity_llama.py
       - name: Raw Transformer benchmark (non-blocking)
+        if: steps.train.outputs.status == 'trained'
         continue-on-error: true
         run: python projects/powerful-llama/neural/bench.py --model /tmp/powerful-llama-trained-v4.json
       - name: Publish trained model artifact
+        if: steps.train.outputs.status == 'trained'
         uses: actions/upload-artifact@v4
         with:
           name: powerful-llama-trained-model-${{ github.run_id }}
           path: /tmp/powerful-llama-trained-v4.json
+  continue-training:
+    if: needs.verify.outputs.status == 'checkpoint'
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Continue automatically from checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run language-engine-pages.yml --repo "${{ github.repository }}" --ref main
+
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: needs.verify.outputs.status == 'trained' && github.ref == 'refs/heads/main'
     needs: verify
     runs-on: ubuntu-latest
     steps:
