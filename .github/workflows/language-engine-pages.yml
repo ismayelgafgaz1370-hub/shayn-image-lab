@@ -6,6 +6,8 @@ on:
     paths:
       - 'projects/powerful-llama/neural/**'
   workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *"
 permissions:
   contents: read
   actions: write
@@ -95,16 +97,6 @@ jobs:
         with:
           name: powerful-llama-trained-model-${{ github.run_id }}
           path: /tmp/powerful-llama-trained-v4.json
-  continue-training:
-    if: needs.verify.outputs.status == 'checkpoint'
-    needs: verify
-    runs-on: ubuntu-latest
-    steps:
-      - name: Continue automatically from checkpoint
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run language-engine-pages.yml --repo "${{ github.repository }}" --ref main
-
   deploy:
     if: needs.verify.outputs.status == 'trained' && github.ref == 'refs/heads/main'
     needs: verify
