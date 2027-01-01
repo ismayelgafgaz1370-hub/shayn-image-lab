@@ -1,6 +1,7 @@
 """Train the 33M-parameter LLaMA-style Powerful Transformer with GQA."""
 import argparse,hashlib,json,math,os,random,signal
 # 33M GQA training path: dim=384, heads=12, kv_heads=3, layers=8, ffn_hidden=3200.\n# Verified parameter target: 33,598,848.\n# Resumable 5k-step chunks keep training below GitHub-hosted runner limits.
+# Scheduled workflow runs continue the checkpoint without relying on GITHUB_TOKEN workflow dispatch.
 from pathlib import Path
 import torch
 import torch.nn.functional as F
