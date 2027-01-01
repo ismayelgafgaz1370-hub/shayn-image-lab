@@ -58,7 +58,7 @@ def main():
  opt=torch.optim.AdamW(m.parameters(),lr=a.lr,betas=(.9,.95),weight_decay=a.wd)
  step=0;order=[];rng=random.Random(a.seed);resume_mode="random"
  if a.checkpoint_in and os.path.exists(a.checkpoint_in):
-  ck=torch.load(a.checkpoint_in,map_location=dev)
+  ck=torch.load(a.checkpoint_in,map_location=dev,weights_only=False)
   cfg=ck.get("config",{})
   expected={"dim":a.dim,"heads":a.heads,"kv_heads":a.kv_heads,"layers":a.layers,"ffn_hidden":a.ffn_hidden,"context":a.context,"vocab":len(tok.vocab),"params":params}
   for k,v in expected.items():
